@@ -271,11 +271,64 @@ table 'Golf Log by Hole'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Front 9' = ```
+			
+			-- Holes 1-9 total; blank unless all 9 were played
+			IF ( INT ( NOT ISBLANK ( 'Golf Log by Hole'[1] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[2] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[3] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[4] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[5] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[6] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[7] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[8] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[9] ) ) = 9, 'Golf Log by Hole'[1] + 'Golf Log by Hole'[2] + 'Golf Log by Hole'[3] + 'Golf Log by Hole'[4] + 'Golf Log by Hole'[5] + 'Golf Log by Hole'[6] + 'Golf Log by Hole'[7] + 'Golf Log by Hole'[8] + 'Golf Log by Hole'[9] )
+			
+			```
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ccef8c3-be69-46b6-aeb0-ffd61ffbcde5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Back 9' = ```
+			
+			-- Holes 10-18 total; blank unless all 9 were played
+			IF ( INT ( NOT ISBLANK ( 'Golf Log by Hole'[10] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[11] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[12] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[13] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[14] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[15] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[16] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[17] ) ) + INT ( NOT ISBLANK ( 'Golf Log by Hole'[18] ) ) = 9, 'Golf Log by Hole'[10] + 'Golf Log by Hole'[11] + 'Golf Log by Hole'[12] + 'Golf Log by Hole'[13] + 'Golf Log by Hole'[14] + 'Golf Log by Hole'[15] + 'Golf Log by Hole'[16] + 'Golf Log by Hole'[17] + 'Golf Log by Hole'[18] )
+			
+			```
+		dataType: int64
+		formatString: 0
+		lineageTag: c5d039ae-d060-47b7-9365-678f99d63d16
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Vs Par' = ```
+			
+			-- Round score minus course par (par looked up from Golf Scores by golfer, date, course)
+			VAR _g = 'Golf Log by Hole'[Golfer]
+			VAR _d = 'Golf Log by Hole'[Date]
+			VAR _c = 'Golf Log by Hole'[Course]
+			VAR _par =
+			    MAXX (
+			        FILTER (
+			            'Golf Scores',
+			            'Golf Scores'[Golfer] = _g
+			                && 'Golf Scores'[Date] = _d
+			                && LEFT ( _c, LEN ( 'Golf Scores'[Course] ) ) = 'Golf Scores'[Course]
+			        ),
+			        'Golf Scores'[Par]
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _par ), 'Golf Log by Hole'[Score] - _par )
+			
+			```
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ca0c71a-d1c1-46cb-a1bd-3c71e6627bb8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
 	partition 'Golf Log by Hole' = m
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\Owner\Desktop\Tyler\OneDrive\Projects\Golf Stats\data\raw\Golf Stats.xlsx"), null, true),
+				    Source = Excel.Workbook(GolfFile("data\raw\Golf Stats.xlsx"), null, true),
 				    #"Golf Log_Sheet" = Source{[Item="Golf Log",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Golf Log_Sheet", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type any}, {"Course", type text}, {"Score", type any}, {"Hole 1", Int64.Type}, {"Hole 2", Int64.Type}, {"Hole 3", Int64.Type}, {"Hole 4", Int64.Type}, {"Hole 5", Int64.Type}, {"Hole 6", Int64.Type}, {"Hole 7", Int64.Type}, {"Hole 8", Int64.Type}, {"Hole 9", Int64.Type}, {"Hole 10", Int64.Type}, {"Hole 11", Int64.Type}, {"Hole 12", Int64.Type}, {"Hole 13", Int64.Type}, {"Hole 14", Int64.Type}, {"Hole 15", Int64.Type}, {"Hole 16", Int64.Type}, {"Hole 17", Int64.Type}, {"Hole 18", Int64.Type}, {"Par 3 Avg", type number}, {"Par 4 Avg", type number}, {"Par 5 Avg", type number}}),

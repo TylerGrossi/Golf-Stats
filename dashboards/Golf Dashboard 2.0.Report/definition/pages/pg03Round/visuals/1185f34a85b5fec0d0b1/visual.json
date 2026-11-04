@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "1185f34a85b5fec0d0b1",
   "position": {
     "x": 263.611879197041,
@@ -23,11 +23,12 @@
                       "Entity": "Date Table"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "Date Short"
                 }
               },
-              "queryRef": "Date Table.Date",
-              "nativeQueryRef": "Date1"
+              "queryRef": "Date Table.Date Short",
+              "nativeQueryRef": "Date Short",
+              "displayName": "Date"
             },
             {
               "field": {
@@ -178,6 +179,20 @@
                       "Entity": "Golf Log by Hole"
                     }
                   },
+                  "Property": "Front 9"
+                }
+              },
+              "queryRef": "Golf Log by Hole.Front 9",
+              "nativeQueryRef": "Front 9"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Golf Log by Hole"
+                    }
+                  },
                   "Property": "10"
                 }
               },
@@ -304,11 +319,39 @@
                       "Entity": "Golf Log by Hole"
                     }
                   },
+                  "Property": "Back 9"
+                }
+              },
+              "queryRef": "Golf Log by Hole.Back 9",
+              "nativeQueryRef": "Back 9"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Golf Log by Hole"
+                    }
+                  },
                   "Property": "Score"
                 }
               },
               "queryRef": "Golf Log by Hole.Score",
               "nativeQueryRef": "Score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Golf Log by Hole"
+                    }
+                  },
+                  "Property": "Vs Par"
+                }
+              },
+              "queryRef": "Golf Log by Hole.Vs Par",
+              "nativeQueryRef": "Vs Par"
             }
           ]
         }
@@ -323,7 +366,7 @@
                     "Entity": "Date Table"
                   }
                 },
-                "Property": "Date"
+                "Property": "Date Short"
               }
             },
             "direction": "Descending"
@@ -367,6 +410,13 @@
               }
             },
             "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -676,6 +726,48 @@
           "selector": {
             "metadata": "Golf Log by Hole.17"
           }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Golf Log by Hole.Front 9"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Golf Log by Hole.Back 9"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Golf Log by Hole.Vs Par"
+          }
         }
       ],
       "grid": [
@@ -742,7 +834,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "29.875149018233547D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -756,7 +848,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "31.64098157116625D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -770,7 +862,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "32.478602789947274D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -784,7 +876,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "33.569580187821735D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -798,7 +890,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "30.78049255803756D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -812,7 +904,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "29.902443302233806D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -826,7 +918,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "32.53659106964508D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -840,7 +932,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "29.02439404643005D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -854,7 +946,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "29.902424051974247D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -868,7 +960,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "33D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -882,7 +974,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "31D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -896,7 +988,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "33D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -910,7 +1002,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "33D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -924,7 +1016,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "33D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -938,7 +1030,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "33D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -952,7 +1044,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "33D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -966,7 +1058,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "33D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -980,7 +1072,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "33D"
+                  "Value": "32.3D"
                 }
               }
             }
@@ -994,7 +1086,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "75.93239980653095D"
+                  "Value": "50D"
                 }
               }
             }
@@ -1008,7 +1100,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "214.02659574139147D"
+                  "Value": "150.1D"
                 }
               }
             }
@@ -1078,13 +1170,55 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "173.65169360374685D"
+                  "Value": "78D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Date Table.Date"
+            "metadata": "Date Table.Date Short"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "63D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Golf Log by Hole.Front 9"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "56D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Golf Log by Hole.Back 9"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "56D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Golf Log by Hole.Vs Par"
           }
         }
       ],
@@ -1139,7 +1273,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }

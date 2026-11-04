@@ -34453,6 +34453,69 @@ cultureInfo en-US
 			        }
 			      ],
 			      "NameType": "Name"
+			    },
+			    "date_table.date_short": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Date Table",
+			          "ConceptualProperty": "Date Short"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Date": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "golf_log.best_9_hole_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Golf Log",
+			          "ConceptualProperty": "Best 9 Hole Score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Best 9 Holes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "gir_log.gir_hit_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "GIR Log",
+			          "ConceptualProperty": "GIR Hit Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "GIR %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {

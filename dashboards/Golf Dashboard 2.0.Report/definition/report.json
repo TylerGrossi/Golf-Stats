@@ -77,6 +77,11 @@
           "type": "Image"
         },
         {
+          "name": "GIRGreen.png",
+          "path": "GIRGreen.png",
+          "type": "Image"
+        },
+        {
           "name": "Innovate8211295494590508.json",
           "path": "Innovate8211295494590508.json",
           "type": "CustomTheme"

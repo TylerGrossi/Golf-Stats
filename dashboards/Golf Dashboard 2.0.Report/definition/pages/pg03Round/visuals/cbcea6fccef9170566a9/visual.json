@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "cbcea6fccef9170566a9",
   "position": {
-    "x": 1284.7887172309845,
+    "x": 1325,
     "y": 115.34262798083651,
     "z": 2000,
     "height": 100.39080583517251,
-    "width": 239.22915433062389,
+    "width": 199,
     "tabOrder": 19000
   },
   "visual": {
@@ -123,7 +123,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Last 20 Average'"
+                  "Value": "'Last 20 Avg'"
                 }
               }
             },

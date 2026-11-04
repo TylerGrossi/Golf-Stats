@@ -318,7 +318,7 @@ table Handicap
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\Owner\Desktop\Tyler\OneDrive\Projects\Golf Stats\data\raw\Golf Stats.xlsx"), null, true),
+				    Source = Excel.Workbook(GolfFile("data\raw\Golf Stats.xlsx"), null, true),
 				    Handicap_Sheet = Source{[Item="Handicap",Kind="Sheet"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(Handicap_Sheet,{{"Column1", type any}, {"Column2", type text}, {"Column3", type text}, {"Column4", type any}, {"Column5", type any}, {"Column6", type any}, {"Column7", type any}, {"Column8", type any}}),
 				    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),

@@ -103,7 +103,7 @@ table clutch_score_analysis
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\Owner\Desktop\Tyler\OneDrive\Projects\Golf Stats\data\derived\clutch_score_analysis.xlsx"), null, true),
+				    Source = Excel.Workbook(GolfFile("data\derived\clutch_score_analysis.xlsx"), null, true),
 				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}, {"ClutchLabel", type text}, {"Course", type text}, {"Avg_Early_Score_vs_Par", type number}, {"Final3_Score_vs_Par", type number}, {"ClutchScore_Par", type number}, {"ClutchScore_Weighted", type number}, {"Score_Trend_Slope", type number}}),

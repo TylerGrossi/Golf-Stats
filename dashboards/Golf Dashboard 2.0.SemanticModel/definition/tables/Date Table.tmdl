@@ -17,6 +17,14 @@ table 'Date Table'
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
+	column 'Date Short' = 'Date Table'[Date]
+		dataType: dateTime
+		formatString: m/d/yy
+		lineageTag: 218592d7-4b99-48e1-b5de-7ad6a29c62d2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Date Table' = calculated
 		mode: import
 		source = ```

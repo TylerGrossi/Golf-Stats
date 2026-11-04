@@ -23,11 +23,12 @@
                       "Entity": "Date Table"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "Date Short"
                 }
               },
-              "queryRef": "Date Table.Date",
-              "nativeQueryRef": "Date1"
+              "queryRef": "Date Table.Date Short",
+              "nativeQueryRef": "Date Short",
+              "displayName": "Date"
             },
             {
               "field": {
@@ -323,7 +324,7 @@
                     "Entity": "Date Table"
                   }
                 },
-                "Property": "Date"
+                "Property": "Date Short"
               }
             },
             "direction": "Descending"
@@ -367,6 +368,13 @@
               }
             },
             "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -453,7 +461,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -467,7 +475,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -481,7 +489,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -495,7 +503,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -509,7 +517,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -523,7 +531,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -537,7 +545,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -551,7 +559,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -565,7 +573,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -579,7 +587,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -593,7 +601,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -607,7 +615,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -621,7 +629,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -635,7 +643,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -649,7 +657,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -663,7 +671,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -677,7 +685,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -691,7 +699,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "32.0D"
                 }
               }
             }
@@ -705,7 +713,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "48.71102683163282D"
+                  "Value": "50D"
                 }
               }
             }
@@ -719,13 +727,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "153D"
+                  "Value": "78D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Date Table.Date"
+            "metadata": "Date Table.Date Short"
           }
         },
         {
@@ -733,7 +741,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "170.23967639449506D"
+                  "Value": "150.5D"
                 }
               }
             }
@@ -780,7 +788,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

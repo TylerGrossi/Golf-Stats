@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "e2aa96f2c15273a89eb9",
   "position": {
-    "x": 775,
+    "x": 901,
     "y": 115.34262798083651,
     "z": 4000,
     "height": 100.39080583517251,
-    "width": 240.29714162674273,
+    "width": 199,
     "tabOrder": 22000
   },
   "visual": {
@@ -109,7 +109,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average Score'"
+                  "Value": "'Avg Score'"
                 }
               }
             },

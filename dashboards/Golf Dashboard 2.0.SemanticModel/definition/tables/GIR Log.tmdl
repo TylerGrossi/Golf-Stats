@@ -1,6 +1,89 @@
 table 'GIR Log'
 	lineageTag: 4120bf93-670b-4176-8742-376cc73b0518
 
+	measure GIRMissLeft% = ```
+			
+			VAR _val =
+			    DIVIDE (
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] = "←" ) ),
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] IN { "1", "←", "→", "↑", "↓", "v" } ) )
+			    )
+			RETURN
+			IF ( ISBLANK ( _val ), "N/A", FORMAT ( _val, "0.0%" ) )
+			
+			```
+		lineageTag: 968909fd-0b86-421d-9bf9-c877be61e546
+
+	measure GIRMissRight% = ```
+			
+			VAR _val =
+			    DIVIDE (
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] = "→" ) ),
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] IN { "1", "←", "→", "↑", "↓", "v" } ) )
+			    )
+			RETURN
+			IF ( ISBLANK ( _val ), "N/A", FORMAT ( _val, "0.0%" ) )
+			
+			```
+		lineageTag: cca90a26-e2b2-49d5-a470-9060e8b7e2c9
+
+	measure GIRMissShort% = ```
+			
+			VAR _val =
+			    DIVIDE (
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] IN { "↓", "v" } ) ),
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] IN { "1", "←", "→", "↑", "↓", "v" } ) )
+			    )
+			RETURN
+			IF ( ISBLANK ( _val ), "N/A", FORMAT ( _val, "0.0%" ) )
+			
+			```
+		lineageTag: 18a19e3c-04f8-4438-b954-a6c15178bbff
+
+	measure GIRMissLong% = ```
+			
+			VAR _val =
+			    DIVIDE (
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] = "↑" ) ),
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] IN { "1", "←", "→", "↑", "↓", "v" } ) )
+			    )
+			RETURN
+			IF ( ISBLANK ( _val ), "N/A", FORMAT ( _val, "0.0%" ) )
+			
+			```
+		lineageTag: 2773ece7-81fc-4b93-ab2d-352a270d1f3c
+
+	measure GIRHitCenter% = ```
+			
+			VAR _val =
+			    DIVIDE (
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] = "1" ) ),
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] IN { "1", "←", "→", "↑", "↓", "v" } ) )
+			    )
+			RETURN
+			IF ( ISBLANK ( _val ), "N/A", FORMAT ( _val, "0.0%" ) )
+			
+			```
+		lineageTag: deda1213-4407-4849-aa51-b94d233443a0
+
+	measure 'GIR Hit Rate' = AVERAGE ( 'GIR Log'[GIRHitFlg] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d0545291-b6ba-4c02-8c35-5c65426640e6
+
+	measure GIRNotReachable% = ```
+			
+			-- NC holes (green not reachable in regulation) are stored as an en dash after load
+			VAR _val =
+			    DIVIDE (
+			        COUNTROWS ( FILTER ( 'GIR Log', 'GIR Log'[GIR Score] = "–" ) ),
+			        COUNTROWS ( FILTER ( 'GIR Log', NOT ( ISBLANK ( 'GIR Log'[GIR Score] ) ) ) )
+			    )
+			RETURN
+			IF ( ISBLANK ( _val ), "N/A", "Not reachable: " & FORMAT ( _val, "0.0%" ) )
+			
+			```
+		lineageTag: d4fe91ec-91ca-407e-aaf3-82095a3e21bc
+
 	column Date
 		dataType: dateTime
 		formatString: Long Date
@@ -122,7 +205,7 @@ table 'GIR Log'
 		mode: import
 		source = ```
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\Owner\Desktop\Tyler\OneDrive\Projects\Golf Stats\data\raw\Golf Stats.xlsx"), null, true),
+				    Source = Excel.Workbook(GolfFile("data\raw\Golf Stats.xlsx"), null, true),
 				    #"GIR Log_Sheet" = Source{[Item="GIR Log",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(#"GIR Log_Sheet", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type any}, {"Course", type text}, {"GIR", type any}, {"Hole 1", type any}, {"Hole 2", type any}, {"Hole 3", type any}, {"Hole 4", type any}, {"Hole 5", type any}, {"Hole 6", type any}, {"Hole 7", type any}, {"Hole 8", type any}, {"Hole 9", type any}, {"Hole 10", type any}, {"Hole 11", type any}, {"Hole 12", type any}, {"Hole 13", type any}, {"Hole 14", type any}, {"Hole 15", type any}, {"Hole 16", type any}, {"Hole 17", type any}, {"Hole 18", type any}}),

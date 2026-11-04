@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "3eadbbe85de01ab44994",
   "position": {
-    "x": 264.63414634146341,
-    "y": 229.89452867501646,
+    "x": 264.25202156334234,
+    "y": 229.78436657681942,
     "z": 7000,
-    "height": 283.0257086354647,
-    "width": 868.49044166117335,
+    "height": 284.09703504043125,
+    "width": 830,
     "tabOrder": 5000
   },
   "visual": {
@@ -23,11 +23,12 @@
                       "Entity": "Date Table"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "Date Short"
                 }
               },
-              "queryRef": "Date Table.Date",
-              "nativeQueryRef": "Date1"
+              "queryRef": "Date Table.Date Short",
+              "nativeQueryRef": "Date Short",
+              "displayName": "Date"
             },
             {
               "field": {
@@ -372,6 +373,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -453,13 +461,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "164.7618389240232D"
+                  "Value": "78D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Date Table.Date"
+            "metadata": "Date Table.Date Short"
           }
         },
         {
@@ -467,7 +475,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "137.51724184847887D"
+                  "Value": "151.6D"
                 }
               }
             }
@@ -1013,7 +1021,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1027,7 +1035,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1041,7 +1049,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1055,7 +1063,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1069,7 +1077,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1083,7 +1091,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "30.402306223210722D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1097,7 +1105,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1111,7 +1119,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1125,7 +1133,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1139,7 +1147,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1153,7 +1161,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "31.321833182332046D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1167,7 +1175,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1181,7 +1189,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1195,7 +1203,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1209,7 +1217,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1223,7 +1231,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1237,7 +1245,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1251,7 +1259,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "29.8D"
                 }
               }
             }
@@ -1265,7 +1273,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "45.86774084727084D"
+                  "Value": "50D"
                 }
               }
             }
@@ -1326,7 +1334,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }

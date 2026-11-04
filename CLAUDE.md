@@ -42,8 +42,12 @@ data/raw/Golf Stats.xlsx        ← hand-maintained source of truth
       └─ golf_mcp.py  → ~60 tools Claude can call
 ```
 
-`dashboards/Golf Dashboard 2.0.pbix` reads six of these files independently, via absolute
-paths stored in the file (Power BI → Data source settings → Change Source):
+`dashboards/Golf Dashboard 2.0.pbip` reads six of these files independently. Every query loads
+them through the shared Power Query function `GolfFile("data\raw\Golf Stats.xlsx")`
+(`SemanticModel/definition/expressions.tmdl`). It tries each known machine's `Golf Stats` folder
+in turn (laptop `C:\Users\jrtgr\OneDrive\...`, desktop `C:\Users\Owner\Desktop\Tyler\OneDrive\...`),
+so refresh works on both. To add a machine, add its folder to `Roots` there; never hardcode a path
+in a table partition. The legacy `.pbix` still uses absolute paths. Files read:
 `Golf Stats.xlsx`, `strokes_gained_summary.xlsx`, `round_profiles.xlsx`,
 `clutch_score_analysis.xlsx`, `club_ranges.xlsx`, `golf_recommendations.xlsx`.
 It does **not** use `club_selector.xlsx` — that file feeds the MCP server only.

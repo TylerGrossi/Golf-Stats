@@ -1,0 +1,23 @@
+expression GolfFile =
+		// Returns a file from the Golf Stats folder on whichever computer this runs on.
+		// relativePath is relative to the Golf Stats folder, e.g. "data\raw\Golf Stats.xlsx".
+		// To use another computer, add its Golf Stats folder to Roots.
+		(relativePath as text) as binary =>
+		let
+		    Roots = {
+		        "C:\Users\jrtgr\OneDrive\Projects\Golf Stats\",
+		        "C:\Users\Owner\Desktop\Tyler\OneDrive\Projects\Golf Stats\"
+		    },
+		    Attempts = List.Transform(Roots, each try Binary.Buffer(File.Contents(_ & relativePath))),
+		    Hits = List.Select(Attempts, each not [HasError]),
+		    Result =
+		        if List.IsEmpty(Hits) then
+		            error Error.Record("File not found", "GolfFile could not find " & relativePath & " under any known Golf Stats folder")
+		        else
+		            Hits{0}[Value]
+		in
+		    Result
+	lineageTag: 71cb2566-e40e-40c3-8a4f-614bdf57b658
+
+	annotation PBI_ResultType = Function
+

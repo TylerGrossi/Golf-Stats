@@ -224,7 +224,7 @@ table clustered_rounds
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\Owner\Desktop\Tyler\OneDrive\Projects\Golf Stats\data\derived\round_profiles.xlsx"), null, true),
+				    Source = Excel.Workbook(GolfFile("data\derived\round_profiles.xlsx"), null, true),
 				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Fairway%", Percentage.Type}, {"GIR%", Percentage.Type}, {"UpDown%", Percentage.Type}, {"Date", type date}, {"TotalPutts", Int64.Type}, {"FwyOpps", Int64.Type}, {"GIRopps", Int64.Type}, {"UpDownOpps", Int64.Type}, {"z_Driving", type number}, {"z_Irons", type number}, {"z_Wedges", type number}, {"z_Putting", type number}, {"Driving", type text}, {"Irons", type text}, {"Wedges", type text}, {"Putting", type text}, {"BestArea", type text}, {"WorstArea", type text}, {"BaselineRounds", Int64.Type}}),
