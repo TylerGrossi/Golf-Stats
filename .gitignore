@@ -16,3 +16,16 @@ env/
 
 .DS_Store
 Thumbs.db
+
+# Chart PNGs written by golf_mcp.py chart_* tools
+charts/
+
+# Scorecard photos / parsed rounds, and workbook backups (scripts/log_round.py)
+data/raw/scorecards/
+data/raw/backups/
+
+# Raw OpenStreetMap downloads (scripts/build_course_geometry.py)
+data/osm_cache/
+
+# Cloud Run connector secret (scripts/deploy_cloud_run.py); never commit
+.mcp_secret

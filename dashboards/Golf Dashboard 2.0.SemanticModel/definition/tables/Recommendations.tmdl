@@ -1,6 +1,14 @@
 table Recommendations
 	lineageTag: 2099e851-f3f3-46a0-8707-2988dfb086e1
 
+	/// Course-map strategy (club and aim) for the tees of Tyler's most recent round; falls back to the notebook Recommendation on holes that aren't mapped.
+	measure 'Hole Strategy' = VAR s = MAX(Recommendations[Strategy]) RETURN IF(ISBLANK(s) || s = "", MIN(Recommendations[Recommendation]), s)
+		lineageTag: 03a3cdc4-46be-4e70-920d-714dafa29925
+
+	/// Why the course-map strategy was picked (dogleg, hazards, distance left), from scripts/export_course_strategy.py.
+	measure 'Hole Strategy Detail' = VAR s = MAX(Recommendations[Strategy Detail]) RETURN IF(ISBLANK(s) || s = "", "Not on the course map yet", s)
+		lineageTag: c97b701c-e734-4f2b-bd65-0256884af233
+
 	column Course
 		dataType: string
 		lineageTag: 53890903-5a30-43a4-a67c-b3af8bde9eb6
@@ -114,19 +122,68 @@ table Recommendations
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Map Tee Club'
+		dataType: string
+		lineageTag: 1333d5c1-991d-4054-843e-e879000df0b1
+		summarizeBy: none
+		sourceColumn: Map Tee Club
+
+		annotation SummarizationSetBy = Automatic
+
+	column Strategy
+		dataType: string
+		lineageTag: f0a07dce-b142-48f3-b287-d7b0c8ac74bd
+		summarizeBy: none
+		sourceColumn: Strategy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Strategy Detail'
+		dataType: string
+		lineageTag: b04edba9-c1f4-40a9-8bb9-1149cdb92684
+		summarizeBy: none
+		sourceColumn: Strategy Detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column Layout
+		dataType: string
+		lineageTag: 6c87bc94-1a25-4797-96d4-f0be977f5911
+		summarizeBy: none
+		sourceColumn: Layout
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tee Club'
+		dataType: string
+		lineageTag: 6e6a7a9d-3090-435d-b1ea-c4050c5f2643
+		summarizeBy: none
+		sourceColumn: Tee Club
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Recommendations = m
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(GolfFile("data\derived\golf_recommendations.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(GolfRoot & "data\derived\golf_recommendations.xlsx"), null, true),
 				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Course", type text}, {"Hole", Int64.Type}, {"Recommendation", type text}, {"Tees", type text}, {"Yardage", Int64.Type}, {"Par", Int64.Type}, {"Target Distance", Int64.Type}, {"Putts", Int64.Type}, {"Fairways", Percentage.Type}, {"GIR", Percentage.Type}}),
 				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Custom", each [Course] & " Hole " & Text.From([Hole])),
 				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"Custom", "CourseHoleKey"}}),
-				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"CourseHoleKey", type text}})
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"CourseHoleKey", type text}}),
+				    // Course-map strategy from scripts/export_course_strategy.py (OpenStreetMap + USGS + range data)
+				    MapCsv = Csv.Document(File.Contents(GolfRoot & "data\derived\course_strategy.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    MapHeaders = Table.PromoteHeaders(MapCsv, [PromoteAllScalars=true]),
+				    MapBlanks = Table.ReplaceValue(MapHeaders, "", null, Replacer.ReplaceValue, {"Map Tee Club", "Strategy", "Strategy Detail", "Layout"}),
+				    MapTyped = Table.TransformColumnTypes(MapBlanks, {{"Course", type text}, {"Tees", type text}, {"Hole", Int64.Type}, {"Map Tee Club", type text}, {"Strategy", type text}, {"Strategy Detail", type text}, {"Layout", type text}}),
+				    Merged = Table.NestedJoin(#"Changed Type1", {"Course", "Tees", "Hole"}, MapTyped, {"Course", "Tees", "Hole"}, "Map", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "Map", {"Map Tee Club", "Strategy", "Strategy Detail", "Layout"}),
+				    // Map pick where the hole is mapped, else the notebook's tee recommendation
+				    WithTeeClub = Table.AddColumn(Expanded, "Tee Club", each if [Map Tee Club] = null then [Tee Recommendation] else [Map Tee Club], type text)
 				in
-				    #"Changed Type1"
+				    WithTeeClub
 
 	annotation PBI_ResultType = Table
 

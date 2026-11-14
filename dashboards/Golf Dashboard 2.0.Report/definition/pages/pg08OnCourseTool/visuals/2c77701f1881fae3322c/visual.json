@@ -25,13 +25,13 @@
                           "Entity": "Recommendations"
                         }
                       },
-                      "Property": "Tee Recommendation"
+                      "Property": "Tee Club"
                     }
                   },
                   "Function": 3
                 }
               },
-              "queryRef": "Min(Recommendations.Tee Recommendation)",
+              "queryRef": "Min(Recommendations.Tee Club)",
               "nativeQueryRef": "Tee Shot",
               "displayName": "Tee Shot"
             },

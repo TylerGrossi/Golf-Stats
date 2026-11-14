@@ -1,0 +1,1405 @@
+Course,Hole,Kind,Side,StartYds,EndYds,OffsetYds,Greenside
+Bethpage Black,1,bunker,right,404,426,20,right
+Bethpage Black,1,bunker,left,413,426,22,left
+Bethpage Black,1,bunker,left,140,150,47,
+Bethpage Black,2,bunker,left,355,370,16,front
+Bethpage Black,2,bunker,right,330,370,9,front
+Bethpage Black,3,bunker,right,46,83,38,
+Bethpage Black,3,bunker,left,198,219,5,front
+Bethpage Black,3,bunker,right,210,221,26,right
+Bethpage Black,3,bunker,left,221,230,20,left
+Bethpage Black,4,bunker,left,0,0,27,
+Bethpage Black,4,bunker,right,0,0,34,
+Bethpage Black,4,bunker,left,236,301,31,
+Bethpage Black,4,bunker,right,361,429,15,
+Bethpage Black,4,bunker,left,453,487,8,front
+Bethpage Black,4,bunker,right,486,505,7,front
+Bethpage Black,5,bunker,right,9,45,27,
+Bethpage Black,5,bunker,right,40,59,46,
+Bethpage Black,5,bunker,left,445,464,3,front
+Bethpage Black,5,bunker,right,458,471,17,right
+Bethpage Black,5,bunker,left,477,477,18,back
+Bethpage Black,6,bunker,right,26,40,45,
+Bethpage Black,6,bunker,right,0,0,43,
+Bethpage Black,6,bunker,left,194,254,27,
+Bethpage Black,6,bunker,right,229,255,27,
+Bethpage Black,6,bunker,right,362,388,16,right
+Bethpage Black,6,bunker,left,363,388,19,left
+Bethpage Black,7,bunker,right,124,301,37,
+Bethpage Black,7,bunker,left,358,397,30,
+Bethpage Black,7,bunker,right,428,464,21,
+Bethpage Black,7,bunker,right,526,554,18,right
+Bethpage Black,7,bunker,left,532,555,20,left
+Bethpage Black,8,water,left,142,179,10,front
+Bethpage Black,8,bunker,left,201,210,22,left
+Bethpage Black,8,bunker,right,210,210,32,back
+Bethpage Black,9,bunker,left,82,108,48,
+Bethpage Black,9,bunker,left,48,64,39,
+Bethpage Black,9,bunker,left,254,310,28,
+Bethpage Black,9,bunker,right,431,464,10,front
+Bethpage Black,9,bunker,left,442,473,20,left
+Bethpage Black,10,bunker,left,468,493,8,front
+Bethpage Black,10,bunker,left,188,220,34,
+Bethpage Black,10,bunker,left,225,269,45,
+Bethpage Black,10,bunker,left,306,359,43,
+Bethpage Black,10,bunker,right,278,317,38,
+Bethpage Black,10,bunker,right,303,353,28,
+Bethpage Black,10,bunker,left,366,399,24,
+Bethpage Black,10,bunker,right,473,501,19,right
+Bethpage Black,11,bunker,left,230,276,40,
+Bethpage Black,11,bunker,right,234,298,42,
+Bethpage Black,11,bunker,right,309,347,40,
+Bethpage Black,11,bunker,right,403,436,18,right
+Bethpage Black,11,bunker,left,376,436,25,left
+Bethpage Black,12,bunker,right,90,108,48,
+Bethpage Black,12,bunker,left,232,271,20,
+Bethpage Black,12,bunker,left,498,519,25,left
+Bethpage Black,12,bunker,right,500,512,41,right
+Bethpage Black,13,bunker,left,53,63,14,
+Bethpage Black,13,bunker,left,274,301,29,
+Bethpage Black,13,bunker,left,306,329,27,
+Bethpage Black,13,bunker,left,453,486,11,
+Bethpage Black,13,bunker,right,553,566,1,front
+Bethpage Black,13,bunker,right,585,599,19,right
+Bethpage Black,14,bunker,right,118,146,8,front
+Bethpage Black,14,bunker,left,143,153,26,left
+Bethpage Black,15,bunker,left,423,444,10,front
+Bethpage Black,15,bunker,right,445,472,13,front
+Bethpage Black,15,bunker,left,459,471,18,left
+Bethpage Black,15,bunker,left,44,73,20,
+Bethpage Black,16,bunker,right,418,460,27,front
+Bethpage Black,16,bunker,left,460,460,23,left
+Bethpage Black,17,bunker,right,153,186,8,front
+Bethpage Black,17,bunker,left,166,194,8,front
+Bethpage Black,17,bunker,left,184,205,33,left
+Bethpage Black,17,bunker,right,186,205,34,right
+Bethpage Black,17,bunker,right,205,205,21,back
+Bethpage Black,18,bunker,left,0,20,46,
+Bethpage Black,18,bunker,right,211,219,18,
+Bethpage Black,18,bunker,right,222,235,18,
+Bethpage Black,18,bunker,right,240,272,32,
+Bethpage Black,18,bunker,right,234,251,46,
+Bethpage Black,18,bunker,right,259,282,23,
+Bethpage Black,18,bunker,right,279,300,36,
+Bethpage Black,18,bunker,left,249,261,22,
+Bethpage Black,18,bunker,left,260,278,27,
+Bethpage Black,18,bunker,left,271,294,31,
+Bethpage Black,18,bunker,left,294,313,23,
+Bethpage Black,18,bunker,left,298,307,37,
+Bethpage Black,18,bunker,left,381,411,17,left
+Bethpage Black,18,bunker,right,369,412,23,right
+Bethpage Black,18,bunker,right,0,13,46,
+Bethpage Blue,1,bunker,right,378,395,45,
+Bethpage Blue,1,bunker,left,402,421,17,left
+Bethpage Blue,2,bunker,right,427,438,17,right
+Bethpage Blue,2,bunker,right,0,0,46,
+Bethpage Blue,3,bunker,right,161,177,21,front
+Bethpage Blue,3,bunker,left,177,188,19,left
+Bethpage Blue,3,bunker,left,5,13,43,
+Bethpage Blue,4,bunker,left,459,477,25,left
+Bethpage Blue,5,bunker,left,284,295,11,front
+Bethpage Blue,5,bunker,right,306,306,39,back
+Bethpage Blue,6,bunker,right,201,243,25,
+Bethpage Blue,6,bunker,left,275,297,3,
+Bethpage Blue,6,bunker,left,441,457,26,left
+Bethpage Blue,6,bunker,right,435,450,14,front
+Bethpage Blue,7,bunker,left,0,0,34,
+Bethpage Blue,7,bunker,right,177,177,21,right
+Bethpage Blue,7,bunker,left,177,177,28,left
+Bethpage Blue,7,bunker,right,155,167,17,right
+Bethpage Blue,8,bunker,right,0,0,36,
+Bethpage Blue,8,bunker,left,0,0,18,
+Bethpage Blue,8,bunker,right,546,555,16,right
+Bethpage Blue,8,bunker,left,548,562,27,left
+Bethpage Blue,9,bunker,right,334,344,5,front
+Bethpage Blue,9,bunker,right,358,359,17,right
+Bethpage Blue,9,bunker,right,24,41,46,
+Bethpage Blue,9,bunker,left,0,23,39,
+Bethpage Blue,10,bunker,right,239,265,27,
+Bethpage Blue,10,bunker,right,350,368,25,right
+Bethpage Blue,10,bunker,left,375,377,24,left
+Bethpage Blue,11,bunker,left,168,182,15,front
+Bethpage Blue,11,bunker,right,0,7,27,
+Bethpage Blue,12,bunker,right,0,0,30,
+Bethpage Blue,13,bunker,left,332,352,22,left
+Bethpage Blue,13,bunker,right,332,343,19,front
+Bethpage Blue,13,bunker,left,311,324,4,front
+Bethpage Blue,14,bunker,right,0,0,43,
+Bethpage Blue,14,bunker,left,365,381,26,left
+Bethpage Blue,14,bunker,right,349,365,16,front
+Bethpage Blue,15,bunker,right,203,246,25,
+Bethpage Blue,15,bunker,left,370,386,20,left
+Bethpage Blue,15,bunker,right,371,386,23,right
+Bethpage Blue,15,bunker,right,339,360,14,front
+Bethpage Blue,16,bunker,left,186,204,15,
+Bethpage Blue,16,bunker,left,269,302,19,
+Bethpage Blue,16,bunker,right,293,305,16,
+Bethpage Blue,16,bunker,right,465,494,22,right
+Bethpage Blue,16,bunker,left,459,478,21,front
+Bethpage Blue,16,bunker,left,439,447,38,
+Bethpage Blue,16,bunker,left,401,427,34,
+Bethpage Blue,17,bunker,left,147,153,9,front
+Bethpage Blue,17,bunker,right,156,170,22,right
+Bethpage Blue,18,bunker,left,363,363,32,left
+Bethpage Green,1,bunker,left,342,342,41,left
+Bethpage Green,1,bunker,right,304,322,9,front
+Bethpage Green,2,bunker,right,363,372,16,right
+Bethpage Green,2,bunker,left,346,355,2,front
+Bethpage Green,2,bunker,left,117,155,32,
+Bethpage Green,3,bunker,left,0,0,28,
+Bethpage Green,3,bunker,left,120,129,6,front
+Bethpage Green,4,bunker,left,0,0,32,
+Bethpage Green,4,bunker,left,351,358,24,left
+Bethpage Green,4,bunker,right,358,358,24,back
+Bethpage Green,4,bunker,left,326,338,2,front
+Bethpage Green,4,bunker,left,259,292,16,
+Bethpage Green,5,water,left,108,244,45,
+Bethpage Green,5,bunker,right,39,71,31,
+Bethpage Green,5,bunker,left,387,402,17,left
+Bethpage Green,5,bunker,left,306,312,5,
+Bethpage Green,6,bunker,right,164,173,9,front
+Bethpage Green,6,bunker,left,189,189,21,back
+Bethpage Green,7,bunker,left,469,487,8,front
+Bethpage Green,7,bunker,right,471,482,23,front
+Bethpage Green,8,bunker,right,0,0,38,
+Bethpage Green,8,bunker,left,305,326,16,front
+Bethpage Green,8,bunker,right,297,308,22,front
+Bethpage Green,8,bunker,right,319,330,18,front
+Bethpage Green,9,bunker,left,537,549,14,front
+Bethpage Green,9,bunker,left,516,531,14,front
+Bethpage Green,9,bunker,right,540,551,19,right
+Bethpage Green,9,bunker,right,553,559,22,right
+Bethpage Green,10,bunker,right,311,323,8,front
+Bethpage Green,10,bunker,left,318,335,14,left
+Bethpage Green,11,bunker,left,159,167,16,left
+Bethpage Green,11,bunker,right,150,166,12,right
+Bethpage Green,12,bunker,left,284,289,18,left
+Bethpage Green,12,bunker,left,264,271,7,front
+Bethpage Green,12,bunker,right,260,271,8,front
+Bethpage Green,12,bunker,right,287,289,21,right
+Bethpage Green,13,bunker,left,517,535,46,
+Bethpage Green,13,bunker,left,127,140,16,
+Bethpage Green,13,bunker,left,146,153,36,
+Bethpage Green,13,bunker,left,105,121,48,
+Bethpage Green,13,bunker,right,533,545,16,front
+Bethpage Green,14,bunker,right,0,8,21,
+Bethpage Green,14,bunker,left,338,354,16,left
+Bethpage Green,14,bunker,right,338,352,16,right
+Bethpage Green,14,bunker,right,354,360,19,right
+Bethpage Green,15,bunker,right,186,202,19,right
+Bethpage Green,15,bunker,left,207,207,19,left
+Bethpage Green,15,bunker,left,187,192,8,front
+Bethpage Green,15,bunker,left,198,204,13,left
+Bethpage Green,16,bunker,left,0,0,41,
+Bethpage Green,16,bunker,right,21,26,44,
+Bethpage Green,16,bunker,right,33,39,46,
+Bethpage Green,16,bunker,right,355,357,13,right
+Bethpage Green,16,bunker,left,346,351,8,left
+Bethpage Green,16,bunker,left,337,344,7,front
+Bethpage Green,16,bunker,left,357,357,23,back
+Bethpage Green,17,bunker,left,388,397,12,front
+Bethpage Green,18,bunker,right,0,0,24,
+Bethpage Green,18,bunker,left,363,377,15,front
+Bethpage Green,18,bunker,left,382,390,15,left
+Bethpage Red,1,bunker,right,273,288,47,
+Bethpage Red,1,bunker,left,0,2,33,
+Bethpage Red,2,bunker,left,397,412,19,left
+Bethpage Red,3,bunker,right,362,390,20,right
+Bethpage Red,4,bunker,left,152,178,8,front
+Bethpage Red,5,bunker,left,457,476,19,left
+Bethpage Red,5,bunker,right,453,482,22,right
+Bethpage Red,5,bunker,left,415,434,14,
+Bethpage Red,5,bunker,right,407,424,24,
+Bethpage Red,6,bunker,left,338,348,20,left
+Bethpage Red,6,bunker,left,348,348,21,left
+Bethpage Red,7,bunker,right,150,160,17,front
+Bethpage Red,7,bunker,right,163,175,20,right
+Bethpage Red,7,bunker,left,144,171,20,left
+Bethpage Red,8,bunker,left,177,199,30,
+Bethpage Red,8,bunker,left,208,238,30,
+Bethpage Red,8,bunker,right,233,274,31,
+Bethpage Red,8,bunker,right,368,399,19,right
+Bethpage Red,8,bunker,left,386,401,21,left
+Bethpage Red,8,bunker,left,401,401,28,back
+Bethpage Red,9,bunker,left,241,256,29,
+Bethpage Red,9,bunker,left,222,232,42,
+Bethpage Red,9,bunker,left,172,220,38,
+Bethpage Red,9,bunker,right,227,239,48,
+Bethpage Red,9,bunker,right,251,287,47,
+Bethpage Red,9,bunker,left,448,460,26,left
+Bethpage Red,9,bunker,left,418,442,15,front
+Bethpage Red,9,bunker,right,435,463,24,right
+Bethpage Red,10,bunker,right,211,268,23,
+Bethpage Red,10,bunker,right,218,231,46,
+Bethpage Red,10,bunker,right,170,207,44,
+Bethpage Red,10,bunker,left,421,443,27,left
+Bethpage Red,10,bunker,right,410,420,15,front
+Bethpage Red,10,bunker,right,426,443,22,right
+Bethpage Red,12,bunker,left,165,199,20,front
+Bethpage Red,12,bunker,left,139,172,9,front
+Bethpage Red,12,bunker,right,183,206,28,right
+Bethpage Red,13,bunker,left,389,391,22,left
+Bethpage Red,13,bunker,left,391,391,22,back
+Bethpage Red,13,bunker,right,362,386,12,front
+Bethpage Red,13,bunker,left,329,334,25,
+Bethpage Red,13,bunker,left,292,305,19,
+Bethpage Red,13,bunker,left,300,314,7,
+Bethpage Red,13,bunker,left,307,331,18,
+Bethpage Red,13,bunker,left,278,291,12,
+Bethpage Red,13,bunker,right,221,229,0,
+Bethpage Red,13,bunker,right,240,255,21,
+Bethpage Red,13,bunker,left,230,272,1,
+Bethpage Red,13,bunker,left,114,168,30,
+Bethpage Red,14,bunker,left,194,216,43,
+Bethpage Red,14,bunker,left,218,284,46,
+Bethpage Red,14,bunker,left,286,318,47,
+Bethpage Red,14,bunker,left,413,439,20,left
+Bethpage Red,14,bunker,right,417,441,31,right
+Bethpage Red,15,bunker,right,0,0,48,
+Bethpage Red,15,bunker,left,419,443,15,front
+Bethpage Red,15,bunker,right,481,481,42,back
+Bethpage Red,15,bunker,left,481,481,28,back
+Bethpage Red,15,bunker,right,481,481,26,back
+Bethpage Red,16,bunker,left,0,0,45,
+Bethpage Red,16,bunker,left,70,93,37,
+Bethpage Red,16,bunker,left,0,0,28,
+Bethpage Red,16,bunker,left,1,10,22,
+Bethpage Red,16,bunker,left,0,20,48,
+Bethpage Red,16,bunker,left,508,520,11,front
+Bethpage Red,16,bunker,right,502,511,19,
+Bethpage Red,16,bunker,right,518,537,19,front
+Bethpage Red,17,bunker,right,119,137,3,front
+Bethpage Red,18,bunker,right,335,363,38,
+Bethpage Red,18,bunker,right,298,338,28,
+Bethpage Red,18,bunker,left,267,291,33,
+Bethpage Red,18,bunker,left,286,304,33,
+Bethpage Red,18,bunker,right,440,455,17,right
+Bethpage Red,18,bunker,left,458,458,21,back
+Bethpage Red,18,bunker,left,434,453,21,left
+Bethpage Red,18,bunker,left,428,440,3,front
+Bethpage Yellow,1,bunker,right,359,375,45,
+Bethpage Yellow,1,bunker,right,188,206,9,
+Bethpage Yellow,2,bunker,right,361,368,14,front
+Bethpage Yellow,2,bunker,left,359,382,18,front
+Bethpage Yellow,3,bunker,left,365,377,15,front
+Bethpage Yellow,3,bunker,left,387,387,23,back
+Bethpage Yellow,3,bunker,right,368,387,17,right
+Bethpage Yellow,3,bunker,right,108,117,35,
+Bethpage Yellow,3,bunker,right,125,136,39,
+Bethpage Yellow,4,bunker,right,0,0,40,
+Bethpage Yellow,4,bunker,right,145,162,27,right
+Bethpage Yellow,4,bunker,left,135,149,20,left
+Bethpage Yellow,4,bunker,left,163,163,28,left
+Bethpage Yellow,4,bunker,left,0,13,31,
+Bethpage Yellow,4,bunker,left,32,54,39,
+Bethpage Yellow,5,bunker,right,48,63,44,
+Bethpage Yellow,5,bunker,right,0,2,44,
+Bethpage Yellow,5,bunker,right,340,340,23,right
+Bethpage Yellow,5,bunker,right,332,340,25,right
+Bethpage Yellow,5,bunker,right,307,328,16,front
+Bethpage Yellow,5,bunker,left,10,32,40,
+Bethpage Yellow,6,bunker,right,429,454,24,front
+Bethpage Yellow,6,bunker,left,427,449,20,front
+Bethpage Yellow,7,bunker,left,0,0,40,
+Bethpage Yellow,7,bunker,right,146,157,17,right
+Bethpage Yellow,7,bunker,left,143,165,22,left
+Bethpage Yellow,7,bunker,right,166,168,41,right
+Bethpage Yellow,8,bunker,left,50,65,27,
+Bethpage Yellow,8,bunker,right,327,339,2,front
+Bethpage Yellow,8,bunker,left,356,356,16,back
+Bethpage Yellow,8,bunker,left,321,344,21,front
+Bethpage Yellow,9,bunker,left,352,360,10,front
+Bethpage Yellow,9,bunker,right,358,374,17,right
+Bethpage Yellow,9,bunker,right,363,370,44,
+Bethpage Yellow,10,bunker,right,157,171,19,
+Bethpage Yellow,10,bunker,right,174,195,20,
+Bethpage Yellow,10,bunker,right,518,526,26,right
+Bethpage Yellow,10,bunker,right,526,526,23,back
+Bethpage Yellow,10,bunker,right,85,109,48,
+Bethpage Yellow,11,bunker,right,6,25,25,
+Bethpage Yellow,11,bunker,left,157,184,22,left
+Bethpage Yellow,11,bunker,right,155,177,24,right
+Bethpage Yellow,12,bunker,left,185,203,27,
+Bethpage Yellow,12,bunker,left,294,306,22,left
+Bethpage Yellow,12,bunker,right,278,306,18,right
+Bethpage Yellow,13,bunker,left,0,0,44,
+Bethpage Yellow,13,bunker,right,154,242,35,
+Bethpage Yellow,13,bunker,right,420,427,22,right
+Bethpage Yellow,13,bunker,left,398,410,11,front
+Bethpage Yellow,13,bunker,right,0,0,45,
+Bethpage Yellow,14,bunker,right,167,177,18,right
+Bethpage Yellow,14,bunker,left,176,177,22,left
+Bethpage Yellow,14,bunker,left,148,163,16,front
+Bethpage Yellow,15,bunker,right,0,0,40,
+Bethpage Yellow,15,bunker,left,350,356,25,left
+Bethpage Yellow,15,bunker,left,338,347,25,left
+Bethpage Yellow,16,bunker,left,243,260,18,
+Bethpage Yellow,16,bunker,left,315,328,19,front
+Bethpage Yellow,16,bunker,right,336,345,28,right
+Bethpage Yellow,17,bunker,right,286,301,19,
+Bethpage Yellow,17,bunker,left,325,356,17,
+Bethpage Yellow,17,bunker,left,448,477,28,left
+Bethpage Yellow,17,bunker,right,459,477,24,right
+Bethpage Yellow,18,bunker,left,363,367,37,left
+Bethpage Yellow,18,bunker,right,0,0,47,
+Bethpage Yellow,18,bunker,right,311,335,25,front
+Bethpage Yellow,18,bunker,left,348,357,15,left
+Sebonack Golf Club,1,bunker,left,341,341,19,left
+Sebonack Golf Club,1,bunker,right,337,341,28,right
+Sebonack Golf Club,1,bunker,right,283,301,21,
+Sebonack Golf Club,1,bunker,left,316,335,17,left
+Sebonack Golf Club,1,bunker,left,268,284,39,
+Sebonack Golf Club,1,bunker,left,265,282,23,
+Sebonack Golf Club,1,bunker,right,213,244,24,
+Sebonack Golf Club,1,bunker,right,47,106,7,
+Sebonack Golf Club,1,bunker,right,304,323,47,
+Sebonack Golf Club,2,bunker,right,0,0,25,
+Sebonack Golf Club,2,bunker,left,0,0,15,
+Sebonack Golf Club,2,bunker,right,26,52,28,
+Sebonack Golf Club,2,bunker,right,70,76,32,
+Sebonack Golf Club,2,bunker,right,91,114,26,
+Sebonack Golf Club,2,bunker,right,115,187,6,
+Sebonack Golf Club,2,bunker,right,211,237,21,
+Sebonack Golf Club,2,bunker,right,313,349,21,
+Sebonack Golf Club,2,bunker,left,361,372,12,
+Sebonack Golf Club,2,bunker,left,350,363,26,
+Sebonack Golf Club,2,bunker,right,393,415,20,
+Sebonack Golf Club,2,bunker,right,421,445,18,front
+Sebonack Golf Club,2,bunker,left,227,243,41,
+Sebonack Golf Club,2,bunker,left,342,351,49,
+Sebonack Golf Club,2,bunker,right,474,474,48,back
+Sebonack Golf Club,2,bunker,right,458,474,16,right
+Sebonack Golf Club,2,bunker,right,474,474,18,back
+Sebonack Golf Club,2,bunker,left,474,474,17,back
+Sebonack Golf Club,2,bunker,left,474,474,35,left
+Sebonack Golf Club,2,bunker,left,16,222,25,
+Sebonack Golf Club,3,bunker,left,167,178,33,
+Sebonack Golf Club,3,bunker,left,178,192,22,
+Sebonack Golf Club,3,bunker,left,265,287,0,
+Sebonack Golf Club,3,bunker,left,310,323,17,
+Sebonack Golf Club,3,bunker,left,303,323,48,
+Sebonack Golf Club,3,bunker,left,194,203,1,
+Sebonack Golf Club,3,bunker,left,0,47,40,
+Sebonack Golf Club,3,bunker,left,61,77,42,
+Sebonack Golf Club,3,bunker,left,43,50,24,
+Sebonack Golf Club,3,bunker,left,47,57,14,
+Sebonack Golf Club,3,bunker,right,41,54,4,
+Sebonack Golf Club,3,bunker,right,0,0,39,
+Sebonack Golf Club,3,bunker,left,469,469,45,left
+Sebonack Golf Club,3,bunker,left,469,469,38,left
+Sebonack Golf Club,4,bunker,right,210,220,51,right
+Sebonack Golf Club,4,bunker,right,209,220,28,right
+Sebonack Golf Club,4,bunker,right,220,220,17,right
+Sebonack Golf Club,4,bunker,left,215,220,22,left
+Sebonack Golf Club,4,bunker,left,193,207,14,front
+Sebonack Golf Club,4,bunker,left,169,184,3,front
+Sebonack Golf Club,4,bunker,left,49,77,49,
+Sebonack Golf Club,4,bunker,left,45,52,40,
+Sebonack Golf Club,4,bunker,left,5,13,44,
+Sebonack Golf Club,4,bunker,left,0,6,48,
+Sebonack Golf Club,5,bunker,left,0,9,19,
+Sebonack Golf Club,5,bunker,left,0,22,41,
+Sebonack Golf Club,5,bunker,left,7,20,25,
+Sebonack Golf Club,5,bunker,left,352,352,21,back
+Sebonack Golf Club,5,bunker,right,337,346,9,front
+Sebonack Golf Club,5,bunker,left,338,351,15,left
+Sebonack Golf Club,5,bunker,right,296,333,45,
+Sebonack Golf Club,5,bunker,right,288,296,25,
+Sebonack Golf Club,5,bunker,left,293,327,15,front
+Sebonack Golf Club,5,bunker,right,268,277,5,
+Sebonack Golf Club,5,bunker,left,198,243,24,
+Sebonack Golf Club,5,bunker,right,114,122,14,
+Sebonack Golf Club,5,bunker,left,267,348,40,left
+Sebonack Golf Club,6,bunker,left,37,50,38,
+Sebonack Golf Club,6,bunker,left,68,79,41,
+Sebonack Golf Club,6,bunker,left,239,257,26,
+Sebonack Golf Club,6,bunker,right,241,276,21,
+Sebonack Golf Club,6,bunker,left,384,394,7,front
+Sebonack Golf Club,6,bunker,right,406,406,22,right
+Sebonack Golf Club,6,bunker,right,406,406,39,right
+Sebonack Golf Club,6,bunker,left,78,156,32,
+Sebonack Golf Club,7,bunker,right,38,49,47,
+Sebonack Golf Club,7,bunker,right,15,32,15,
+Sebonack Golf Club,7,bunker,left,7,30,1,
+Sebonack Golf Club,7,bunker,right,461,468,17,right
+Sebonack Golf Club,7,bunker,left,427,452,11,front
+Sebonack Golf Club,7,bunker,right,382,406,32,
+Sebonack Golf Club,7,bunker,left,408,421,15,
+Sebonack Golf Club,7,bunker,left,404,420,26,
+Sebonack Golf Club,7,bunker,left,386,401,15,
+Sebonack Golf Club,7,bunker,left,379,408,36,
+Sebonack Golf Club,7,bunker,left,366,379,19,
+Sebonack Golf Club,7,bunker,left,343,375,31,
+Sebonack Golf Club,7,bunker,left,329,344,3,
+Sebonack Golf Club,7,bunker,left,308,320,17,
+Sebonack Golf Club,7,bunker,left,312,326,28,
+Sebonack Golf Club,7,bunker,left,331,339,28,
+Sebonack Golf Club,7,bunker,right,290,298,24,
+Sebonack Golf Club,7,bunker,left,93,468,106,front
+Sebonack Golf Club,7,bunker,left,129,150,39,
+Sebonack Golf Club,7,water,left,318,468,82,left
+Sebonack Golf Club,7,bunker,left,0,0,18,
+Sebonack Golf Club,7,bunker,right,296,468,64,right
+Sebonack Golf Club,8,bunker,right,191,191,79,back
+Sebonack Golf Club,8,bunker,left,191,191,35,back
+Sebonack Golf Club,8,bunker,right,191,191,32,back
+Sebonack Golf Club,8,water,left,7,187,9,front
+Sebonack Golf Club,8,bunker,left,174,183,5,left
+Sebonack Golf Club,8,bunker,right,177,190,21,right
+Sebonack Golf Club,9,bunker,left,401,406,36,
+Sebonack Golf Club,9,bunker,left,251,262,25,
+Sebonack Golf Club,9,bunker,left,271,292,8,
+Sebonack Golf Club,9,bunker,right,251,265,29,
+Sebonack Golf Club,9,bunker,right,344,358,21,
+Sebonack Golf Club,9,bunker,left,416,445,33,
+Sebonack Golf Club,9,bunker,right,423,496,17,
+Sebonack Golf Club,9,bunker,left,491,516,47,
+Sebonack Golf Club,9,bunker,left,519,527,12,front
+Sebonack Golf Club,9,bunker,right,527,536,12,front
+Sebonack Golf Club,9,bunker,left,545,545,32,left
+Sebonack Golf Club,9,bunker,left,545,545,29,back
+Sebonack Golf Club,10,bunker,right,373,378,20,right
+Sebonack Golf Club,10,bunker,left,355,371,12,left
+Sebonack Golf Club,10,bunker,right,219,234,14,
+Sebonack Golf Club,10,bunker,right,92,160,4,
+Sebonack Golf Club,10,bunker,right,63,97,8,
+Sebonack Golf Club,10,bunker,right,291,319,40,
+Sebonack Golf Club,10,bunker,right,378,378,47,back
+Sebonack Golf Club,10,bunker,left,353,378,32,left
+Sebonack Golf Club,11,bunker,left,172,188,14,
+Sebonack Golf Club,11,bunker,left,196,211,25,
+Sebonack Golf Club,11,bunker,left,267,329,28,
+Sebonack Golf Club,11,bunker,right,429,445,21,right
+Sebonack Golf Club,11,bunker,right,445,445,25,back
+Sebonack Golf Club,11,bunker,right,445,445,53,back
+Sebonack Golf Club,11,bunker,left,445,445,33,back
+Sebonack Golf Club,11,bunker,right,63,74,46,
+Sebonack Golf Club,11,bunker,right,90,104,37,
+Sebonack Golf Club,11,bunker,right,103,111,46,
+Sebonack Golf Club,12,bunker,right,115,131,39,
+Sebonack Golf Club,12,bunker,right,163,173,13,right
+Sebonack Golf Club,12,bunker,left,151,166,13,left
+Sebonack Golf Club,12,bunker,left,137,149,3,front
+Sebonack Golf Club,12,bunker,right,130,173,34,right
+Sebonack Golf Club,12,bunker,right,117,126,19,
+Sebonack Golf Club,12,bunker,left,7,22,39,
+Sebonack Golf Club,12,bunker,left,0,0,40,
+Sebonack Golf Club,12,bunker,left,21,38,19,
+Sebonack Golf Club,13,bunker,right,81,130,12,
+Sebonack Golf Club,13,bunker,right,209,266,28,
+Sebonack Golf Club,13,bunker,left,281,313,23,
+Sebonack Golf Club,13,bunker,right,447,481,15,
+Sebonack Golf Club,13,bunker,right,501,511,19,
+Sebonack Golf Club,13,bunker,right,541,547,1,front
+Sebonack Golf Club,13,bunker,right,533,544,25,right
+Sebonack Golf Club,13,bunker,right,548,562,21,right
+Sebonack Golf Club,13,bunker,left,527,546,21,front
+Sebonack Golf Club,13,bunker,left,463,469,38,
+Sebonack Golf Club,14,bunker,left,0,61,23,
+Sebonack Golf Club,14,bunker,left,63,194,8,
+Sebonack Golf Club,14,bunker,left,154,173,37,
+Sebonack Golf Club,14,bunker,right,212,246,19,
+Sebonack Golf Club,14,bunker,left,290,309,24,
+Sebonack Golf Club,14,bunker,right,310,372,29,
+Sebonack Golf Club,14,bunker,right,356,377,47,
+Sebonack Golf Club,14,bunker,left,398,419,17,front
+Sebonack Golf Club,15,bunker,left,0,0,49,
+Sebonack Golf Club,15,bunker,right,8,33,9,
+Sebonack Golf Club,15,bunker,right,585,638,27,front
+Sebonack Golf Club,15,bunker,left,624,636,28,left
+Sebonack Golf Club,15,bunker,left,599,626,27,front
+Sebonack Golf Club,15,bunker,left,651,654,22,left
+Sebonack Golf Club,15,bunker,right,654,654,25,back
+Sebonack Golf Club,15,bunker,right,649,654,15,right
+Sebonack Golf Club,15,bunker,right,654,654,50,back
+Sebonack Golf Club,16,bunker,left,411,411,22,back
+Sebonack Golf Club,16,bunker,left,411,411,26,back
+Sebonack Golf Club,16,bunker,right,411,411,33,back
+Sebonack Golf Club,16,bunker,right,411,411,80,back
+Sebonack Golf Club,16,bunker,right,23,76,38,
+Sebonack Golf Club,16,bunker,right,0,0,47,
+Sebonack Golf Club,16,bunker,right,0,0,27,
+Sebonack Golf Club,16,bunker,right,0,8,18,
+Sebonack Golf Club,16,bunker,left,0,0,36,
+Sebonack Golf Club,16,bunker,right,239,260,25,
+Sebonack Golf Club,16,bunker,right,388,397,11,front
+Sebonack Golf Club,16,bunker,right,411,411,21,right
+Sebonack Golf Club,16,bunker,left,144,194,24,
+Sebonack Golf Club,17,bunker,left,0,0,26,
+Sebonack Golf Club,17,bunker,left,0,0,34,
+Sebonack Golf Club,17,bunker,left,0,0,45,
+Sebonack Golf Club,17,bunker,right,83,94,46,
+Sebonack Golf Club,17,bunker,left,151,162,4,
+Sebonack Golf Club,17,bunker,left,174,188,19,front
+Sebonack Golf Club,17,bunker,left,189,197,12,front
+Sebonack Golf Club,17,bunker,left,216,216,29,left
+Sebonack Golf Club,17,bunker,right,216,216,22,back
+Sebonack Golf Club,18,bunker,right,519,519,25,back
+Sebonack Golf Club,18,bunker,right,504,511,13,right
+Sebonack Golf Club,18,bunker,left,489,501,7,front
+Sebonack Golf Club,18,bunker,right,467,491,24,front
+Sebonack Golf Club,18,bunker,right,347,372,49,
+Sebonack Golf Club,18,bunker,right,267,306,28,
+Sebonack Golf Club,18,bunker,right,248,265,27,
+Sebonack Golf Club,18,bunker,right,44,110,42,
+Sebonack Golf Club,18,bunker,right,0,0,46,
+Baiting Hollow,1,water,right,77,165,40,
+Baiting Hollow,1,bunker,left,102,114,47,
+Baiting Hollow,1,bunker,left,310,318,13,front
+Baiting Hollow,1,bunker,left,350,357,14,left
+Baiting Hollow,1,bunker,right,344,354,15,right
+Baiting Hollow,1,bunker,right,325,336,10,front
+Baiting Hollow,1,bunker,right,256,270,21,
+Baiting Hollow,1,bunker,left,212,224,19,
+Baiting Hollow,1,bunker,left,174,188,10,
+Baiting Hollow,2,bunker,left,174,179,43,
+Baiting Hollow,2,bunker,left,196,237,29,
+Baiting Hollow,2,bunker,left,177,199,19,
+Baiting Hollow,2,bunker,left,153,169,18,
+Baiting Hollow,2,bunker,left,402,402,20,back
+Baiting Hollow,2,bunker,right,398,402,19,right
+Baiting Hollow,2,bunker,right,376,388,11,front
+Baiting Hollow,2,bunker,left,0,0,49,
+Baiting Hollow,2,bunker,left,0,0,48,
+Baiting Hollow,2,bunker,right,0,0,48,
+Baiting Hollow,2,water,right,223,303,43,
+Baiting Hollow,3,water,right,132,165,97,right
+Baiting Hollow,3,bunker,left,146,151,6,front
+Baiting Hollow,3,bunker,right,159,165,22,right
+Baiting Hollow,3,bunker,left,165,165,21,back
+Baiting Hollow,3,bunker,left,165,165,34,left
+Baiting Hollow,3,bunker,left,165,165,41,left
+Baiting Hollow,3,bunker,left,0,0,49,
+Baiting Hollow,4,bunker,left,24,33,28,
+Baiting Hollow,4,bunker,left,3,13,33,
+Baiting Hollow,4,bunker,left,0,6,49,
+Baiting Hollow,4,bunker,left,158,182,1,
+Baiting Hollow,4,bunker,right,201,230,32,
+Baiting Hollow,4,bunker,right,374,390,35,
+Baiting Hollow,4,bunker,right,393,404,34,
+Baiting Hollow,4,bunker,right,405,417,33,
+Baiting Hollow,4,bunker,left,410,431,11,front
+Baiting Hollow,4,bunker,right,458,458,26,right
+Baiting Hollow,4,bunker,right,12,23,21,
+Baiting Hollow,4,bunker,right,0,0,34,
+Baiting Hollow,4,bunker,right,0,0,48,
+Baiting Hollow,5,bunker,left,375,375,16,back
+Baiting Hollow,5,bunker,right,375,375,17,back
+Baiting Hollow,5,bunker,right,352,362,13,front
+Baiting Hollow,5,bunker,left,349,363,14,front
+Baiting Hollow,6,bunker,right,309,318,13,front
+Baiting Hollow,6,bunker,right,329,335,20,right
+Baiting Hollow,6,bunker,left,327,335,13,left
+Baiting Hollow,6,bunker,left,335,335,17,left
+Baiting Hollow,6,bunker,left,329,334,20,left
+Baiting Hollow,6,bunker,right,226,243,16,
+Baiting Hollow,6,bunker,left,229,239,18,
+Baiting Hollow,6,bunker,right,157,169,9,
+Baiting Hollow,6,bunker,right,127,153,17,
+Baiting Hollow,7,water,right,374,450,4,front
+Baiting Hollow,7,bunker,left,170,185,17,
+Baiting Hollow,7,bunker,left,192,207,19,
+Baiting Hollow,7,bunker,left,209,227,18,
+Baiting Hollow,7,bunker,left,327,344,9,
+Baiting Hollow,7,bunker,right,438,449,13,right
+Baiting Hollow,7,bunker,left,441,450,15,left
+Baiting Hollow,7,bunker,left,450,450,16,back
+Baiting Hollow,7,bunker,right,450,450,20,back
+Baiting Hollow,7,bunker,left,65,85,44,
+Baiting Hollow,8,bunker,right,0,0,33,
+Baiting Hollow,8,bunker,right,0,13,31,
+Baiting Hollow,8,bunker,right,158,160,17,right
+Baiting Hollow,8,bunker,left,141,152,15,left
+Baiting Hollow,8,bunker,left,130,137,7,front
+Baiting Hollow,9,bunker,right,27,47,35,
+Baiting Hollow,9,bunker,right,58,78,38,
+Baiting Hollow,9,bunker,left,387,387,20,left
+Baiting Hollow,9,bunker,right,369,378,11,front
+Baiting Hollow,9,bunker,left,367,378,16,left
+Baiting Hollow,9,bunker,left,193,201,47,
+Baiting Hollow,9,bunker,left,150,161,40,
+Baiting Hollow,9,bunker,left,280,292,47,
+Baiting Hollow,10,bunker,left,108,163,44,
+Baiting Hollow,10,bunker,left,179,200,30,
+Baiting Hollow,10,bunker,left,203,221,30,
+Baiting Hollow,10,bunker,right,172,195,17,
+Baiting Hollow,10,bunker,right,204,233,27,
+Baiting Hollow,10,bunker,left,321,327,0,front
+Baiting Hollow,10,bunker,left,333,345,18,left
+Baiting Hollow,10,bunker,left,345,345,20,back
+Baiting Hollow,10,bunker,right,335,345,18,right
+Baiting Hollow,10,bunker,right,0,0,46,
+Baiting Hollow,11,bunker,right,0,0,41,
+Baiting Hollow,11,bunker,right,0,0,31,
+Baiting Hollow,11,bunker,right,92,161,32,
+Baiting Hollow,11,bunker,left,207,234,16,
+Baiting Hollow,11,bunker,right,196,224,30,
+Baiting Hollow,11,bunker,right,375,381,16,right
+Baiting Hollow,11,bunker,left,379,389,23,left
+Baiting Hollow,11,water,left,348,389,20,left
+Baiting Hollow,12,bunker,right,221,236,26,
+Baiting Hollow,12,bunker,left,260,302,22,
+Baiting Hollow,12,bunker,left,349,359,5,front
+Baiting Hollow,12,bunker,left,349,358,17,front
+Baiting Hollow,12,bunker,left,360,368,20,left
+Baiting Hollow,12,bunker,left,370,377,25,left
+Baiting Hollow,12,bunker,left,377,377,21,left
+Baiting Hollow,12,bunker,right,352,372,21,right
+Baiting Hollow,12,bunker,right,142,156,49,
+Baiting Hollow,12,bunker,right,130,142,40,
+Baiting Hollow,13,water,left,147,147,75,back
+Baiting Hollow,13,bunker,left,64,79,42,
+Baiting Hollow,13,bunker,right,123,133,18,front
+Baiting Hollow,13,bunker,left,147,147,20,back
+Baiting Hollow,13,bunker,left,139,147,17,left
+Baiting Hollow,13,bunker,left,0,0,34,
+Baiting Hollow,14,water,left,310,372,35,
+Baiting Hollow,14,bunker,right,0,0,35,
+Baiting Hollow,14,bunker,left,30,38,32,
+Baiting Hollow,14,bunker,left,0,0,40,
+Baiting Hollow,14,bunker,right,324,339,39,
+Baiting Hollow,14,bunker,right,138,158,48,
+Baiting Hollow,14,bunker,left,309,355,21,
+Baiting Hollow,14,bunker,right,400,415,11,front
+Baiting Hollow,14,bunker,right,414,427,20,right
+Baiting Hollow,14,bunker,left,420,428,16,left
+Baiting Hollow,15,water,left,55,117,26,
+Baiting Hollow,15,water,right,99,124,7,
+Baiting Hollow,15,bunker,right,152,164,39,
+Baiting Hollow,15,bunker,left,212,212,16,back
+Baiting Hollow,15,bunker,right,212,212,22,right
+Baiting Hollow,15,bunker,right,193,200,14,front
+Baiting Hollow,15,bunker,left,196,211,16,left
+Baiting Hollow,15,bunker,right,0,35,22,
+Baiting Hollow,15,bunker,left,67,116,40,
+Baiting Hollow,15,bunker,left,0,6,26,
+Baiting Hollow,16,bunker,left,150,171,20,
+Baiting Hollow,16,bunker,left,182,201,17,
+Baiting Hollow,16,bunker,right,196,213,31,
+Baiting Hollow,16,bunker,right,215,236,28,
+Baiting Hollow,16,bunker,right,333,340,14,right
+Baiting Hollow,16,bunker,right,2,8,47,
+Baiting Hollow,16,bunker,right,0,0,32,
+Baiting Hollow,17,bunker,right,40,55,39,
+Baiting Hollow,17,bunker,right,15,37,37,
+Baiting Hollow,17,bunker,left,0,0,31,
+Baiting Hollow,17,bunker,left,90,114,45,
+Baiting Hollow,17,bunker,left,196,216,41,
+Baiting Hollow,17,bunker,left,218,237,35,
+Baiting Hollow,17,bunker,right,202,215,14,
+Baiting Hollow,17,bunker,right,191,216,27,
+Baiting Hollow,17,bunker,left,346,359,18,left
+Baiting Hollow,17,bunker,left,359,359,17,back
+Baiting Hollow,17,bunker,right,343,356,18,right
+Baiting Hollow,17,bunker,right,289,296,37,
+Baiting Hollow,17,bunker,right,309,315,44,
+Baiting Hollow,18,bunker,left,471,487,20,left
+Baiting Hollow,18,bunker,right,459,478,13,front
+Baiting Hollow,18,bunker,right,489,489,20,right
+Baiting Hollow,18,bunker,right,423,440,5,
+Baiting Hollow,18,bunker,left,269,301,30,
+Baiting Hollow,18,bunker,left,207,264,43,
+Baiting Hollow,18,bunker,left,169,191,48,
+Baiting Hollow,18,bunker,left,149,168,46,
+Brentwood Country Club,1,bunker,right,470,470,25,right
+Brentwood Country Club,1,bunker,right,463,470,23,right
+Brentwood Country Club,1,bunker,right,433,443,11,front
+Brentwood Country Club,1,bunker,left,460,470,20,left
+Brentwood Country Club,1,bunker,left,431,453,14,front
+Brentwood Country Club,1,bunker,right,470,470,38,right
+Brentwood Country Club,1,bunker,left,0,8,15,
+Brentwood Country Club,1,bunker,left,0,0,29,
+Brentwood Country Club,1,bunker,right,113,116,7,
+Brentwood Country Club,1,bunker,right,116,119,2,
+Brentwood Country Club,2,bunker,left,394,409,15,left
+Brentwood Country Club,2,bunker,right,381,404,16,right
+Brentwood Country Club,2,bunker,right,33,49,16,
+Brentwood Country Club,2,bunker,right,18,30,48,
+Brentwood Country Club,2,bunker,right,164,172,34,
+Brentwood Country Club,3,bunker,right,0,0,39,
+Brentwood Country Club,3,bunker,right,0,9,47,
+Brentwood Country Club,3,bunker,left,117,137,15,front
+Brentwood Country Club,3,bunker,left,144,156,21,left
+Brentwood Country Club,3,bunker,right,156,156,20,back
+Brentwood Country Club,3,bunker,right,130,148,23,right
+Brentwood Country Club,4,bunker,left,435,448,34,left
+Brentwood Country Club,4,bunker,left,414,432,29,
+Brentwood Country Club,4,bunker,left,392,402,43,
+Brentwood Country Club,4,bunker,right,16,49,30,
+Brentwood Country Club,4,bunker,right,455,461,17,right
+Brentwood Country Club,4,bunker,left,459,461,19,left
+Brentwood Country Club,4,bunker,left,429,449,17,front
+Brentwood Country Club,4,bunker,left,72,75,31,
+Brentwood Country Club,4,bunker,left,74,78,35,
+Brentwood Country Club,5,bunker,left,92,92,19,left
+Brentwood Country Club,5,bunker,left,92,92,14,back
+Brentwood Country Club,5,bunker,right,92,92,16,right
+Brentwood Country Club,5,bunker,right,76,83,18,right
+Brentwood Country Club,5,bunker,right,67,75,9,front
+Brentwood Country Club,5,bunker,left,67,78,5,front
+Brentwood Country Club,6,bunker,right,0,0,19,
+Brentwood Country Club,6,bunker,right,0,5,24,
+Brentwood Country Club,6,bunker,right,4,11,42,
+Brentwood Country Club,6,bunker,left,12,31,49,
+Brentwood Country Club,6,bunker,left,0,5,32,
+Brentwood Country Club,7,bunker,right,184,194,8,
+Brentwood Country Club,7,bunker,right,340,340,24,right
+Brentwood Country Club,7,bunker,right,340,340,34,back
+Brentwood Country Club,7,bunker,right,55,71,23,
+Brentwood Country Club,7,bunker,right,29,49,19,
+Brentwood Country Club,8,bunker,right,277,277,17,right
+Brentwood Country Club,8,bunker,left,248,270,15,front
+Brentwood Country Club,8,bunker,right,0,0,48,
+Brentwood Country Club,9,bunker,left,10,26,29,
+Brentwood Country Club,9,bunker,right,180,191,22,
+Brentwood Country Club,9,bunker,left,190,198,19,
+Brentwood Country Club,9,bunker,right,276,285,14,right
+Brentwood Country Club,9,bunker,left,292,292,17,left
+Brentwood Country Club,9,bunker,right,292,292,13,back
+Brentwood Country Club,9,bunker,right,12,27,47,
+Brentwood Country Club,9,bunker,right,23,30,21,
+Brentwood Country Club,10,bunker,right,84,96,21,
+Brentwood Country Club,10,bunker,right,0,0,36,
+Brentwood Country Club,10,bunker,left,253,268,14,left
+Brentwood Country Club,10,bunker,right,245,255,12,front
+Brentwood Country Club,11,bunker,left,291,291,23,back
+Brentwood Country Club,11,bunker,right,153,161,12,
+Brentwood Country Club,11,bunker,left,268,283,15,left
+Brentwood Country Club,11,bunker,right,272,291,26,right
+Brentwood Country Club,12,bunker,right,213,222,34,
+Brentwood Country Club,12,bunker,right,52,62,31,
+Brentwood Country Club,12,bunker,right,0,10,37,
+Brentwood Country Club,12,bunker,left,203,214,34,
+Brentwood Country Club,12,bunker,right,338,354,13,front
+Brentwood Country Club,12,bunker,right,359,359,22,right
+Brentwood Country Club,13,bunker,left,7,18,32,
+Brentwood Country Club,13,bunker,left,275,292,18,front
+Brentwood Country Club,13,bunker,right,270,281,9,front
+Brentwood Country Club,13,bunker,right,249,255,9,
+Brentwood Country Club,13,bunker,left,248,272,10,front
+Brentwood Country Club,14,bunker,right,0,0,43,
+Brentwood Country Club,14,bunker,right,106,136,30,right
+Brentwood Country Club,14,bunker,right,114,124,4,front
+Brentwood Country Club,14,bunker,left,121,139,18,left
+Brentwood Country Club,14,bunker,left,0,0,44,
+Brentwood Country Club,15,bunker,left,0,9,31,
+Brentwood Country Club,15,bunker,left,383,383,21,back
+Brentwood Country Club,15,bunker,left,375,383,25,left
+Brentwood Country Club,16,bunker,left,45,57,32,
+Brentwood Country Club,16,bunker,right,27,44,23,
+Brentwood Country Club,16,bunker,right,0,18,18,
+Brentwood Country Club,16,bunker,right,227,237,14,front
+Brentwood Country Club,16,bunker,left,224,231,1,front
+Brentwood Country Club,16,bunker,left,247,248,20,left
+Brentwood Country Club,16,bunker,left,248,248,15,back
+Brentwood Country Club,17,bunker,left,0,4,43,
+Brentwood Country Club,17,bunker,left,0,6,24,
+Brentwood Country Club,17,bunker,left,396,409,16,left
+Brentwood Country Club,18,bunker,left,0,0,42,
+Brentwood Country Club,18,bunker,right,343,356,15,right
+Brentwood Country Club,18,bunker,right,356,356,18,back
+Spring Lake Thunderbird,1,bunker,right,444,444,26,right
+Spring Lake Thunderbird,1,bunker,right,423,440,23,right
+Spring Lake Thunderbird,1,bunker,left,0,0,33,
+Spring Lake Thunderbird,1,bunker,right,4,18,43,
+Spring Lake Thunderbird,2,bunker,right,329,348,12,right
+Spring Lake Thunderbird,2,bunker,right,183,223,25,
+Spring Lake Thunderbird,3,bunker,right,205,205,17,right
+Spring Lake Thunderbird,3,bunker,left,184,197,16,left
+Spring Lake Thunderbird,3,water,left,99,180,29,
+Spring Lake Thunderbird,3,water,right,49,137,45,
+Spring Lake Thunderbird,4,bunker,right,67,78,46,
+Spring Lake Thunderbird,4,bunker,right,56,72,31,
+Spring Lake Thunderbird,4,bunker,left,464,479,14,left
+Spring Lake Thunderbird,4,bunker,left,23,32,48,
+Spring Lake Thunderbird,5,bunker,left,343,343,13,back
+Spring Lake Thunderbird,5,bunker,right,340,343,18,right
+Spring Lake Thunderbird,5,bunker,right,316,328,5,front
+Spring Lake Thunderbird,5,water,left,99,289,34,
+Spring Lake Thunderbird,5,bunker,left,0,0,49,
+Spring Lake Thunderbird,6,bunker,left,35,53,48,
+Spring Lake Thunderbird,6,bunker,left,143,158,20,front
+Spring Lake Thunderbird,6,bunker,left,160,174,19,left
+Spring Lake Thunderbird,6,bunker,right,148,161,11,front
+Spring Lake Thunderbird,6,bunker,right,132,146,10,front
+Spring Lake Thunderbird,6,bunker,right,0,12,43,
+Spring Lake Thunderbird,6,bunker,right,13,29,37,
+Spring Lake Thunderbird,7,bunker,right,0,0,34,
+Spring Lake Thunderbird,7,bunker,right,0,0,33,
+Spring Lake Thunderbird,7,bunker,right,416,425,22,right
+Spring Lake Thunderbird,7,bunker,left,395,416,22,left
+Spring Lake Thunderbird,7,water,left,307,332,26,
+Spring Lake Thunderbird,7,bunker,right,224,243,26,
+Spring Lake Thunderbird,8,bunker,right,395,409,14,right
+Spring Lake Thunderbird,8,bunker,right,418,419,18,right
+Spring Lake Thunderbird,8,bunker,left,392,407,16,left
+Spring Lake Thunderbird,8,bunker,left,414,419,18,left
+Spring Lake Thunderbird,8,bunker,left,419,419,23,back
+Spring Lake Thunderbird,9,bunker,left,519,519,17,back
+Spring Lake Thunderbird,9,bunker,right,508,518,17,right
+Spring Lake Thunderbird,9,bunker,right,491,502,13,front
+Spring Lake Thunderbird,9,bunker,right,424,436,19,
+Spring Lake Thunderbird,9,bunker,right,190,212,25,
+Spring Lake Thunderbird,10,bunker,left,301,316,7,front
+Spring Lake Thunderbird,10,bunker,right,307,323,19,front
+Spring Lake Thunderbird,11,bunker,right,222,245,13,
+Spring Lake Thunderbird,11,bunker,left,416,438,10,
+Spring Lake Thunderbird,11,bunker,left,478,487,7,front
+Spring Lake Thunderbird,11,bunker,right,502,502,19,back
+Spring Lake Thunderbird,12,bunker,right,249,272,46,
+Spring Lake Thunderbird,12,bunker,left,315,326,12,front
+Spring Lake Thunderbird,13,bunker,right,66,74,36,
+Spring Lake Thunderbird,13,bunker,right,96,106,48,
+Spring Lake Thunderbird,13,bunker,right,162,175,12,front
+Spring Lake Thunderbird,13,bunker,left,172,191,14,left
+Spring Lake Thunderbird,13,bunker,right,182,199,19,right
+Spring Lake Thunderbird,14,bunker,right,424,442,13,front
+Spring Lake Thunderbird,15,bunker,left,341,358,19,left
+Spring Lake Thunderbird,15,bunker,right,330,346,13,front
+Spring Lake Thunderbird,15,bunker,right,205,234,20,
+Spring Lake Thunderbird,16,bunker,left,52,69,37,
+Spring Lake Thunderbird,16,bunker,right,135,154,19,front
+Spring Lake Thunderbird,17,bunker,right,106,118,47,
+Spring Lake Thunderbird,17,bunker,right,0,0,30,
+Spring Lake Thunderbird,17,bunker,left,444,455,12,left
+Spring Lake Thunderbird,17,bunker,left,433,445,8,front
+Spring Lake Thunderbird,17,bunker,left,228,248,13,
+Spring Lake Thunderbird,17,bunker,left,200,213,12,
+Spring Lake Thunderbird,18,bunker,right,574,575,17,right
+Spring Lake Thunderbird,18,bunker,right,548,564,6,front
+Spring Lake Thunderbird,18,bunker,left,437,450,29,
+Spring Lake Thunderbird,18,bunker,left,237,256,26,
+Pine Hollow,1,bunker,right,490,517,10,front
+Pine Hollow,1,bunker,left,523,523,15,back
+Pine Hollow,1,bunker,left,523,523,16,left
+Pine Hollow,1,bunker,left,518,523,20,left
+Pine Hollow,1,bunker,left,503,512,27,left
+Pine Hollow,1,bunker,left,486,495,31,left
+Pine Hollow,1,bunker,left,477,491,29,front
+Pine Hollow,1,bunker,right,376,384,7,
+Pine Hollow,1,bunker,left,387,397,2,
+Pine Hollow,1,bunker,right,387,403,4,
+Pine Hollow,2,water,right,145,188,14,front
+Pine Hollow,2,bunker,right,0,4,46,
+Pine Hollow,2,bunker,right,0,0,44,
+Pine Hollow,2,bunker,right,0,0,43,
+Pine Hollow,2,bunker,left,195,195,22,left
+Pine Hollow,2,bunker,left,187,194,24,left
+Pine Hollow,2,bunker,left,169,186,20,left
+Pine Hollow,3,bunker,left,345,361,11,front
+Pine Hollow,3,bunker,right,354,371,19,right
+Pine Hollow,3,bunker,right,147,154,46,
+Pine Hollow,3,bunker,right,55,66,36,
+Pine Hollow,3,bunker,right,65,76,42,
+Pine Hollow,4,bunker,right,3,16,47,
+Pine Hollow,4,bunker,left,90,98,10,
+Pine Hollow,4,bunker,left,101,106,9,
+Pine Hollow,4,bunker,right,105,128,7,
+Pine Hollow,4,bunker,right,138,152,11,
+Pine Hollow,4,bunker,left,294,311,46,
+Pine Hollow,4,bunker,right,377,390,11,
+Pine Hollow,4,bunker,left,425,443,26,
+Pine Hollow,4,bunker,right,495,508,2,front
+Pine Hollow,4,bunker,right,511,519,10,front
+Pine Hollow,4,bunker,left,519,538,17,left
+Pine Hollow,4,bunker,right,524,542,14,right
+Pine Hollow,5,bunker,left,237,254,23,
+Pine Hollow,5,bunker,left,103,122,32,
+Pine Hollow,5,bunker,left,8,27,35,
+Pine Hollow,5,bunker,right,207,229,28,
+Pine Hollow,5,bunker,right,431,446,20,right
+Pine Hollow,5,bunker,right,401,413,30,front
+Pine Hollow,5,bunker,right,387,399,29,
+Pine Hollow,6,bunker,right,178,201,31,
+Pine Hollow,6,bunker,right,0,0,23,
+Pine Hollow,6,bunker,right,2,14,23,
+Pine Hollow,6,bunker,left,233,252,17,
+Pine Hollow,6,bunker,right,373,385,15,right
+Pine Hollow,6,bunker,left,372,388,15,left
+Pine Hollow,6,bunker,right,394,394,18,back
+Pine Hollow,6,bunker,left,394,394,19,back
+Pine Hollow,7,bunker,right,90,103,4,
+Pine Hollow,7,bunker,right,293,313,14,right
+Pine Hollow,7,bunker,left,291,300,10,front
+Pine Hollow,7,bunker,left,289,298,17,front
+Pine Hollow,7,bunker,left,299,311,15,left
+Pine Hollow,7,bunker,right,134,179,47,
+Pine Hollow,8,bunker,right,216,216,44,right
+Pine Hollow,8,bunker,right,23,43,34,
+Pine Hollow,8,bunker,right,160,189,11,front
+Pine Hollow,8,bunker,left,178,199,15,front
+Pine Hollow,8,bunker,left,126,143,47,
+Pine Hollow,9,bunker,right,3,12,31,
+Pine Hollow,9,bunker,right,0,2,29,
+Pine Hollow,9,bunker,left,124,144,40,
+Pine Hollow,9,bunker,left,186,202,24,
+Pine Hollow,9,bunker,left,203,250,24,
+Pine Hollow,9,bunker,left,253,264,21,
+Pine Hollow,9,bunker,left,241,257,17,
+Pine Hollow,9,bunker,right,215,229,21,
+Pine Hollow,9,bunker,right,235,247,28,
+Pine Hollow,9,bunker,right,258,270,31,
+Pine Hollow,9,bunker,right,320,350,17,front
+Pine Hollow,9,bunker,right,282,292,40,
+Pine Hollow,9,bunker,right,292,305,38,
+Pine Hollow,10,water,right,329,371,57,right
+Pine Hollow,10,bunker,right,35,55,49,
+Pine Hollow,10,bunker,left,211,219,21,
+Pine Hollow,10,bunker,left,220,248,25,
+Pine Hollow,10,bunker,left,254,260,27,
+Pine Hollow,10,bunker,left,263,279,22,
+Pine Hollow,10,bunker,left,253,266,13,
+Pine Hollow,10,bunker,left,353,368,19,left
+Pine Hollow,10,bunker,right,339,356,11,front
+Pine Hollow,10,bunker,left,114,122,40,
+Pine Hollow,10,bunker,left,104,114,37,
+Pine Hollow,11,water,right,70,137,13,
+Pine Hollow,11,water,left,88,155,42,
+Pine Hollow,11,water,left,39,80,37,
+Pine Hollow,11,bunker,right,9,31,41,
+Pine Hollow,11,bunker,right,167,178,10,front
+Pine Hollow,11,bunker,left,167,179,13,front
+Pine Hollow,12,water,left,49,117,16,
+Pine Hollow,12,water,left,124,165,23,
+Pine Hollow,12,bunker,left,25,36,44,
+Pine Hollow,12,bunker,right,182,192,28,
+Pine Hollow,12,bunker,right,194,208,21,
+Pine Hollow,12,bunker,left,343,348,13,front
+Pine Hollow,12,bunker,left,350,359,14,left
+Pine Hollow,12,bunker,right,344,362,13,front
+Pine Hollow,13,bunker,right,229,238,49,
+Pine Hollow,13,bunker,right,60,78,27,
+Pine Hollow,13,bunker,left,396,404,37,
+Pine Hollow,13,bunker,left,404,415,39,
+Pine Hollow,13,bunker,right,538,550,5,front
+Pine Hollow,13,bunker,left,548,567,19,left
+Pine Hollow,13,bunker,left,0,7,32,
+Pine Hollow,14,bunker,right,163,163,48,back
+Pine Hollow,14,bunker,left,33,46,32,
+Pine Hollow,14,bunker,left,138,149,14,front
+Pine Hollow,14,bunker,left,154,163,16,left
+Pine Hollow,14,bunker,right,139,156,20,right
+Pine Hollow,14,bunker,right,114,140,5,front
+Pine Hollow,14,bunker,left,163,163,18,back
+Pine Hollow,15,bunker,right,386,386,39,right
+Pine Hollow,15,bunker,right,185,197,43,
+Pine Hollow,15,bunker,left,0,0,24,
+Pine Hollow,15,bunker,left,0,0,45,
+Pine Hollow,15,bunker,left,292,300,41,
+Pine Hollow,15,bunker,left,281,292,40,
+Pine Hollow,15,bunker,left,110,130,43,
+Pine Hollow,15,bunker,left,196,205,22,
+Pine Hollow,15,bunker,left,213,219,19,
+Pine Hollow,15,bunker,left,230,254,18,
+Pine Hollow,15,bunker,left,353,374,13,front
+Pine Hollow,16,bunker,right,104,121,46,
+Pine Hollow,16,bunker,right,0,0,36,
+Pine Hollow,16,bunker,right,244,254,38,
+Pine Hollow,16,bunker,right,248,259,31,
+Pine Hollow,16,bunker,right,256,269,29,
+Pine Hollow,16,bunker,right,264,272,37,
+Pine Hollow,16,bunker,right,352,363,18,right
+Pine Hollow,16,bunker,right,341,350,15,front
+Pine Hollow,16,bunker,left,338,352,9,front
+Pine Hollow,17,bunker,left,363,384,21,left
+Pine Hollow,17,bunker,left,176,183,44,
+Pine Hollow,17,bunker,left,168,176,39,
+Pine Hollow,17,bunker,left,220,228,11,
+Pine Hollow,17,bunker,left,227,235,5,
+Pine Hollow,17,bunker,right,351,362,4,front
+Pine Hollow,17,bunker,right,327,343,2,front
+Pine Hollow,18,bunker,left,0,0,49,
+Pine Hollow,18,bunker,right,62,71,43,
+Pine Hollow,18,bunker,right,47,58,47,
+Pine Hollow,18,bunker,right,43,61,40,
+Pine Hollow,18,bunker,left,240,262,20,
+Pine Hollow,18,bunker,left,214,230,46,
+Pine Hollow,18,bunker,left,111,121,44,
+Pine Hollow,18,bunker,left,87,103,47,
+Pine Hollow,18,bunker,left,432,439,25,left
+Pine Hollow,18,bunker,left,441,450,24,left
+Pine Hollow,18,bunker,right,414,439,11,front
+Swan Lake,1,water,right,330,397,32,front
+Swan Lake,1,bunker,left,372,394,16,front
+Swan Lake,1,bunker,right,232,249,4,
+Swan Lake,1,bunker,right,207,219,1,
+Swan Lake,2,bunker,left,528,538,9,front
+Swan Lake,2,bunker,left,557,557,21,left
+Swan Lake,2,bunker,right,391,415,3,
+Swan Lake,2,bunker,left,246,274,15,
+Swan Lake,3,bunker,left,25,35,47,
+Swan Lake,3,bunker,left,0,5,37,
+Swan Lake,3,bunker,left,290,317,48,
+Swan Lake,3,bunker,left,425,447,14,left
+Swan Lake,3,bunker,right,429,446,16,right
+Swan Lake,3,bunker,right,403,426,17,front
+Swan Lake,3,bunker,right,281,304,3,
+Swan Lake,3,bunker,right,244,267,8,
+Swan Lake,4,bunker,right,0,0,41,
+Swan Lake,4,bunker,right,0,2,37,
+Swan Lake,4,bunker,left,1,16,37,
+Swan Lake,4,bunker,left,30,42,39,
+Swan Lake,4,bunker,left,167,180,15,front
+Swan Lake,4,bunker,left,194,208,21,left
+Swan Lake,4,bunker,left,214,214,23,back
+Swan Lake,5,bunker,left,323,339,0,front
+Swan Lake,5,bunker,left,341,357,21,left
+Swan Lake,5,bunker,left,202,231,21,
+Swan Lake,5,bunker,right,0,0,36,
+Swan Lake,5,water,right,31,188,42,
+Swan Lake,6,bunker,left,485,493,7,front
+Swan Lake,6,bunker,right,404,441,11,
+Swan Lake,6,bunker,right,363,391,11,
+Swan Lake,6,bunker,left,193,220,28,
+Swan Lake,6,bunker,left,214,229,49,
+Swan Lake,7,water,left,42,92,48,
+Swan Lake,7,water,right,149,152,88,back
+Swan Lake,7,bunker,left,122,143,19,left
+Swan Lake,7,bunker,right,103,124,11,front
+Swan Lake,8,bunker,left,365,384,31,left
+Swan Lake,8,bunker,left,347,364,20,front
+Swan Lake,8,bunker,right,348,361,5,front
+Swan Lake,8,water,right,0,8,36,
+Swan Lake,8,bunker,right,180,207,11,
+Swan Lake,9,bunker,right,48,61,41,
+Swan Lake,9,water,right,402,409,38,right
+Swan Lake,9,bunker,left,264,303,0,
+Swan Lake,9,bunker,right,202,229,37,
+Swan Lake,10,bunker,left,331,357,28,left
+Swan Lake,10,bunker,right,317,350,11,front
+Swan Lake,11,bunker,left,352,365,7,front
+Swan Lake,12,bunker,right,481,492,1,front
+Swan Lake,12,water,right,519,519,92,back
+Swan Lake,13,water,right,0,155,24,
+Swan Lake,13,bunker,left,290,310,8,front
+Swan Lake,13,bunker,right,293,311,13,front
+Swan Lake,13,bunker,left,200,223,13,
+Swan Lake,13,bunker,left,235,254,11,
+Swan Lake,14,bunker,right,0,16,43,
+Swan Lake,14,bunker,right,173,179,13,front
+Swan Lake,14,bunker,left,153,187,11,front
+Swan Lake,14,bunker,left,108,151,4,
+Swan Lake,15,water,right,0,82,24,
+Swan Lake,15,bunker,right,463,477,25,right
+Swan Lake,15,bunker,left,437,455,9,front
+Swan Lake,15,bunker,right,399,416,12,
+Swan Lake,15,water,left,444,477,93,left
+Swan Lake,16,water,left,88,181,45,
+Swan Lake,16,bunker,left,153,168,10,front
+Swan Lake,17,bunker,right,342,351,30,right
+Swan Lake,17,bunker,right,366,366,25,back
+Swan Lake,17,bunker,right,161,203,37,
+Swan Lake,18,water,right,42,228,23,
+Swan Lake,18,water,right,230,339,5,front
+Swan Lake,18,bunker,right,335,349,1,front
+Swan Lake,18,bunker,left,0,0,49,
+Black Bear,1,bunker,left,304,326,18,front
+Black Bear,1,bunker,right,282,292,17,
+Black Bear,1,bunker,left,189,211,28,
+Black Bear,2,bunker,right,149,167,25,
+Black Bear,2,bunker,left,201,218,25,
+Black Bear,2,bunker,right,220,249,18,
+Black Bear,2,bunker,left,411,423,17,left
+Black Bear,2,bunker,right,423,423,23,right
+Black Bear,2,water,right,375,423,110,right
+Black Bear,2,bunker,right,192,215,46,
+Black Bear,3,bunker,right,204,221,23,
+Black Bear,3,bunker,right,235,252,20,
+Black Bear,3,bunker,left,351,366,34,front
+Black Bear,3,bunker,left,373,389,33,left
+Black Bear,4,bunker,right,347,347,15,back
+Black Bear,4,bunker,left,258,267,15,
+Black Bear,4,bunker,left,230,238,29,
+Black Bear,4,bunker,left,281,293,29,
+Black Bear,5,bunker,left,128,128,17,back
+Black Bear,5,bunker,left,124,128,19,left
+Black Bear,5,bunker,right,104,116,8,front
+Black Bear,6,bunker,right,0,0,48,
+Black Bear,6,bunker,left,214,239,29,
+Black Bear,6,bunker,right,377,391,2,
+Black Bear,6,bunker,left,379,399,13,
+Black Bear,6,bunker,left,388,405,25,
+Black Bear,6,bunker,right,441,460,11,front
+Black Bear,6,bunker,left,445,468,24,left
+Black Bear,7,water,right,0,159,21,front
+Black Bear,7,bunker,right,109,120,21,front
+Black Bear,8,bunker,right,190,203,21,
+Black Bear,8,bunker,right,252,288,10,front
+Black Bear,9,bunker,right,212,229,38,
+Black Bear,9,bunker,right,342,360,18,
+Black Bear,9,bunker,left,384,415,27,left
+Black Bear,10,bunker,left,211,259,29,
+Black Bear,10,bunker,left,11,49,29,
+Black Bear,10,bunker,right,178,212,37,
+Black Bear,10,bunker,right,324,329,8,front
+Black Bear,10,bunker,right,311,318,10,front
+Black Bear,11,bunker,left,93,119,11,front
+Black Bear,11,bunker,right,126,126,15,back
+Black Bear,11,bunker,right,91,100,17,front
+Black Bear,12,bunker,right,218,247,12,
+Black Bear,12,bunker,left,281,286,16,left
+Black Bear,12,bunker,right,286,286,44,
+Black Bear,13,bunker,right,240,283,25,
+Black Bear,13,bunker,right,460,469,28,
+Black Bear,13,bunker,right,471,481,28,front
+Black Bear,13,bunker,right,481,490,24,front
+Black Bear,14,bunker,left,95,112,18,front
+Black Bear,14,bunker,right,128,130,17,right
+Black Bear,15,bunker,right,201,237,49,
+Black Bear,15,bunker,left,178,198,18,
+Black Bear,15,bunker,left,203,210,9,front
+Black Bear,15,bunker,right,204,211,9,front
+Black Bear,15,bunker,left,227,237,26,left
+Black Bear,16,bunker,right,396,414,16,front
+Black Bear,16,bunker,left,336,342,18,
+Black Bear,16,bunker,right,312,326,16,
+Black Bear,16,bunker,left,231,251,20,
+Black Bear,16,bunker,right,202,223,27,
+Black Bear,16,bunker,right,178,196,32,
+Black Bear,17,bunker,right,95,107,45,
+Black Bear,17,bunker,left,80,98,44,
+Black Bear,17,bunker,left,205,266,28,
+Black Bear,17,bunker,left,285,331,18,front
+Black Bear,17,bunker,left,0,0,43,
+Black Bear,18,bunker,right,168,186,38,
+Black Bear,18,bunker,right,82,112,44,
+Black Bear,18,bunker,left,221,238,24,
+Black Bear,18,bunker,left,320,345,10,left
+Black Bear,18,bunker,right,121,145,14,
+Mill Pond,1,water,left,62,188,18,
+Mill Pond,1,bunker,right,332,350,3,front
+Mill Pond,1,bunker,left,30,56,18,
+Mill Pond,2,water,left,231,384,54,front
+Mill Pond,2,bunker,left,69,86,41,
+Mill Pond,2,bunker,left,383,394,25,left
+Mill Pond,2,bunker,right,365,379,8,front
+Mill Pond,2,bunker,right,302,304,43,
+Mill Pond,2,bunker,right,46,55,48,
+Mill Pond,2,bunker,left,0,0,35,
+Mill Pond,3,bunker,right,140,155,46,
+Mill Pond,3,bunker,left,223,233,0,
+Mill Pond,3,bunker,left,229,241,10,
+Mill Pond,3,bunker,left,179,200,12,
+Mill Pond,3,bunker,right,377,391,14,
+Mill Pond,3,bunker,right,477,477,19,right
+Mill Pond,3,bunker,left,448,460,7,front
+Mill Pond,3,bunker,left,457,467,16,left
+Mill Pond,3,bunker,left,434,451,18,front
+Mill Pond,4,bunker,left,18,30,48,
+Mill Pond,4,bunker,right,79,92,14,
+Mill Pond,4,bunker,right,121,127,11,front
+Mill Pond,4,bunker,right,131,141,19,right
+Mill Pond,4,bunker,right,0,0,45,
+Mill Pond,5,bunker,left,235,235,20,
+Mill Pond,5,bunker,right,79,93,45,
+Mill Pond,5,bunker,right,44,51,48,
+Mill Pond,5,bunker,right,31,41,40,
+Mill Pond,5,bunker,right,304,322,14,front
+Mill Pond,5,bunker,right,177,203,17,
+Mill Pond,6,bunker,right,112,126,7,
+Mill Pond,6,bunker,left,155,168,27,left
+Mill Pond,6,bunker,left,173,175,28,left
+Mill Pond,7,bunker,right,369,383,15,front
+Mill Pond,7,bunker,right,349,359,17,front
+Mill Pond,7,bunker,right,155,165,41,
+Mill Pond,8,water,left,187,404,96,left
+Mill Pond,8,bunker,right,45,59,41,
+Mill Pond,8,bunker,right,69,80,42,
+Mill Pond,8,bunker,right,404,404,19,back
+Mill Pond,8,bunker,right,404,404,23,right
+Mill Pond,8,bunker,right,391,404,41,right
+Mill Pond,8,bunker,right,213,226,18,
+Mill Pond,8,bunker,right,240,245,25,
+Mill Pond,8,bunker,right,246,259,16,
+Mill Pond,8,bunker,right,263,275,22,
+Mill Pond,8,bunker,right,258,268,40,
+Mill Pond,9,bunker,right,51,65,44,
+Mill Pond,9,bunker,left,77,90,27,
+Mill Pond,9,bunker,left,62,74,30,
+Mill Pond,9,bunker,left,36,57,31,
+Mill Pond,9,bunker,left,396,398,23,left
+Mill Pond,9,bunker,left,363,382,17,front
+Mill Pond,9,bunker,left,336,350,9,
+Mill Pond,10,water,right,12,181,37,front
+Mill Pond,10,bunker,left,181,181,16,back
+Mill Pond,11,bunker,left,306,332,21,front
+Mill Pond,11,water,right,53,270,30,
+Mill Pond,11,bunker,right,339,350,13,front
+Mill Pond,12,bunker,right,455,483,1,front
+Mill Pond,12,bunker,left,252,266,25,
+Mill Pond,12,bunker,left,235,246,29,
+Mill Pond,12,bunker,left,218,227,32,
+Mill Pond,12,bunker,left,205,213,33,
+Mill Pond,12,bunker,right,0,0,31,
+Mill Pond,13,bunker,left,164,180,11,
+Mill Pond,13,bunker,right,203,208,21,
+Mill Pond,13,bunker,left,237,252,19,
+Mill Pond,13,bunker,right,274,286,17,right
+Mill Pond,14,bunker,right,106,117,49,
+Mill Pond,14,bunker,right,28,39,45,
+Mill Pond,14,bunker,right,132,153,13,front
+Mill Pond,15,bunker,left,397,424,17,front
+Mill Pond,15,bunker,left,325,344,21,
+Mill Pond,15,bunker,left,297,308,24,
+Mill Pond,15,bunker,left,277,290,31,
+Mill Pond,15,bunker,left,223,253,34,
+Mill Pond,16,bunker,left,139,166,2,front
+Mill Pond,17,bunker,right,351,369,18,front
+Mill Pond,17,bunker,right,310,340,21,
+Mill Pond,17,bunker,left,181,208,24,
+Mill Pond,18,bunker,right,0,6,36,
+Mill Pond,18,bunker,left,479,502,18,left
+Mill Pond,18,bunker,right,475,482,24,front
+Mill Pond,18,bunker,right,224,243,11,
+Mill Pond,18,bunker,right,208,217,15,
+Mill Pond,18,bunker,right,194,205,22,
+Willow Creek Hamlet Course,1,bunker,left,142,152,15,
+Willow Creek Hamlet Course,1,bunker,left,230,247,24,
+Willow Creek Hamlet Course,1,bunker,right,223,253,27,
+Willow Creek Hamlet Course,1,bunker,right,246,270,16,
+Willow Creek Hamlet Course,1,bunker,left,318,333,19,left
+Willow Creek Hamlet Course,1,bunker,right,333,333,15,right
+Willow Creek Hamlet Course,1,bunker,right,333,333,46,
+Willow Creek Hamlet Course,2,bunker,right,79,95,42,
+Willow Creek Hamlet Course,2,bunker,left,40,105,12,front
+Willow Creek Hamlet Course,2,bunker,left,103,111,28,left
+Willow Creek Hamlet Course,2,bunker,left,120,126,32,left
+Willow Creek Hamlet Course,2,bunker,left,114,120,13,front
+Willow Creek Hamlet Course,2,bunker,right,110,115,21,front
+Willow Creek Hamlet Course,2,bunker,left,132,132,20,back
+Willow Creek Hamlet Course,2,bunker,right,132,132,23,back
+Willow Creek Hamlet Course,2,bunker,right,132,132,31,right
+Willow Creek Hamlet Course,3,bunker,left,0,2,41,
+Willow Creek Hamlet Course,3,bunker,left,0,0,27,
+Willow Creek Hamlet Course,3,bunker,left,0,0,46,
+Willow Creek Hamlet Course,3,bunker,left,0,0,44,
+Willow Creek Hamlet Course,3,bunker,right,249,307,27,
+Willow Creek Hamlet Course,3,bunker,left,255,280,21,
+Willow Creek Hamlet Course,3,bunker,right,173,226,28,
+Willow Creek Hamlet Course,4,bunker,right,170,199,24,right
+Willow Creek Hamlet Course,4,bunker,left,146,180,7,front
+Willow Creek Hamlet Course,4,bunker,left,95,137,0,
+Willow Creek Hamlet Course,5,bunker,left,221,254,2,
+Willow Creek Hamlet Course,5,bunker,left,348,367,6,
+Willow Creek Hamlet Course,5,bunker,left,342,359,19,
+Willow Creek Hamlet Course,5,bunker,left,362,372,22,
+Willow Creek Hamlet Course,5,bunker,right,365,394,10,
+Willow Creek Hamlet Course,5,bunker,right,403,414,12,
+Willow Creek Hamlet Course,5,bunker,right,417,445,30,right
+Willow Creek Hamlet Course,5,water,right,289,457,78,right
+Willow Creek Hamlet Course,6,bunker,right,175,206,23,
+Willow Creek Hamlet Course,6,bunker,left,262,295,20,
+Willow Creek Hamlet Course,6,bunker,left,362,398,9,front
+Willow Creek Hamlet Course,6,bunker,right,396,413,36,right
+Willow Creek Hamlet Course,6,water,right,252,391,44,
+Willow Creek Hamlet Course,7,bunker,left,48,141,8,
+Willow Creek Hamlet Course,7,bunker,left,213,254,28,
+Willow Creek Hamlet Course,7,bunker,left,289,310,20,front
+Willow Creek Hamlet Course,7,bunker,right,291,308,17,front
+Willow Creek Hamlet Course,8,bunker,left,370,370,25,back
+Willow Creek Hamlet Course,8,bunker,left,370,370,23,left
+Willow Creek Hamlet Course,8,bunker,left,238,263,33,
+Willow Creek Hamlet Course,8,water,right,37,359,54,front
+Willow Creek Hamlet Course,9,bunker,left,68,90,46,
+Willow Creek Hamlet Course,9,bunker,left,549,564,23,left
+Willow Creek Hamlet Course,9,bunker,right,466,504,23,
+Willow Creek Hamlet Course,9,bunker,left,257,266,33,
+Willow Creek Hamlet Course,9,bunker,left,237,258,27,
+Willow Creek Hamlet Course,9,water,right,130,210,26,
+Willow Creek Hamlet Course,9,water,right,248,398,26,
+Willow Creek Hamlet Course,9,water,left,346,564,37,front
+Willow Creek Hamlet Course,10,bunker,right,354,361,19,right
+Willow Creek Hamlet Course,10,bunker,right,345,348,28,right
+Willow Creek Hamlet Course,10,bunker,right,336,348,25,right
+Willow Creek Hamlet Course,10,bunker,right,350,358,6,front
+Willow Creek Hamlet Course,10,bunker,left,318,351,2,front
+Willow Creek Hamlet Course,10,bunker,left,331,338,10,front
+Willow Creek Hamlet Course,10,bunker,right,330,339,12,front
+Willow Creek Hamlet Course,10,bunker,right,228,246,9,
+Willow Creek Hamlet Course,10,bunker,left,258,278,23,
+Willow Creek Hamlet Course,10,bunker,left,43,89,35,
+Willow Creek Hamlet Course,10,bunker,left,367,371,40,left
+Willow Creek Hamlet Course,10,bunker,left,371,371,47,left
+Willow Creek Hamlet Course,10,water,left,44,288,31,
+Willow Creek Hamlet Course,11,bunker,right,0,2,39,
+Willow Creek Hamlet Course,11,bunker,right,96,159,3,front
+Willow Creek Hamlet Course,11,bunker,right,169,198,21,right
+Willow Creek Hamlet Course,11,bunker,left,177,195,13,front
+Willow Creek Hamlet Course,12,bunker,right,0,0,39,
+Willow Creek Hamlet Course,12,bunker,right,214,238,25,
+Willow Creek Hamlet Course,12,bunker,left,233,256,25,
+Willow Creek Hamlet Course,12,bunker,left,265,292,21,
+Willow Creek Hamlet Course,12,bunker,left,372,382,10,front
+Willow Creek Hamlet Course,12,water,right,35,237,33,
+Willow Creek Hamlet Course,12,water,right,255,384,33,front
+Willow Creek Hamlet Course,13,bunker,right,170,188,16,
+Willow Creek Hamlet Course,13,bunker,left,223,251,20,
+Willow Creek Hamlet Course,13,bunker,left,306,331,18,
+Willow Creek Hamlet Course,13,bunker,left,442,473,19,
+Willow Creek Hamlet Course,13,bunker,left,529,551,16,front
+Willow Creek Hamlet Course,13,bunker,right,539,557,21,front
+Willow Creek Hamlet Course,14,bunker,right,0,0,29,
+Willow Creek Hamlet Course,14,bunker,left,161,170,14,front
+Willow Creek Hamlet Course,14,bunker,right,168,182,6,front
+Willow Creek Hamlet Course,14,bunker,left,200,200,19,back
+Willow Creek Hamlet Course,14,bunker,right,200,200,14,back
+Willow Creek Hamlet Course,14,bunker,left,200,200,43,
+Willow Creek Hamlet Course,14,water,right,30,200,32,front
+Willow Creek Hamlet Course,15,bunker,right,156,175,47,
+Willow Creek Hamlet Course,15,bunker,left,0,0,38,
+Willow Creek Hamlet Course,15,bunker,left,318,346,25,
+Willow Creek Hamlet Course,15,bunker,left,384,395,47,
+Willow Creek Hamlet Course,15,bunker,right,544,544,22,back
+Willow Creek Hamlet Course,15,bunker,left,517,542,25,left
+Willow Creek Hamlet Course,15,bunker,left,467,482,33,
+Willow Creek Hamlet Course,15,bunker,left,407,428,25,
+Willow Creek Hamlet Course,15,bunker,right,384,439,24,
+Willow Creek Hamlet Course,15,bunker,left,206,217,28,
+Willow Creek Hamlet Course,15,bunker,left,146,206,30,
+Willow Creek Hamlet Course,15,water,right,477,501,20,front
+Willow Creek Hamlet Course,15,water,right,381,463,39,
+Willow Creek Hamlet Course,15,water,right,309,355,18,
+Willow Creek Hamlet Course,15,water,left,266,310,34,
+Willow Creek Hamlet Course,16,bunker,right,164,164,14,back
+Willow Creek Hamlet Course,16,bunker,right,140,156,5,front
+Willow Creek Hamlet Course,16,bunker,left,32,50,47,
+Willow Creek Hamlet Course,16,bunker,left,75,98,46,
+Willow Creek Hamlet Course,16,water,right,81,164,0,right
+Willow Creek Hamlet Course,17,bunker,right,424,424,36,back
+Willow Creek Hamlet Course,17,bunker,left,424,424,30,back
+Willow Creek Hamlet Course,17,bunker,right,424,424,20,back
+Willow Creek Hamlet Course,17,bunker,right,382,390,9,front
+Willow Creek Hamlet Course,17,bunker,right,291,319,17,
+Willow Creek Hamlet Course,17,bunker,left,227,248,21,
+Willow Creek Hamlet Course,17,bunker,left,136,163,42,
+Willow Creek Hamlet Course,17,bunker,left,96,107,5,
+Willow Creek Hamlet Course,17,bunker,left,0,5,38,
+Willow Creek Hamlet Course,17,bunker,left,44,66,27,
+Willow Creek Hamlet Course,17,water,right,36,137,36,
+Willow Creek Hamlet Course,17,water,left,169,222,44,
+Willow Creek Hamlet Course,17,water,left,242,424,27,front
+Willow Creek Hamlet Course,18,bunker,right,0,0,41,
+Willow Creek Hamlet Course,18,bunker,right,51,79,36,
+Willow Creek Hamlet Course,18,bunker,left,424,424,17,back
+Willow Creek Hamlet Course,18,bunker,right,424,424,20,right
+Willow Creek Hamlet Course,18,bunker,left,399,424,28,left
+Willow Creek Hamlet Course,18,bunker,right,350,409,2,front
+Willow Creek Hamlet Course,18,bunker,right,234,344,9,
+Willow Creek Hamlet Course,18,bunker,left,258,287,30,
+Willow Creek Hamlet Course,18,water,right,352,424,73,right
+Willow Creek Hamlet Course,18,water,right,232,336,38,
+Wind Watch Hamlet Course,4,water,left,357,357,38,
+Wind Watch Hamlet Course,5,water,right,0,0,45,
+Wind Watch Hamlet Course,5,water,left,290,465,46,
+Wind Watch Hamlet Course,8,water,right,30,175,31,
+Wind Watch Hamlet Course,9,water,left,28,173,14,
+Wind Watch Hamlet Course,10,water,right,438,463,30,
+Wind Watch Hamlet Course,11,water,right,91,153,37,
+Wind Watch Hamlet Course,11,water,right,169,269,40,
+Wind Watch Hamlet Course,12,water,right,19,103,42,
+Wind Watch Hamlet Course,14,water,left,0,7,44,
+Wind Watch Hamlet Course,15,water,left,0,186,10,
+Wind Watch Hamlet Course,16,water,left,163,312,43,
+Wind Watch Hamlet Course,16,water,left,56,137,20,
+Wind Watch Hamlet Course,16,water,right,134,318,45,
+Wind Watch Hamlet Course,17,water,right,41,132,15,

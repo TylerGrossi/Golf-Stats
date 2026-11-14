@@ -1,0 +1,70 @@
+{
+  "model": "qwen3:8b",
+  "think": false,
+  "ctx": 16384,
+  "questions": 3,
+  "tool_accuracy": 1.0,
+  "tool_and_args_accuracy": 1.0,
+  "prompt_tokens": 3983,
+  "results": [
+    {
+      "id": 101,
+      "question": "I am playing bethpage green tomorrow, what are your recommendations for me to use off of the tee?",
+      "expected": [
+        "get_hole_recommendations"
+      ],
+      "expected_args": {
+        "course_name": "~green"
+      },
+      "got": "get_hole_recommendations",
+      "got_args": {
+        "course_name": "bethpage green"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3967,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 102,
+      "question": "How has my putting trended in the last couple of months, specifically since july and tell me my 1 putt rate compared to previous rounds, and my average putts/round.",
+      "expected": [
+        "get_putting_trends",
+        "get_putting_analysis"
+      ],
+      "expected_args": {},
+      "got": "get_putting_trends",
+      "got_args": {
+        "since": "2026-07-01"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3983,
+      "seconds": 0.4,
+      "reply": null
+    },
+    {
+      "id": 103,
+      "question": "What is my optimal launch angle for my driver? and what stats back this up.",
+      "expected": [
+        "get_driver_fitting_report",
+        "get_launch_angle_report"
+      ],
+      "expected_args": {},
+      "got": "get_driver_fitting_report",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3962,
+      "seconds": 0.3,
+      "reply": null
+    }
+  ]
+}

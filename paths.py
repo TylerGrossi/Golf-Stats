@@ -25,6 +25,12 @@ ARCHIVE = ROOT / "archive"
 # ── Raw (hand-maintained) ─────────────────────────────────────────────────────
 GOLF_STATS = RAW / "Golf Stats.xlsx"
 
+# Scorecard intake (scripts/log_round.py). Photos and the round JSON parsed from them
+# go in SCORECARDS; a timestamped copy of GOLF_STATS goes in BACKUPS before every write.
+# Both gitignored.
+SCORECARDS = RAW / "scorecards"
+BACKUPS = RAW / "backups"
+
 # ── Archived ──────────────────────────────────────────────────────────────────
 # Retired inputs. Nothing in the live pipeline reads these; DATA_CSV is kept only so
 # the notebook's exploratory "Feature Importances" section still runs.
@@ -37,6 +43,17 @@ CLUTCH_SCORES = DERIVED / "clutch_score_analysis.xlsx"
 CLUB_RANGES = DERIVED / "club_ranges.xlsx"
 CLUB_SELECTOR = DERIVED / "club_selector.xlsx"
 RECOMMENDATIONS = DERIVED / "golf_recommendations.xlsx"
+
+# ── Derived (written by scripts/build_course_geometry.py from OpenStreetMap) ──
+COURSE_HOLES = DERIVED / "course_holes.csv"
+COURSE_HAZARDS = DERIVED / "course_hazards.csv"
+OSM_CACHE = DATA / "osm_cache"  # raw Overpass downloads; gitignored
+# Written by scripts/export_course_strategy.py; read by Power BI's Recommendations table.
+COURSE_STRATEGY = DERIVED / "course_strategy.csv"
+
+# ── Output ────────────────────────────────────────────────────────────────────
+# PNGs from the MCP server's chart_* tools. Overwritten per chart name; gitignored.
+CHARTS = ROOT / "charts"
 
 
 def find_root(start: Path | None = None) -> Path:

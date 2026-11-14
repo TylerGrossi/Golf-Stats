@@ -203,7 +203,7 @@ table 'Rapsodo Course Stats'
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(GolfFile("data\raw\Golf Stats.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(GolfRoot & "data\raw\Golf Stats.xlsx"), null, true),
 				    #"Rapsodo Course Stats_Sheet" = Source{[Item="Rapsodo Course Stats",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Rapsodo Course Stats_Sheet", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Course", type text}, {"Club Type", type text}, {"Club Brand", type text}, {"Club Model", type text}, {"Carry Distance", type number}, {"Total Distance", type number}, {"Ball Speed", type number}, {"Launch Angle", type number}, {"Launch Direction", type number}, {"Apex", type number}, {"Side Carry", type number}, {"Club Speed", type number}, {"Smash Factor", type number}, {"Descent Angle", type number}})

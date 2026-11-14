@@ -122,7 +122,7 @@ table strokes_gained_summary
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(GolfFile("data\derived\strokes_gained_summary.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(GolfRoot & "data\derived\strokes_gained_summary.xlsx"), null, true),
 				    #"Round Summary_Sheet" = Source{[Item="Round Summary",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Round Summary_Sheet", [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Golfer", type text}, {"Date", type date}, {"Course", type text}, {"Tees", type text}, {"Hole Score", Int64.Type}, {"SG_Total", type number}, {"SG_T2G", type number}, {"SG_OTT", type number}, {"SG_Approach", type number}, {"SG_ARG", type number}, {"SG_Putting", type number}}),

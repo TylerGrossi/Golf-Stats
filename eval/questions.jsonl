@@ -1,0 +1,42 @@
+{"id": 1, "q": "How have my scores been over my last 10 rounds?", "expect": ["get_scoring_trends"], "args": {"last_n_rounds": 10}}
+{"id": 2, "q": "Make a chart of my scores over my last 20 rounds.", "expect": ["chart_scoring_trend"], "args": {"last_n_rounds": 20}}
+{"id": 3, "q": "What percent of holes do I make birdie, par, or bogey on?", "expect": ["get_scoring_distribution"]}
+{"id": 4, "q": "What's my 5-round rolling scoring average?", "expect": ["get_rolling_scoring_average"], "args": {"window": 5}}
+{"id": 5, "q": "Do I score better in the summer or the fall?", "expect": ["get_scoring_by_season"]}
+{"id": 6, "q": "How has my handicap changed over time?", "expect": ["get_handicap_trend"]}
+{"id": 7, "q": "Graph my handicap differential.", "expect": ["chart_handicap_trend"]}
+{"id": 8, "q": "Am I better on the front nine or the back nine?", "expect": ["get_front_vs_back_splits"]}
+{"id": 9, "q": "What are my average driver numbers from Trackman?", "expect": ["get_range_stats_summary"], "args": {"club": "d"}}
+{"id": 10, "q": "Give me the P10 through P90 breakdown of every Trackman metric for my pitching wedge.", "expect": ["get_range_stats_percentiles"], "args": {"club": "pw"}}
+{"id": 11, "q": "How does my 7 iron smash factor compare to tour players, including my peak contact?", "expect": ["get_smash_factor_deep"], "args": {"club": "7i"}}
+{"id": 12, "q": "What dates have I been to the range, and what clubs did I hit?", "expect": ["get_range_session_dates"]}
+{"id": 13, "q": "How has my 7 iron carry distance changed from range session to range session?", "expect": ["compare_range_sessions"], "args": {"club": "7i", "stat": "carry distance"}}
+{"id": 14, "q": "Compare my 2026-06-07 range session with my 2026-10-01 session.", "expect": ["get_session_comparison"], "args": {"date1": ["2026-06-07", "2026-10-01"], "date2": ["2026-06-07", "2026-10-01"]}}
+{"id": 15, "q": "What did my best range sessions look like?", "expect": ["get_peak_session_stats"]}
+{"id": 16, "q": "What's my safe, conservative carry distance with every club?", "expect": ["get_carry_percentiles_all_clubs"]}
+{"id": 17, "q": "Do I miss left or right with my driver, and how often am I within 20 yards of center?", "expect": ["get_dispersion_analysis"], "args": {"club": ["d", "driver"]}}
+{"id": 18, "q": "Is my driver ball speed improving over time, and is that trend statistically significant?", "expect": ["get_stat_trend_regression"], "args": {"club": "d", "stat": "ball speed"}}
+{"id": 19, "q": "Is my 8 iron really longer than my 9 iron, statistically?", "expect": ["compare_clubs_head_to_head"], "args": {"club1": ["8i", "9i"], "club2": ["8i", "9i"]}}
+{"id": 20, "q": "Which clubs am I launching too high or too low, and how is my contact efficiency?", "expect": ["get_launch_efficiency_report", "get_full_bag_fitting_report"]}
+{"id": 21, "q": "How consistent am I with my 6 iron?", "expect": ["get_club_consistency"], "args": {"club": "6i"}}
+{"id": 22, "q": "Are there any distance gaps or overlaps in my bag?", "expect": ["get_club_distance_gaps"]}
+{"id": 23, "q": "What club should I hit from 150 yards?", "expect": ["get_club_for_distance"], "args": {"distance": 150}}
+{"id": 24, "q": "What's my strokes gained breakdown over my last 10 rounds?", "expect": ["get_strokes_gained_summary"], "args": {"last_n_rounds": 10}}
+{"id": 25, "q": "Show me strokes gained for every round I've played, in a table.", "expect": ["get_strokes_gained_by_round"]}
+{"id": 26, "q": "Is my recent strokes gained trend different from my career baseline?", "expect": ["get_strokes_gained_rolling"]}
+{"id": 27, "q": "Make a radar chart of my strokes gained profile.", "expect": ["chart_strokes_gained_radar"]}
+{"id": 28, "q": "What's my make percentage from different putt distances?", "expect": ["get_putting_analysis", "none"], "note": "Putt distances are not recorded; saying so without a tool is correct."}
+{"id": 29, "q": "Are my putts per round trending down?", "expect": ["get_putting_trends"]}
+{"id": 30, "q": "How do I usually play at Bethpage Green?", "expect": ["get_course_breakdown", "get_course_improvement", "compare_course_groups"]}
+{"id": 31, "q": "Am I getting better at Bethpage Blue over time?", "expect": ["get_course_improvement"], "args": {"course_name": "~blue"}}
+{"id": 32, "q": "Give me a hole-by-hole game plan for Brentwood Country Club from the white tees.", "expect": ["get_hole_recommendations"], "args": {"course_name": "~brentwood", "tees": "white"}}
+{"id": 33, "q": "Do I finish rounds worse than I start them?", "expect": ["get_clutch_analysis"]}
+{"id": 34, "q": "Which of my stats matter most for my score?", "expect": ["get_stat_correlations"]}
+{"id": 35, "q": "How do I stack up against Ryan when we play together?", "expect": ["compare_with_partner"], "args": {"partner": "ryan"}}
+{"id": 36, "q": "Show a histogram of my sand wedge carry distances.", "expect": ["chart_club_carry_distribution"], "args": {"club": "sw"}}
+{"id": 37, "q": "Plot my driver shot dispersion.", "expect": ["chart_dispersion_scatter"], "args": {"club": "d"}}
+{"id": 38, "q": "Simulate the ball flight for every club in my bag on one chart.", "expect": ["chart_full_bag_flight_paths"]}
+{"id": 39, "q": "Do a club-fitter style report on my driver. Am I at optimal launch and spin?", "expect": ["get_driver_fitting_report"]}
+{"id": 40, "q": "Does my GIR or my fairway percentage relate more to my score?", "expect": ["get_gir_and_fairway_analysis", "get_stat_correlations"]}
+{"id": 41, "q": "What does smash factor mean in general?", "expect": []}
+{"id": 42, "q": "Thanks, that's really helpful!", "expect": []}

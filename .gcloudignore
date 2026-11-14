@@ -1,0 +1,13 @@
+# Whitelist: send only what the Dockerfile needs to Cloud Build. Everything else in the
+# repo (notebook, dashboards, eval, archive, scorecard photos, backups) stays local.
+/*
+!/Dockerfile
+!/requirements-server.txt
+!/paths.py
+!/golf_mcp.py
+!/data/
+/data/*
+!/data/raw/
+/data/raw/*
+!/data/raw/Golf Stats.xlsx
+!/data/derived/

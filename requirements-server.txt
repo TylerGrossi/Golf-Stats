@@ -1,0 +1,8 @@
+# Only what golf_mcp.py needs at runtime: used by the Cloud Run container (Dockerfile).
+# Keep in step with requirements.txt.
+mcp==1.27.0
+pandas==2.3.3
+numpy==2.4.1
+matplotlib==3.10.8
+openpyxl==3.1.5
+scipy==1.17.0

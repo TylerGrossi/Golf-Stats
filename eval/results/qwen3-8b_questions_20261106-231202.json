@@ -1,0 +1,828 @@
+{
+  "model": "qwen3:8b",
+  "think": false,
+  "ctx": 16384,
+  "questions": 42,
+  "tool_accuracy": 0.9523809523809523,
+  "tool_and_args_accuracy": 0.9523809523809523,
+  "prompt_tokens": 3841,
+  "results": [
+    {
+      "id": 1,
+      "question": "How have my scores been over my last 10 rounds?",
+      "expected": [
+        "get_scoring_trends"
+      ],
+      "expected_args": {
+        "last_n_rounds": 10
+      },
+      "got": "get_scoring_trends",
+      "got_args": {
+        "last_n_rounds": 10
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3824,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 2,
+      "question": "Make a chart of my scores over my last 20 rounds.",
+      "expected": [
+        "chart_scoring_trend"
+      ],
+      "expected_args": {
+        "last_n_rounds": 20
+      },
+      "got": "chart_scoring_trend",
+      "got_args": {
+        "last_n_rounds": 20
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3825,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 3,
+      "question": "What percent of holes do I make birdie, par, or bogey on?",
+      "expected": [
+        "get_scoring_distribution"
+      ],
+      "expected_args": {},
+      "got": "get_scoring_distribution",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3828,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 4,
+      "question": "What's my 5-round rolling scoring average?",
+      "expected": [
+        "get_rolling_scoring_average"
+      ],
+      "expected_args": {
+        "window": 5
+      },
+      "got": "get_rolling_scoring_average",
+      "got_args": {
+        "window": 5
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3821,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 5,
+      "question": "Do I score better in the summer or the fall?",
+      "expected": [
+        "get_scoring_by_season"
+      ],
+      "expected_args": {},
+      "got": "get_scoring_by_season",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3822,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 6,
+      "question": "How has my handicap changed over time?",
+      "expected": [
+        "get_handicap_trend"
+      ],
+      "expected_args": {},
+      "got": "get_handicap_trend",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3819,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 7,
+      "question": "Graph my handicap differential.",
+      "expected": [
+        "chart_handicap_trend"
+      ],
+      "expected_args": {},
+      "got": "chart_handicap_trend",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3816,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 8,
+      "question": "Am I better on the front nine or the back nine?",
+      "expected": [
+        "get_front_vs_back_splits"
+      ],
+      "expected_args": {},
+      "got": "get_front_vs_back_splits",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3823,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 9,
+      "question": "What are my average driver numbers from Trackman?",
+      "expected": [
+        "get_range_stats_summary"
+      ],
+      "expected_args": {
+        "club": "d"
+      },
+      "got": "get_range_stats_summary",
+      "got_args": {
+        "club": "d"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3821,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 10,
+      "question": "Give me the P10 through P90 breakdown of every Trackman metric for my pitching wedge.",
+      "expected": [
+        "get_range_stats_percentiles"
+      ],
+      "expected_args": {
+        "club": "pw"
+      },
+      "got": "get_range_stats_percentiles",
+      "got_args": {
+        "club": "pw"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3832,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 11,
+      "question": "How does my 7 iron smash factor compare to tour players, including my peak contact?",
+      "expected": [
+        "get_smash_factor_deep"
+      ],
+      "expected_args": {
+        "club": "7i"
+      },
+      "got": "get_smash_factor_deep",
+      "got_args": {
+        "club": "7i"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3829,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 12,
+      "question": "What dates have I been to the range, and what clubs did I hit?",
+      "expected": [
+        "get_range_session_dates"
+      ],
+      "expected_args": {},
+      "got": "get_range_session_dates",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3827,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 13,
+      "question": "How has my 7 iron carry distance changed from range session to range session?",
+      "expected": [
+        "compare_range_sessions"
+      ],
+      "expected_args": {
+        "club": "7i",
+        "stat": "carry distance"
+      },
+      "got": "chart_club_stats_over_time",
+      "got_args": {
+        "club": "7i",
+        "stat": "Carry Distance"
+      },
+      "n_calls": 1,
+      "tool_ok": false,
+      "args_ok": false,
+      "bad_args": [],
+      "prompt_tokens": 3827,
+      "seconds": 0.4,
+      "reply": null
+    },
+    {
+      "id": 14,
+      "question": "Compare my 2026-06-07 range session with my 2026-10-01 session.",
+      "expected": [
+        "get_session_comparison"
+      ],
+      "expected_args": {
+        "date1": [
+          "2026-06-07",
+          "2026-10-01"
+        ],
+        "date2": [
+          "2026-06-07",
+          "2026-10-01"
+        ]
+      },
+      "got": "get_session_comparison",
+      "got_args": {
+        "date2": "2026-10-01",
+        "date1": "2026-06-07"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3841,
+      "seconds": 0.6,
+      "reply": null
+    },
+    {
+      "id": 15,
+      "question": "What did my best range sessions look like?",
+      "expected": [
+        "get_peak_session_stats"
+      ],
+      "expected_args": {},
+      "got": "get_peak_session_stats",
+      "got_args": {
+        "top_n": 5
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3820,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 16,
+      "question": "What's my safe, conservative carry distance with every club?",
+      "expected": [
+        "get_carry_percentiles_all_clubs"
+      ],
+      "expected_args": {},
+      "got": "get_carry_percentiles_all_clubs",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3823,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 17,
+      "question": "Do I miss left or right with my driver, and how often am I within 20 feet of center?",
+      "expected": [
+        "get_dispersion_analysis"
+      ],
+      "expected_args": {
+        "club": "d"
+      },
+      "got": "get_dispersion_analysis",
+      "got_args": {
+        "club": "d"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3834,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 18,
+      "question": "Is my driver ball speed improving over time, and is that trend statistically significant?",
+      "expected": [
+        "get_stat_trend_regression"
+      ],
+      "expected_args": {
+        "club": "d",
+        "stat": "ball speed"
+      },
+      "got": "get_stat_trend_regression",
+      "got_args": {
+        "stat": "Ball Speed",
+        "club": "d"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3827,
+      "seconds": 0.4,
+      "reply": null
+    },
+    {
+      "id": 19,
+      "question": "Is my 8 iron really longer than my 9 iron, statistically?",
+      "expected": [
+        "compare_clubs_head_to_head"
+      ],
+      "expected_args": {
+        "club1": [
+          "8i",
+          "9i"
+        ],
+        "club2": [
+          "8i",
+          "9i"
+        ]
+      },
+      "got": "get_club_distance_gaps",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": false,
+      "args_ok": false,
+      "bad_args": [],
+      "prompt_tokens": 3826,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 20,
+      "question": "Which clubs am I launching too high or too low, and how is my contact efficiency?",
+      "expected": [
+        "get_launch_efficiency_report",
+        "get_full_bag_fitting_report"
+      ],
+      "expected_args": {},
+      "got": "get_launch_efficiency_report",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3829,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 21,
+      "question": "How consistent am I with my 6 iron?",
+      "expected": [
+        "get_club_consistency"
+      ],
+      "expected_args": {
+        "club": "6i"
+      },
+      "got": "get_club_consistency",
+      "got_args": {
+        "club": "6i"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3821,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 22,
+      "question": "Are there any distance gaps or overlaps in my bag?",
+      "expected": [
+        "get_club_distance_gaps"
+      ],
+      "expected_args": {},
+      "got": "get_club_distance_gaps",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3822,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 23,
+      "question": "What club should I hit from 150 yards?",
+      "expected": [
+        "get_club_for_distance"
+      ],
+      "expected_args": {
+        "distance": 150
+      },
+      "got": "get_club_for_distance",
+      "got_args": {
+        "distance": 150
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3823,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 24,
+      "question": "What's my strokes gained breakdown over my last 10 rounds?",
+      "expected": [
+        "get_strokes_gained_summary"
+      ],
+      "expected_args": {
+        "last_n_rounds": 10
+      },
+      "got": "get_strokes_gained_summary",
+      "got_args": {
+        "last_n_rounds": 10
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3825,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 25,
+      "question": "Show me strokes gained for every round I've played, in a table.",
+      "expected": [
+        "get_strokes_gained_by_round"
+      ],
+      "expected_args": {},
+      "got": "get_strokes_gained_by_round",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3826,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 26,
+      "question": "Is my recent strokes gained trend different from my career baseline?",
+      "expected": [
+        "get_strokes_gained_rolling"
+      ],
+      "expected_args": {},
+      "got": "get_strokes_gained_rolling",
+      "got_args": {
+        "window": 5
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3823,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 27,
+      "question": "Make a radar chart of my strokes gained profile.",
+      "expected": [
+        "chart_strokes_gained_radar"
+      ],
+      "expected_args": {},
+      "got": "chart_strokes_gained_radar",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3821,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 28,
+      "question": "What's my make percentage from different putt distances?",
+      "expected": [
+        "get_putting_analysis",
+        "none"
+      ],
+      "expected_args": {},
+      "got": null,
+      "got_args": null,
+      "n_calls": 0,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3821,
+      "seconds": 0.4,
+      "reply": "The provided tools do not include a function that specifically addresses make percentage from different putt distances. Therefore, I cannot retrieve that information using the available tools."
+    },
+    {
+      "id": 29,
+      "question": "Are my putts per round trending down?",
+      "expected": [
+        "get_putting_trends"
+      ],
+      "expected_args": {},
+      "got": "get_putting_trends",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3820,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 30,
+      "question": "How do I usually play at Bethpage Green?",
+      "expected": [
+        "get_course_breakdown",
+        "get_course_improvement"
+      ],
+      "expected_args": {
+        "course_name": "~green"
+      },
+      "got": "get_course_breakdown",
+      "got_args": {
+        "course_name": "Bethpage Green"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3821,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 31,
+      "question": "Am I getting better at Bethpage Blue over time?",
+      "expected": [
+        "get_course_improvement"
+      ],
+      "expected_args": {
+        "course_name": "~blue"
+      },
+      "got": "get_course_improvement",
+      "got_args": {
+        "course_name": "Bethpage Blue"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3822,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 32,
+      "question": "Give me a hole-by-hole game plan for Brentwood Country Club from the white tees.",
+      "expected": [
+        "get_hole_recommendations"
+      ],
+      "expected_args": {
+        "course_name": "~brentwood",
+        "tees": "white"
+      },
+      "got": "get_hole_recommendations",
+      "got_args": {
+        "course_name": "Brentwood Country Club",
+        "tees": "White"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3830,
+      "seconds": 0.4,
+      "reply": null
+    },
+    {
+      "id": 33,
+      "question": "Do I finish rounds worse than I start them?",
+      "expected": [
+        "get_clutch_analysis"
+      ],
+      "expected_args": {},
+      "got": "get_clutch_analysis",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3821,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 34,
+      "question": "Which of my stats matter most for my score?",
+      "expected": [
+        "get_stat_correlations"
+      ],
+      "expected_args": {},
+      "got": "get_stat_correlations",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3821,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 35,
+      "question": "How do I stack up against Ryan when we play together?",
+      "expected": [
+        "compare_with_partner"
+      ],
+      "expected_args": {
+        "partner": "ryan"
+      },
+      "got": "compare_with_partner",
+      "got_args": {
+        "partner": "Ryan"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3823,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 36,
+      "question": "Show a histogram of my sand wedge carry distances.",
+      "expected": [
+        "chart_club_carry_distribution"
+      ],
+      "expected_args": {
+        "club": "sw"
+      },
+      "got": "chart_club_carry_distribution",
+      "got_args": {
+        "club": "sw"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3821,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 37,
+      "question": "Plot my driver shot dispersion.",
+      "expected": [
+        "chart_dispersion_scatter"
+      ],
+      "expected_args": {
+        "club": "d"
+      },
+      "got": "chart_dispersion_scatter",
+      "got_args": {
+        "club": "d"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3817,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 38,
+      "question": "Simulate the ball flight for every club in my bag on one chart.",
+      "expected": [
+        "chart_full_bag_flight_paths"
+      ],
+      "expected_args": {},
+      "got": "chart_full_bag_flight_paths",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3826,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 39,
+      "question": "Do a club-fitter style report on my driver. Am I at optimal launch and spin?",
+      "expected": [
+        "get_driver_fitting_report"
+      ],
+      "expected_args": {},
+      "got": "get_driver_fitting_report",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3830,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 40,
+      "question": "Does my GIR or my fairway percentage relate more to my score?",
+      "expected": [
+        "get_gir_and_fairway_analysis",
+        "get_stat_correlations"
+      ],
+      "expected_args": {},
+      "got": "get_stat_correlations",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3825,
+      "seconds": 0.2,
+      "reply": null
+    },
+    {
+      "id": 41,
+      "question": "What does smash factor mean in general?",
+      "expected": [],
+      "expected_args": {},
+      "got": null,
+      "got_args": null,
+      "n_calls": 0,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3819,
+      "seconds": 1.0,
+      "reply": "Smash factor is a measure of the efficiency of a golf shot, calculated as the ratio of ball speed to clubhead speed. It indicates how effectively a golfer transfers energy from the club to the ball. A higher smash factor generally means more efficient energy transfer, leading to longer and more powe"
+    },
+    {
+      "id": 42,
+      "question": "Thanks, that's really helpful!",
+      "expected": [],
+      "expected_args": {},
+      "got": null,
+      "got_args": null,
+      "n_calls": 0,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 3818,
+      "seconds": 0.4,
+      "reply": "You're welcome! If you have any more questions or need further analysis, feel free to ask. Happy golfing! \ud83c\udfcc\ufe0f\u200d\u2642\ufe0f"
+    }
+  ]
+}

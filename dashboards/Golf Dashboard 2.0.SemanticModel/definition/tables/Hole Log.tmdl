@@ -363,7 +363,7 @@ table 'Hole Log'
 		mode: import
 		source = ```
 				let
-				    Source = Excel.Workbook(GolfFile("data\raw\Golf Stats.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(GolfRoot & "data\raw\Golf Stats.xlsx"), null, true),
 				    Sheet1_Sheet = Source{[Item="Hole Log",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
 				

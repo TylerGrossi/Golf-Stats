@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "6eb5950fb04088d55bd3",
   "position": {
-    "x": 867.46868820039549,
+    "x": 867.4686882003955,
     "y": 128.74093605800923,
     "z": 0,
-    "height": 119.54515491100857,
+    "height": 78,
     "width": 658.009228740936,
     "tabOrder": 13000
   },
@@ -17,22 +17,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Recommendations"
-                        }
-                      },
-                      "Property": "Recommendation"
+                    "SourceRef": {
+                      "Entity": "Recommendations"
                     }
                   },
-                  "Function": 3
+                  "Property": "Hole Strategy"
                 }
               },
-              "queryRef": "Min(Recommendations.Recommendation)",
-              "nativeQueryRef": "Recommendation",
+              "queryRef": "Recommendations.Hole Strategy",
+              "nativeQueryRef": "Hole Strategy",
               "displayName": "Recommendation"
             }
           ]
@@ -75,7 +70,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "13D"
                 }
               }
             },
@@ -232,7 +227,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "25D"
+                  "Value": "22D"
                 }
               }
             }

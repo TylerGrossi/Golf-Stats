@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Golf Log","Course Stats","Golf Scores","Handicap","Golf Log by Hole","Putt Log","Fairway Log","GIR Log","Putt Log by Hole","Fairway Log by Hole","GIR Log by Hole","Range Stats","Rapsodo Course Stats","Recommendations","clutch_score_analysis","strokes_gained_summary","clustered_rounds","club_ranges","PerformanceMetrics","Hole Log","GolfFile"]
+annotation PBI_QueryOrder = ["Golf Log","Course Stats","Golf Scores","Handicap","Golf Log by Hole","Putt Log","Fairway Log","GIR Log","Putt Log by Hole","Fairway Log by Hole","GIR Log by Hole","Range Stats","Rapsodo Course Stats","Recommendations","clutch_score_analysis","strokes_gained_summary","clustered_rounds","club_ranges","PerformanceMetrics","Hole Log","GolfRoot"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 

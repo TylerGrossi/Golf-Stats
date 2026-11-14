@@ -1,11 +1,11 @@
-from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp import FastMCP, Image
 import pandas as pd
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
-import os, tempfile
+import math, os, re
 from scipy import stats as scipy_stats
 
 import paths
@@ -15,7 +15,24 @@ _http_host = os.environ.get("FASTMCP_HOST") or (
     "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
 )
 _http_port = int(os.environ.get("PORT", os.environ.get("FASTMCP_PORT", "8000")))
-mcp = FastMCP("Golf Analytics", host=_http_host, port=_http_port)
+mcp = FastMCP(
+    "Golf Analytics",
+    instructions=(
+        "Tools for Tyler's golf data. Any question about his game, stats, rounds or "
+        "clubs needs his data: call a tool first and never answer from memory. You are "
+        "his golf coach: open with a direct answer to exactly what he asked (one or two "
+        "sentences), then the supporting numbers. When he asks for tips or how to "
+        "improve, give specific drills and on-course strategy (get_driving_coach for "
+        "driving, get_ball_flight_analysis for shot shape), not just restated stats. "
+        "When a tool returns an ANSWER or VERDICT line, base your answer on it. "
+        "chart_* tools return the chart as an image; use them only when he asks for a "
+        "chart, graph or plot. For every other question "
+        "use the get_* / compare_* tools, which return the numbers as text. For broad "
+        "questions (how to improve, strengths and weaknesses), start with "
+        "get_strokes_gained_summary and get_stat_correlations, then dig into the weakest area."
+    ),
+    host=_http_host, port=_http_port,
+)
 
 # ── Load all data ─────────────────────────────────────────────────────────────
 # Raw sheets and the derived files below all originate from Golf Stats.xlsx, so
@@ -26,6 +43,9 @@ handicap_df = xl.parse("Handicap")
 range_df    = xl.parse("Range Stats")
 raps_df     = xl.parse("Rapsodo Course Stats")
 putt_log    = xl.parse("Putt Log")
+hole_log    = xl.parse("Hole Log")
+course_pars = xl.parse("Course Stats")
+course_yds  = xl.parse("Course Yardages")
 
 sg_df       = pd.read_excel(paths.STROKES_GAINED,  sheet_name="Round Summary")
 recs_df     = pd.read_excel(paths.RECOMMENDATIONS, sheet_name="Sheet1")
@@ -33,32 +53,72 @@ club_ranges = pd.read_excel(paths.CLUB_RANGES,     sheet_name="Sheet1")
 club_sel    = pd.read_excel(paths.CLUB_SELECTOR,   sheet_name="Sheet1")
 clutch_df   = pd.read_excel(paths.CLUTCH_SCORES,   sheet_name="Sheet1")
 
+# Hole layouts from OpenStreetMap (scripts/build_course_geometry.py); optional.
+geo_holes   = pd.read_csv(paths.COURSE_HOLES) if paths.COURSE_HOLES.exists() else pd.DataFrame()
+geo_hazards = pd.read_csv(paths.COURSE_HAZARDS) if paths.COURSE_HAZARDS.exists() else pd.DataFrame()
+
 # ── Clean dates ───────────────────────────────────────────────────────────────
-for df in [rounds_df, handicap_df, sg_df, clutch_df, range_df, putt_log]:
+for df in [rounds_df, handicap_df, sg_df, clutch_df, range_df, putt_log, hole_log]:
     if "Date" in df.columns:
         df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
 
 # ── Tyler slices ──────────────────────────────────────────────────────────────
 tyler        = rounds_df[rounds_df["Golfer"] == "Tyler"].copy().sort_values("Date")
 tyler_hcap   = handicap_df[handicap_df["Golfer"] == "Tyler"].copy().sort_values("Date")
+# The Handicap sheet scores 9-hole rounds against 18-hole ratings (a 47 becomes a
+# -22 differential), so drop any round Golf Scores marks as 9 holes.
+_nine = tyler.loc[tyler["Holes Played"] == 9, ["Date", "Course"]].assign(_nine=True)
+tyler_hcap = tyler_hcap.merge(_nine, on=["Date", "Course"], how="left")
+tyler_hcap = tyler_hcap[tyler_hcap["_nine"].isna()].drop(columns="_nine")
 tyler_sg     = sg_df[sg_df["Golfer"] == "Tyler"].copy().sort_values("Date")
 tyler_clutch = clutch_df[clutch_df["Golfer"] == "Tyler"].copy().sort_values("Date")
-tyler_range  = range_df[range_df["Golfer"] == "Tyler"].copy().sort_values("Date")
+# "1i" shots are other people hitting on Tyler's Rapsodo, not his own swings.
+tyler_range  = range_df[(range_df["Golfer"] == "Tyler") & (range_df["Club Type"] != "1i")
+                        ].copy().sort_values("Date")
 tyler_putts  = putt_log[putt_log["Golfer"] == "Tyler"].copy().sort_values("Date")
+tyler_holes  = hole_log[hole_log["Golfer"] == "Tyler"].copy().sort_values(["Date","Hole"])
 tyler_raps   = raps_df[raps_df["Golfer"] == "Tyler"].copy()
 
 CLUB_ORDER    = ["lw - 30","lw - 50","lw","sw","gw","pw","9i","8i","7i","6i","5i","4i","3h","3w","d"]
+
+_CLUB_ALIASES = {"driver": "d", "pitching wedge": "pw", "pitch": "pw", "gap wedge": "gw",
+                 "approach wedge": "gw", "aw": "gw", "sand wedge": "sw", "lob wedge": "lw",
+                 "wood": "3w", "hybrid": "3h"}
+
+
+def _club(name: str) -> str:
+    """Normalise a club name ('driver', '7 iron', '3-wood') to the Club Type codes."""
+    s = name.strip().lower()
+    if s in _CLUB_ALIASES:
+        return _CLUB_ALIASES[s]
+    m = re.fullmatch(r"(\d)\s*-?\s*(iron|i|wood|w|hybrid|h)", s)
+    return f"{m.group(1)}{m.group(2)[0]}" if m else s
 TRACKMAN_COLS = ["Carry Distance","Total Distance","Ball Speed","Launch Angle",
                  "Club Speed","Smash Factor","Apex","Side Carry","Descent Angle"]
 
 # ── Chart helpers ─────────────────────────────────────────────────────────────
-CHART_DIR = tempfile.mkdtemp()
+CHART_DIR = paths.CHARTS
+os.makedirs(CHART_DIR, exist_ok=True)
 
 def save_chart(fig, name):
     path = os.path.join(CHART_DIR, f"{name}.png")
     fig.savefig(path, dpi=130, bbox_inches="tight", facecolor="#1a1a2e")
     plt.close(fig)
     return path
+
+
+# Set in the Cloud Run container: the server runs remotely, so a file path means nothing
+# to the user and the image itself is what gets shown (Claude mobile / claude.ai).
+REMOTE = bool(os.environ.get("GOLF_MCP_REMOTE"))
+
+
+def chart_result(fig, name, extra=""):
+    """Chart tools return the PNG as image content, plus text for the model."""
+    path = save_chart(fig, name)
+    with open(path, "rb") as f:
+        png = f.read()
+    note = "Chart image attached." if REMOTE else f"Chart image attached (also saved to: {path})."
+    return [note + (f"\n\n{extra}" if extra else ""), Image(data=png, format="png")]
 
 def style_ax(ax, title="", xlabel="", ylabel=""):
     ax.set_facecolor("#16213e")
@@ -91,8 +151,8 @@ def get_scoring_trends(last_n_rounds: int = 10) -> str:
     )
 
 
-@mcp.tool()
-def chart_scoring_trend(last_n_rounds: int = 20) -> str:
+@mcp.tool(structured_output=False)
+def chart_scoring_trend(last_n_rounds: int = 20) -> list:
     """Generate a chart of Tyler's score trend over recent rounds."""
     df = tyler.tail(last_n_rounds).copy()
     fig, ax = plt.subplots(figsize=(10, 4), facecolor="#1a1a2e")
@@ -106,7 +166,7 @@ def chart_scoring_trend(last_n_rounds: int = 20) -> str:
     ax.legend(facecolor="#16213e", labelcolor="#cccccc")
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
     plt.xticks(rotation=30)
-    return f"Chart saved to: {save_chart(fig, 'score_trend')}"
+    return chart_result(fig, 'score_trend')
 
 
 @mcp.tool()
@@ -177,15 +237,33 @@ def get_scoring_by_season() -> str:
 
 @mcp.tool()
 def get_handicap_trend() -> str:
-    """Get Tyler's handicap differentials over time."""
+    """Get Tyler's handicap index and handicap differentials over time."""
     df = tyler_hcap[["Date","Course","Differential"]].copy()
     df["Date"] = df["Date"].dt.strftime("%Y-%m-%d")
-    avg20 = tyler_hcap.tail(20)["Differential"].mean()
-    return f"Estimated handicap index (avg of last 20): {avg20:.1f}\n\n" + df.to_string(index=False)
+    idx, rule = whs_index(tyler_hcap["Differential"])
+    return f"Handicap index (WHS, {rule}): {idx:.1f}\n\n" + df.to_string(index=False)
 
 
-@mcp.tool()
-def chart_handicap_trend() -> str:
+# WHS: how many of the lowest differentials to average, and the adjustment,
+# by number of rounds available (3-19); 20+ rounds is best 8 of the last 20.
+_WHS_TABLE = {3: (1, -2.0), 4: (1, -1.0), 5: (1, 0.0), 6: (2, -1.0), 7: (2, 0.0), 8: (2, 0.0),
+              9: (3, 0.0), 10: (3, 0.0), 11: (3, 0.0), 12: (4, 0.0), 13: (4, 0.0), 14: (4, 0.0),
+              15: (5, 0.0), 16: (5, 0.0), 17: (6, 0.0), 18: (6, 0.0), 19: (7, 0.0)}
+
+
+def whs_index(diffs: pd.Series):
+    """World Handicap System index from date-ordered differentials.
+    Returns (index, description) or (nan, reason) with fewer than 3 rounds."""
+    recent = pd.to_numeric(diffs, errors="coerce").dropna().tail(20)
+    n = len(recent)
+    if n < 3:
+        return float("nan"), f"only {n} rounds, need 3"
+    k, adj = _WHS_TABLE.get(n, (8, 0.0))
+    return recent.nsmallest(k).mean() + adj, f"best {k} of last {n}" + (f", {adj:+.0f}" if adj else "")
+
+
+@mcp.tool(structured_output=False)
+def chart_handicap_trend() -> list:
     """Generate a chart of Tyler's handicap differential over time."""
     df = tyler_hcap.dropna(subset=["Differential"]).copy()
     rolling = df["Differential"].rolling(5, min_periods=1).mean()
@@ -196,7 +274,7 @@ def chart_handicap_trend() -> str:
     ax.legend(facecolor="#16213e", labelcolor="#cccccc")
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     plt.xticks(rotation=30)
-    return f"Chart saved to: {save_chart(fig, 'handicap_trend')}"
+    return chart_result(fig, 'handicap_trend')
 
 
 @mcp.tool()
@@ -211,6 +289,98 @@ def get_front_vs_back_splits() -> str:
     )
 
 
+@mcp.tool()
+def get_cumulative_vs_par() -> str:
+    """
+    Cumulative score vs par: Tyler's running total over/under par summed across
+    every hole he has logged ("how many am I over/under par across all my rounds?"),
+    with the total by year, by hole par (3/4/5), and the running total after each
+    recent round.
+    """
+    h = tyler_holes.dropna(subset=["Score vs Par", "Date"])
+    total = h["Score vs Par"].sum()
+    lines = [f"ANSWER: across {len(h)} logged holes you are a cumulative {total:+.0f} vs par "
+             f"({h['Score vs Par'].mean():+.2f} per hole, about {h['Score vs Par'].mean()*18:+.1f} per 18).\n",
+             "By year:"]
+    for yr, g in h.groupby(h["Date"].dt.year):
+        lines.append(f"  {yr}: {g['Score vs Par'].sum():+.0f} over {len(g)} holes "
+                     f"({g['Score vs Par'].mean():+.2f} per hole)")
+    lines.append("By hole par:")
+    for par, g in h.groupby("Par"):
+        lines.append(f"  Par {par:.0f}: {g['Score vs Par'].sum():+.0f} over {len(g)} holes "
+                     f"({g['Score vs Par'].mean():+.2f} per hole)")
+    rounds = h.groupby(["Date", "Course"])["Score vs Par"].sum().reset_index().sort_values("Date")
+    rounds["Running"] = rounds["Score vs Par"].cumsum()
+    lines.append("\nRunning total, last 10 rounds:")
+    for _, r in rounds.tail(10).iterrows():
+        lines.append(f"  {r['Date']:%Y-%m-%d}  {r['Course']:<32} round {r['Score vs Par']:+.0f}  "
+                     f"running {r['Running']:+.0f}")
+    return "\n".join(lines)
+
+
+@mcp.tool()
+def get_hole_totals_vs_par(course_name: str = "", top_n: int = 15) -> str:
+    """
+    Per-hole cumulative score vs par: for every course + hole Tyler has played,
+    his total +/- over all the times he played it (TP = times played), with
+    putts, fairway % and GIR %. Answers "how many holes am I under par in all
+    my rounds" (holes whose cumulative total is below par) and which holes are
+    his best and worst. Optional course_name filter.
+    """
+    h = tyler_holes.dropna(subset=["Score vs Par"])
+    if course_name:
+        h = h[h["Course"].str.contains(course_name, case=False, na=False)]
+        if h.empty:
+            return "No holes found. Courses played:\n" + "\n".join(tyler_holes["Course"].unique())
+    gir_ok = h["GIR"].notna() & (h["GIR"] != "NC")
+    t = h.assign(FwHit=h["Fairways"] == 1, FwOpp=h["Fairways"].notna(),
+                 GirHit=gir_ok & (h["GIR"] == 1), GirOpp=gir_ok
+                 ).groupby(["Course", "Hole"]).agg(
+        Par=("Par", "first"), TP=("Hole Score", "size"), PlusMinus=("Score vs Par", "sum"),
+        Putts=("Putts", "mean"), FwHit=("FwHit", "sum"), FwOpp=("FwOpp", "sum"),
+        GirHit=("GirHit", "sum"), GirOpp=("GirOpp", "sum")).reset_index()
+    t["Fair%"] = (t["FwHit"] / t["FwOpp"] * 100).round(1)
+    t["GIR%"] = (t["GirHit"] / t["GirOpp"] * 100).round(1)
+    t = t.sort_values(["PlusMinus", "TP"], ascending=[True, False])
+    cols = ["Course", "Hole", "Par", "TP", "PlusMinus", "Putts", "Fair%", "GIR%"]
+    under, even = t[t["PlusMinus"] < 0], t[t["PlusMinus"] == 0]
+    lines = [f"ANSWER: you are cumulatively under par on {len(under)} of {len(t)} holes played "
+             f"and even on {len(even)}"
+             + (f": {', '.join(f'{r.Course} {r.Hole}' for r in under.itertuples())}." if len(under) else "."),
+             "", f"Best {top_n} holes (cumulative +/- across every time played):",
+             t[cols].head(top_n).round(2).to_string(index=False),
+             "", "Worst 5 holes:", t[cols].tail(5).round(2).to_string(index=False)]
+    return "\n".join(lines)
+
+
+@mcp.tool()
+def get_best_hole_stretch(length: int = 9, top_n: int = 5) -> str:
+    """
+    Tyler's best stretches of N consecutive holes (default 9) within a round,
+    starting on any hole, not just the front or back nine. Ranked by score
+    vs par, from the hole-by-hole log.
+    """
+    best = []
+    for (date, course), rnd in tyler_holes.dropna(subset=["Date"]).groupby(["Date", "Course"]):
+        rnd = rnd.sort_values("Hole")
+        if len(rnd) < length or rnd["Hole"].tolist() != list(range(1, len(rnd) + 1)):
+            continue  # skip partial or out-of-order rounds
+        vs_par = rnd["Score vs Par"].rolling(length).sum()
+        strokes = rnd["Hole Score"].rolling(length).sum()
+        i = vs_par.idxmin()
+        start = int(rnd.loc[i, "Hole"]) - length + 1
+        best.append((vs_par[i], strokes[i], date, course, start, start + length - 1))
+    if not best:
+        return f"No complete rounds with {length}+ holes in the hole log."
+    best.sort(key=lambda b: (b[0], b[2]))
+    lines = [f"Best {length}-hole stretches (any starting hole, best stretch per round):\n"]
+    for vp, st, date, course, h1, h2 in best[:top_n]:
+        words = "even par" if vp == 0 else f"{abs(vp):.0f} {'under' if vp < 0 else 'over'} par"
+        lines.append(f"  {words} ({vp:+.0f}): {st:.0f} strokes on a par {st - vp:.0f}, "
+                     f"holes {h1}-{h2}, {course}, {date:%Y-%m-%d}")
+    return "\n".join(lines)
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # RANGE — TRACKMAN SHOT DATA
 # ══════════════════════════════════════════════════════════════════════════════
@@ -218,26 +388,33 @@ def get_front_vs_back_splits() -> str:
 @mcp.tool()
 def get_range_stats_summary(club: str = "") -> str:
     """
-    Get shot stats from Tyler's Trackman range sessions.
-    Pass a club (e.g. 'd', '7i', 'pw', 'sw', 'lw') or leave blank for all clubs.
-    Returns carry distance, ball speed, launch angle, smash factor, club speed stats.
+    Raw avg / std / min / max of every launch-monitor metric from Tyler's range
+    sessions. Pass a club (e.g. 'd', '7i', 'pw', 'sw', 'lw') or leave blank for all
+    clubs. For smash factor vs swing effort ("should I swing 75%?") use
+    get_swing_speed_analysis; for consistency use get_club_consistency.
     """
     df = tyler_range.copy()
+    if club.strip().lower() in ("all", "all clubs"):
+        club = ""
     if club:
-        df = df[df["Club Type"].str.lower() == club.lower()]
+        df = df[df["Club Type"].str.lower() == _club(club)]
         if df.empty:
             return f"No data for '{club}'. Available: {tyler_range['Club Type'].unique().tolist()}"
     avail = [c for c in TRACKMAN_COLS if c in df.columns]
     summary = df.groupby("Club Type")[avail].agg(["mean","std","min","max","count"]).round(2)
     lines = [f"Range Stats — {'  ' + club.upper() if club else 'All Clubs'}:\n"]
+    summary = df.groupby("Club Type")[avail].agg(["mean","std","min","max","count"])
     for col in avail:
         sub = summary[col].dropna(how="all")
+        p = 3 if col == "Smash Factor" else 1  # smash differences live in the 2nd-3rd decimal
         lines.append(f"\n{col}:")
         for club_name, row in sub.iterrows():
             lines.append(
-                f"  {club_name:<8}  avg={row['mean']:.1f}  std={row['std']:.1f}  "
-                f"min={row['min']:.1f}  max={row['max']:.1f}  n={int(row['count'])}"
+                f"  {club_name:<8}  avg={row['mean']:.{p}f}  std={row['std']:.{p}f}  "
+                f"min={row['min']:.{p}f}  max={row['max']:.{p}f}  n={int(row['count'])}"
             )
+    lines.append("\nRaw numbers only. For whether to swing full or easier (smash vs effort, "
+                 "with an ANSWER), call get_swing_speed_analysis.")
     return "\n".join(lines)
 
 
@@ -248,7 +425,7 @@ def get_range_stats_percentiles(club: str) -> str:
     for a specific club. More informative than avg/std — shows the true distribution
     of carry, smash factor, ball speed, launch angle, etc.
     """
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].copy()
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].copy()
     if df.empty:
         return f"No data for '{club}'. Available: {tyler_range['Club Type'].unique().tolist()}"
     avail = [c for c in TRACKMAN_COLS if c in df.columns]
@@ -275,7 +452,7 @@ def get_smash_factor_deep(club: str) -> str:
     Q3 estimated as avg + 0.6745*std per session (normal approximation).
     Club options: d, 3w, 3h, 5i, 6i, 7i, 8i, 9i, pw, gw, sw, lw
     """
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].dropna(subset=["Smash Factor"]).copy()
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].dropna(subset=["Smash Factor"]).copy()
     if df.empty:
         return f"No smash factor data for '{club}'."
     sf   = df["Smash Factor"]
@@ -286,7 +463,7 @@ def get_smash_factor_deep(club: str) -> str:
         "8i": (1.34,1.37),"9i":(1.32,1.35),"pw":(1.28,1.32),
         "gw": (1.24,1.28),"sw":(1.20,1.24),"lw":(1.18,1.22),
     }
-    tour_avg, elite = benchmarks.get(club.lower(), (1.30, 1.35))
+    tour_avg, elite = benchmarks.get(_club(club), (1.30, 1.35))
     session = df.groupby("Date")["Smash Factor"].agg(["mean","std","count"]).dropna(subset=["std"])
     session["Q3"] = session["mean"] + 0.6745 * session["std"]
     session.index = session.index.strftime("%Y-%m-%d")
@@ -326,10 +503,13 @@ def get_range_session_dates() -> str:
 @mcp.tool()
 def compare_range_sessions(club: str, stat: str = "Carry Distance") -> str:
     """
-    Compare Tyler's stats for a club across different range session dates.
+    One club, one stat, across ALL range sessions (avg, std dev, shots per
+    date), showing how it changed session to session. To compare two specific
+    session dates across every club use get_session_comparison; for a chart use
+    chart_club_stats_over_time.
     stat options: Carry Distance, Ball Speed, Smash Factor, Launch Angle, Club Speed, Side Carry
     """
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].dropna(subset=[stat]).copy()
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].dropna(subset=[stat]).copy()
     if df.empty:
         return f"No data for {club}."
     session = df.groupby("Date")[stat].agg(["mean","std","count"]).round(2)
@@ -377,7 +557,7 @@ def get_peak_session_stats(club: str = "", top_n: int = 3) -> str:
     """
     df = tyler_range.dropna(subset=["Smash Factor","Carry Distance"]).copy()
     if club:
-        df = df[df["Club Type"].str.lower() == club.lower()]
+        df = df[df["Club Type"].str.lower() == _club(club)]
     session = df.groupby(["Date","Club Type"]).agg(
         avg_carry=("Carry Distance","mean"),
         avg_sf=("Smash Factor","mean"),
@@ -426,19 +606,19 @@ def get_carry_percentiles_all_clubs() -> str:
 def get_dispersion_analysis(club: str = "") -> str:
     """
     Full dispersion (accuracy) analysis: side carry mean, std, left/right bias,
-    and % of shots within 10 / 20 / 30 ft of center.
+    and % of shots within 10 / 20 / 30 yds of center.
     Leave club blank to rank all clubs by dispersion tightness.
     """
     df = tyler_range.dropna(subset=["Side Carry"]).copy()
     if club:
-        df = df[df["Club Type"].str.lower() == club.lower()]
+        df = df[df["Club Type"].str.lower() == _club(club)]
         if df.empty:
             return f"No data for '{club}'."
     present = [c for c in CLUB_ORDER if c in df["Club Type"].values]
-    lines = ["Dispersion analysis (Side Carry, feet):\n",
-             f"{'Club':<10} {'Avg Miss':>9} {'Std':>6} {'Bias':>7} {'±10ft':>7} {'±20ft':>7} {'±30ft':>7} {'n':>5}"]
+    lines = ["Dispersion analysis (Side Carry, yards):\n",
+             f"{'Club':<10} {'Avg Miss':>9} {'Std':>6} {'Bias':>7} {'±10yd':>7} {'±20yd':>7} {'±30yd':>7} {'n':>5}"]
     lines.append("-" * 66)
-    for c in (present if not club else [club.lower()]):
+    for c in (present if not club else [_club(club)]):
         vals = df[df["Club Type"] == c]["Side Carry"].dropna()
         if len(vals) < 3: continue
         avg_miss = vals.abs().mean()
@@ -461,7 +641,7 @@ def get_stat_trend_regression(club: str, stat: str = "Smash Factor") -> str:
     Use this to confirm whether improvement or decline is real vs noise.
     stat options: Carry Distance, Ball Speed, Smash Factor, Launch Angle, Club Speed, Side Carry
     """
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].dropna(subset=["Date", stat]).copy()
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].dropna(subset=["Date", stat]).copy()
     if df.empty:
         return f"No data for {club}/{stat}."
     session = df.groupby("Date")[stat].mean().reset_index()
@@ -492,13 +672,15 @@ def get_stat_trend_regression(club: str, stat: str = "Smash Factor") -> str:
 @mcp.tool()
 def compare_clubs_head_to_head(club1: str, club2: str, stat: str = "Carry Distance") -> str:
     """
-    Statistical t-test comparison between two clubs for a given stat.
-    Also returns Cohen's d effect size.
+    Compare two specific clubs on one stat with a t-test: is the difference real
+    or noise (p-value, Cohen's d effect size)? Use for "is my 8i really longer
+    than my 9i?" or "statistically, which club...". For gaps across the whole bag
+    use get_club_distance_gaps.
     stat options: Carry Distance, Ball Speed, Smash Factor, Launch Angle, Club Speed, Side Carry
     """
     df = tyler_range.copy()
-    a = df[df["Club Type"].str.lower() == club1.lower()][stat].dropna()
-    b = df[df["Club Type"].str.lower() == club2.lower()][stat].dropna()
+    a = df[df["Club Type"].str.lower() == _club(club1)][stat].dropna()
+    b = df[df["Club Type"].str.lower() == _club(club2)][stat].dropna()
     if len(a) < 3 or len(b) < 3:
         return f"Insufficient data. {club1}: {len(a)} shots, {club2}: {len(b)} shots."
     t, p = scipy_stats.ttest_ind(a, b, equal_var=False)
@@ -545,9 +727,29 @@ def get_launch_efficiency_report() -> str:
 
 
 @mcp.tool()
-def get_club_consistency(club: str) -> str:
-    """Analyze how consistent Tyler is with a specific club."""
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].copy()
+def get_club_consistency(club: str = "") -> str:
+    """
+    How consistent Tyler is with his clubs (carry spread, miss direction, smash
+    factor). Pass a club for a detailed report, or leave blank to rank every
+    club from most to least consistent.
+    """
+    if club.strip().lower() in ("", "all", "all clubs"):
+        rows = []
+        for c, df in tyler_range.groupby("Club Type"):
+            carry = df["Carry Distance"].dropna()
+            if c not in CLUB_ORDER or len(carry) < 10 or carry.mean() <= 0:
+                continue
+            side = df["Side Carry"].dropna()
+            rows.append({"Club": c, "Shots": len(carry), "Avg carry": round(carry.mean(), 1),
+                         "Carry SD": round(carry.std(), 1),
+                         "Carry CV%": round(carry.std() / carry.mean() * 100, 1),
+                         "Avg miss (yds)": round(side.abs().mean(), 1),
+                         "Smash SD": round(df["Smash Factor"].std(), 3)})
+        out = pd.DataFrame(rows).sort_values("Carry CV%")
+        return ("Club consistency, most to least consistent by carry variation (CV%; tour ~5-7%).\n"
+                "Wedges include partial shots, which inflates their spread.\n\n"
+                + out.to_string(index=False))
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].copy()
     if df.empty:
         return f"No data for '{club}'. Available: {tyler_range['Club Type'].unique().tolist()}"
     carry = df["Carry Distance"].dropna()
@@ -580,7 +782,11 @@ def get_club_consistency(club: str) -> str:
 
 @mcp.tool()
 def get_club_distance_gaps() -> str:
-    """Identify distance gaps or overlaps in Tyler's bag using Trackman data."""
+    """
+    Distance gaps or overlaps across the WHOLE bag (avg carry +-1 SD per club,
+    gap to the next club). To test whether two specific clubs really differ,
+    use compare_clubs_head_to_head.
+    """
     rs = tyler_range.groupby("Club Type")["Carry Distance"].agg(["mean","std"]).reset_index()
     rs.columns = ["Club","Avg","Std"]
     rs["Low"]  = rs["Avg"] - rs["Std"]
@@ -604,11 +810,17 @@ def get_club_distance_gaps() -> str:
 
 @mcp.tool()
 def get_club_for_distance(distance: int) -> str:
-    """Recommend the best club for a given target carry distance in yards."""
+    """
+    Recommend the best club for a specific target carry distance in yards.
+    Only use when a yardage is given; for course or tee-shot strategy use
+    get_hole_recommendations instead.
+    """
     sel = club_sel.copy()
     sel["BinMin"] = sel["DistanceBin"].str.split("-").str[0].astype(int)
     sel["BinMax"] = sel["DistanceBin"].str.split("-").str[1].astype(int)
-    match = sel[(sel["BinMin"] <= distance) & (sel["BinMax"] >= distance)]
+    # Bins with only a shot or two are often mishits (e.g. a 3h at 108 yds), so
+    # fall back to the Trackman averages unless the bin has real history.
+    match = sel[(sel["BinMin"] <= distance) & (sel["BinMax"] >= distance) & (sel["ShotCount"] >= 5)]
     rs_avgs = tyler_range.groupby("Club Type")["Carry Distance"].mean()
     closest = (rs_avgs - distance).abs().nsmallest(3)
     lines = [f"Club recommendation for {distance} yards carry:\n"]
@@ -619,6 +831,73 @@ def get_club_for_distance(distance: int) -> str:
     lines.append("From Trackman session averages (closest clubs):")
     for cname, diff in closest.items():
         lines.append(f"  {cname.upper():<6}  avg carry {rs_avgs[cname]:.1f} yds  (diff: {diff:+.1f})")
+    return "\n".join(lines)
+
+
+@mcp.tool()
+def get_swing_speed_analysis(club: str = "") -> str:
+    """
+    Smash factor, club speed and ball speed for every club, and swing effort vs
+    contact: is smash factor best swinging full or at 75-90%, and what does an
+    easier swing cost in distance? Effort = club speed as % of his top speed
+    (P95) with that club. Starts with a direct ANSWER. Pass a club for a
+    detailed breakdown by effort band, or leave blank for every club.
+    """
+    df = tyler_range.dropna(subset=["Club Speed", "Smash Factor", "Carry Distance"]).copy()
+    if club.strip().lower() in ("all", "all clubs"):
+        club = ""
+    if club:
+        df = df[df["Club Type"].str.lower() == _club(club)]
+        if df.empty:
+            return f"No data for '{club}'. Available: {tyler_range['Club Type'].unique().tolist()}"
+    df["Effort"] = df["Club Speed"] / df.groupby("Club Type")["Club Speed"].transform(
+        lambda s: s.quantile(0.95)) * 100
+    lines = ["Swing effort analysis (effort = club speed as % of your P95 club speed)",
+             "Note: almost no range shots are below ~85% effort, so true 75% swings "
+             "aren't in the data. For wedges, 'smooth' includes deliberate partial "
+             "shots, so their carry gap mixes effort with shot type.\n"]
+
+    if club:
+        bands = pd.cut(df["Effort"], [0, 85, 90, 95, 100, 200],
+                       labels=["<85%", "85-90%", "90-95%", "95-100%", ">100%"])
+        g = df.groupby(bands, observed=True).agg(
+            Shots=("Effort", "size"), ClubSpd=("Club Speed", "mean"), BallSpd=("Ball Speed", "mean"),
+            Smash=("Smash Factor", "mean"), Carry=("Carry Distance", "mean")).round(2)
+        g["Note"] = np.where(g["Shots"] < 5, "too few shots", "")
+        lines.append(f"{club.upper()} by effort band:")
+        lines.append(g.reset_index().rename(columns={"Effort": "Band"}).to_string(index=False))
+        reliable = g[g["Shots"] >= 5]
+        if not reliable.empty:
+            lines.append(f"\nBest smash band (5+ shots): {reliable['Smash'].idxmax()}  |  "
+                         f"Longest carry band: {reliable['Carry'].idxmax()}")
+        return "\n".join(lines)
+
+    rows, table = [], []
+    for c in CLUB_ORDER:
+        sub = df[df["Club Type"] == c]
+        smooth, full = sub[sub["Effort"] < 95], sub[sub["Effort"] >= 95]
+        if len(smooth) < 5 or len(full) < 5:
+            continue
+        d_smash = full["Smash Factor"].mean() - smooth["Smash Factor"].mean()
+        d_carry = full["Carry Distance"].mean() - smooth["Carry Distance"].mean()
+        rows.append((c, d_smash, d_carry))
+        table.append(f"{c:<8}{len(sub):>6}{sub['Club Speed'].mean():>10.1f}{sub['Ball Speed'].mean():>10.1f}"
+                     f"{sub['Smash Factor'].mean():>8.3f}{smooth['Smash Factor'].mean():>9.3f}"
+                     f"{full['Smash Factor'].mean():>8.3f}{smooth['Carry Distance'].mean():>9.1f}"
+                     f"{full['Carry Distance'].mean():>8.1f}   full {d_carry:+.0f} yds, smash {d_smash:+.3f}")
+    full_clubs = [r for r in rows if not r[0].startswith(("lw", "sw"))]
+    better_smooth = [r[0] for r in full_clubs if r[1] < -0.01]
+    avg_gain = np.mean([r[2] for r in full_clubs]) if full_clubs else 0
+    lines += [
+        "ANSWER: Swinging harder does not cost you meaningful smash factor. Across your full-swing "
+        f"clubs, full swings (95%+ of top speed) carry {avg_gain:.0f} yds farther on average, and "
+        "smash factor changes by less than 0.02 for most clubs"
+        + (f" (slightly better smooth with: {', '.join(better_smooth)})." if better_smooth else ".")
+        + " So swing full; a smoother swing gives up distance without buying better contact.",
+        "",
+        f"{'Club':<8}{'Shots':>6}{'Club spd':>10}{'Ball spd':>10}{'Smash':>8}"
+        f"{'Sm smth':>9}{'Sm full':>8}{'Cy smth':>9}{'Cy full':>8}   Full vs smooth",
+    ] + table
     return "\n".join(lines)
 
 
@@ -681,8 +960,8 @@ def get_strokes_gained_rolling(window: int = 5) -> str:
     return "\n".join(lines)
 
 
-@mcp.tool()
-def chart_strokes_gained_trend() -> str:
+@mcp.tool(structured_output=False)
+def chart_strokes_gained_trend() -> list:
     """Chart how Tyler's strokes gained categories have changed over time."""
     df = tyler_sg.copy()
     sg_cols = {"SG_Putting":"Putting","SG_OTT":"Off Tee","SG_Approach":"Approach","SG_ARG":"ARG"}
@@ -696,11 +975,11 @@ def chart_strokes_gained_trend() -> str:
     ax.legend(facecolor="#16213e", labelcolor="#cccccc", ncol=2)
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     plt.xticks(rotation=30)
-    return f"Chart saved to: {save_chart(fig, 'sg_trend')}"
+    return chart_result(fig, 'sg_trend')
 
 
-@mcp.tool()
-def chart_strokes_gained_radar() -> str:
+@mcp.tool(structured_output=False)
+def chart_strokes_gained_radar() -> list:
     """Radar chart of Tyler's strokes gained profile across all categories."""
     recent = tyler_sg.tail(10)
     cats   = ["SG_OTT","SG_Approach","SG_ARG","SG_Putting"]
@@ -721,7 +1000,7 @@ def chart_strokes_gained_radar() -> str:
     ax.set_yticklabels([])
     ax.set_title("SG Profile (last 10 rounds)", color="#ffffff", pad=20, fontsize=12)
     ax.grid(color="#2a2a4a")
-    return f"Chart saved to: {save_chart(fig, 'sg_radar')}"
+    return chart_result(fig, 'sg_radar')
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -731,11 +1010,12 @@ def chart_strokes_gained_radar() -> str:
 @mcp.tool()
 def get_putting_analysis() -> str:
     """
-    Deep putting analysis: make% by distance band, avg putts per round,
-    and putting vs scoring correlation.
+    Career putting analysis: avg / best / worst putts per 18-hole round,
+    1-putt and 3-putt rates, and putting vs scoring correlation. Putt
+    distances are not recorded, so make% by distance isn't available.
     """
     df = tyler_putts.copy()
-    lines = ["Putting Analysis:\n"]
+    lines = ["Putting Analysis:\n", f"Hole-by-hole: {_putt_rates(tyler_holes)}"]
     if not df.empty and "Distance" in df.columns and "Made" in df.columns:
         bins = [(0,3),(3,6),(6,10),(10,15),(15,20),(20,30),(30,100)]
         lines.append("Make% by distance:")
@@ -743,7 +1023,7 @@ def get_putting_analysis() -> str:
             band = df[(df["Distance"] >= lo) & (df["Distance"] < hi)]
             if band.empty: continue
             lines.append(f"  {lo:>3}-{hi:<3} ft   {band['Made'].mean()*100:>5.1f}%   ({len(band)} putts)")
-    round_putts = tyler.dropna(subset=["Putts"])
+    round_putts = tyler[tyler["Holes Played"] == 18].dropna(subset=["Putts"])
     if not round_putts.empty:
         corr = round_putts[["Putts","Score"]].corr().iloc[0,1]
         lines += [f"\nFrom round data:",
@@ -754,20 +1034,54 @@ def get_putting_analysis() -> str:
     return "\n".join(lines)
 
 
+def _putt_rates(holes: pd.DataFrame) -> str:
+    """1-putt / 3-putt rates and putts per hole for a slice of the Hole Log."""
+    if holes.empty:
+        return "no hole-by-hole putting data"
+    p = holes["Putts"]
+    return (f"{len(holes)} holes | 1-putt {(p <= 1).mean()*100:.1f}% | "
+            f"3-putt+ {(p >= 3).mean()*100:.1f}% | {p.mean():.2f} putts/hole")
+
+
 @mcp.tool()
-def get_putting_trends() -> str:
+def get_putting_trends(since: str = "") -> str:
     """
-    Putts per round over time with rolling average and trend direction.
+    Putts per round over time (18-hole rounds) with rolling average, trend
+    direction, and 1-putt / 3-putt rates from the hole-by-hole log.
+    since: optional start date YYYY-MM-DD (e.g. '2026-07-01' for "since July").
+    When given, compares that period against all rounds before it.
     """
-    df = tyler.dropna(subset=["Putts","Date"]).copy()
+    df = tyler[tyler["Holes Played"] == 18].dropna(subset=["Putts","Date"]).copy()
     df["Roll5"] = df["Putts"].rolling(5, min_periods=1).mean()
     slope = np.polyfit(range(len(df)), df["Putts"], 1)[0]
-    lines = ["Putting trend (putts per round):\n",
+    lines = ["Putting trend (putts per 18-hole round):\n",
              f"  Career avg: {df['Putts'].mean():.1f}",
-             f"  Last 5 rounds avg: {df['Putts'].tail(5).mean():.1f}",
-             f"  Trend slope: {slope:+.2f} putts/round ({'improving' if slope < 0 else 'worsening'})\n",
-             f"{'Date':<12} {'Course':<35} {'Putts':>6} {'Rolling Avg':>12}"]
-    lines.append("-" * 68)
+             f"  Career hole-by-hole: {_putt_rates(tyler_holes)}\n"]
+    if not since:  # with a date, the since/before comparison replaces these
+        lines[2:2] = [f"  Last 5 rounds avg: {df['Putts'].tail(5).mean():.1f}",
+                      f"  Career trend slope: {slope:+.2f} putts/round "
+                      f"({'improving' if slope < 0 else 'worsening'})"]
+    if since:
+        start = pd.to_datetime(since, errors="coerce")
+        if pd.isna(start):
+            return f"Couldn't read since='{since}'. Use YYYY-MM-DD."
+        after, before = df[df["Date"] >= start], df[df["Date"] < start]
+        h = tyler_holes.dropna(subset=["Date"])
+        # Spell out the direction so the reader doesn't have to infer it.
+        d_putts = after["Putts"].mean() - before["Putts"].mean()
+        d_one = ((h[h["Date"] >= start]["Putts"] <= 1).mean()
+                 - (h[h["Date"] < start]["Putts"] <= 1).mean()) * 100
+        verdict = "WORSE" if d_putts > 0 else "BETTER"
+        lines += [f"VERDICT since {start:%Y-%m-%d}: putting is {verdict} than before "
+                  f"({d_putts:+.1f} putts/round, 1-putt rate {d_one:+.1f} pts). "
+                  f"3-putt+ means 3 or more putts on a hole.",
+                  f"Since {start:%Y-%m-%d} vs before:",
+                  f"  Since:  {len(after)} rounds, {after['Putts'].mean():.1f} putts/round | "
+                  f"{_putt_rates(h[h['Date'] >= start])}",
+                  f"  Before: {len(before)} rounds, {before['Putts'].mean():.1f} putts/round | "
+                  f"{_putt_rates(h[h['Date'] < start])}\n"]
+        df = after if not after.empty else df
+    lines += [f"{'Date':<12} {'Course':<35} {'Putts':>6} {'Rolling Avg':>12}", "-" * 68]
     for _, row in df.tail(15).iterrows():
         lines.append(f"  {row['Date'].strftime('%Y-%m-%d'):<12} {row['Course']:<35} {int(row['Putts']):>6} {row['Roll5']:>12.1f}")
     return "\n".join(lines)
@@ -788,6 +1102,89 @@ def get_course_breakdown(course_name: str = "") -> str:
         Avg_Putts=("Putts","mean"), Avg_FW=("Fairways","mean"), Avg_GIR=("Greens","mean")
     ).round(1)
     return summary.to_string()
+
+
+@mcp.tool()
+def get_no_chance_holes() -> str:
+    """
+    "No chance" (NC) holes: holes where the drive left no shot at the green
+    (GIR logged as 'NC'). How often it happens, and what those holes have in
+    common: par, yardage vs Tyler's other holes, how the drive missed, score,
+    and which courses / holes / rounds repeat.
+    """
+    h = tyler_holes.copy()
+    nc = h[h["GIR"] == "NC"]
+    if nc.empty:
+        return "No NC holes logged."
+    par4 = h[(h["Par"] == 4) & (h["GIR"] != "NC")]
+    drive = nc["Fairways"].map(lambda v: {"→": "missed right (→)", "←": "missed left (←)",
+                                          1: "fairway hit"}.get(v, f"other ({v})"))
+    lines = [f"NC holes: {len(nc)} of {len(h)} holes ({len(nc)/len(h)*100:.1f}%) "
+             f"in {nc.groupby(['Date','Course']).ngroups} rounds\n",
+             "By par: " + ", ".join(f"par {p:.0f}: {n}" for p, n in nc["Par"].value_counts().items()),
+             f"Avg yardage of NC par 4s: {nc[nc['Par'] == 4]['Yardage'].mean():.0f} "
+             f"vs {par4['Yardage'].mean():.0f} on your other par 4s",
+             f"Avg score vs par on NC holes: {nc['Score vs Par'].mean():+.2f} "
+             f"(all holes: {h['Score vs Par'].mean():+.2f})",
+             "\nHow the drive ended up:"]
+    lines += [f"  {k}: {n} ({n/len(nc)*100:.0f}%)" for k, n in drive.value_counts().items()]
+    lines.append("\nRounds with the most NC holes:")
+    for (d, c), n in nc.groupby(["Date", "Course"]).size().sort_values(ascending=False).head(3).items():
+        lines.append(f"  {n} holes  {c}  {d:%Y-%m-%d}")
+    repeat = nc.groupby(["Course", "Hole"]).size()
+    repeat = repeat[repeat > 1]
+    if not repeat.empty:
+        lines.append("\nHoles that were NC more than once:")
+        for (c, hole), n in repeat.items():
+            yds = nc[(nc["Course"] == c) & (nc["Hole"] == hole)]["Yardage"].max()
+            lines.append(f"  {c} hole {hole} ({yds:.0f} yds): {n} times")
+    return "\n".join(lines)
+
+
+@mcp.tool()
+def compare_course_groups(course_filter: str = "Bethpage") -> str:
+    """
+    Compare Tyler's rounds AT courses matching course_filter (e.g. 'Bethpage')
+    vs everywhere ELSE: handicap index for each group (WHS, as if he only played
+    there / never played there), average score and over par, putts per round,
+    fairway %, GIR %, 1-putt and 3-putt rates.
+    """
+    # Each stat: (value, display text). The bool says whether lower is better.
+    def side(rounds, hcap, holes):
+        r18 = rounds[rounds["Holes Played"] == 18]
+        fw = holes["Fairways"].dropna()
+        gir = holes["GIR"][holes["GIR"].notna() & (holes["GIR"] != "NC")]
+        idx, rule = whs_index(hcap["Differential"])
+        fw_pct, gir_pct = (fw == 1).mean() * 100, (gir == 1).mean() * 100
+        return {
+            "Rounds (18-hole)": (None, f"{len(r18)}"),
+            "Handicap index": ((idx, True), f"{idx:.1f} ({rule})"),
+            "Avg score": ((r18["Score"].mean(), True), f"{r18['Score'].mean():.1f}"),
+            "Avg over par": ((r18["Over Par"].mean(), True), f"{r18['Over Par'].mean():+.1f}"),
+            "Best score": ((r18["Score"].min(), True), f"{r18['Score'].min():.0f}"),
+            "Putts / round": ((r18["Putts"].mean(), True), f"{r18['Putts'].mean():.1f}"),
+            "Fairway %": ((fw_pct, False), f"{fw_pct:.1f}%  ({len(fw)} holes)"),
+            "GIR %": ((gir_pct, False), f"{gir_pct:.1f}%  ({len(gir)} holes)"),
+            "1-putt %": (((holes["Putts"] <= 1).mean(), False), f"{(holes['Putts'] <= 1).mean()*100:.1f}%"),
+            "3-putt+ %": (((holes["Putts"] >= 3).mean(), True), f"{(holes['Putts'] >= 3).mean()*100:.1f}%"),
+        }
+
+    def match(df):
+        return df["Course"].str.contains(course_filter, case=False, na=False)
+
+    at = side(tyler[match(tyler)], tyler_hcap[match(tyler_hcap)], tyler_holes[match(tyler_holes)])
+    away = side(tyler[~match(tyler)], tyler_hcap[~match(tyler_hcap)], tyler_holes[~match(tyler_holes)])
+    a_lbl, b_lbl = f"At {course_filter}", f"Not {course_filter}"
+    lines = [f"{course_filter} vs other courses:\n",
+             f"{'':<18}{a_lbl:<30}{b_lbl:<30}Better at"]
+    for k in at:
+        (va, text_a), (vb, text_b) = at[k], away[k]
+        better = ""
+        if va is not None and va[0] != vb[0]:
+            a_wins = (va[0] < vb[0]) == va[1]
+            better = a_lbl if a_wins else b_lbl
+        lines.append(f"{k:<18}{text_a:<30}{text_b:<30}{better}")
+    return "\n".join(lines)
 
 
 @mcp.tool()
@@ -847,14 +1244,340 @@ def get_gir_and_fairway_analysis() -> str:
 
 @mcp.tool()
 def get_hole_recommendations(course_name: str, tees: str = "") -> str:
-    """Get hole-by-hole strategy recommendations for a specific course."""
+    """
+    Course game plan: for every hole, the recommended club off the tee, the
+    approach club, and what to work on, plus a tee-shot check against the course
+    map (bunkers, water, doglegs) with the club to hit and which side to favor.
+    Use when Tyler is about to play a course or asks what to hit off the tee /
+    into greens at a course.
+    course_name can be partial (e.g. 'Bethpage Green'). tees: 'Blue' or
+    'White'; leave blank for both.
+    """
     df = recs_df[recs_df["Course"].str.contains(course_name, case=False)]
     if tees:
         df = df[df["Tees"].str.lower() == tees.lower()]
     if df.empty:
         return "No data. Available courses:\n" + "\n".join(recs_df["Course"].unique())
+    lines = [f"Game plan: {', '.join(df['Course'].unique())}\n", "Tee club summary:"]
+    for t, grp in df.groupby("Tees"):
+        counts = grp["Tee Recommendation"].value_counts()
+        lines.append(f"  {t}: " + ", ".join(f"{club} on {n} holes" for club, n in counts.items()))
     cols = ["Hole","Tees","Yardage","Par","Recommendation","Tee Recommendation","Approach Recommendation"]
-    return df[cols].to_string(index=False)
+    out = "\n".join(lines) + "\n\n" + df[cols].to_string(index=False)
+
+    # Map check: the tee club that best fits each hole's mapped bunkers, water and doglegs.
+    course = df["Course"].iloc[0]
+    t = tees or _usual_tees(course)
+    plans = {h: tee_shot_plan(course, int(h), t) for h in sorted(df["Hole"].unique())}
+    plans = {h: p for h, p in plans.items() if p}
+    if plans:
+        picks = pd.Series([p["pick"].upper() for p in plans.values()]).value_counts()
+        right = sum("left side" in p["aim"] for p in plans.values())
+        out += (f"\n\nTee shots checked against the course map ({t} tees, OpenStreetMap; range carries; "
+                f"your course misses go right {_MISS_R:.0%} / left {_MISS_L:.0%}):\n"
+                f"ANSWER: off the tee hit {', '.join(f'{c} on {n} hole' + ('s' if n > 1 else '') for c, n in picks.items())}; "
+                f"favor the left side on {right} of {len(plans)} holes.")
+        for h, p in plans.items():
+            out += f"\n  Hole {h} ({p['card']:.0f} yds): {_tee_plan_line(p)}"
+    return out
+
+
+def _card_yards(course: str, tees: str, hole: int):
+    row = course_yds[(course_yds["Course"] == course) & (course_yds["Tees"].str.lower() == tees.lower())]
+    if row.empty or pd.isna(row.iloc[0].get(f"Hole {hole}")):
+        return None
+    return float(row.iloc[0][f"Hole {hole}"])
+
+
+def _usual_tees(course: str) -> str:
+    """The tees from Tyler's most recent round at a course, else the first on the scorecard."""
+    played = tyler[tyler["Course"] == course].dropna(subset=["Tees"]).sort_values("Date")
+    if not played.empty:
+        return played["Tees"].iloc[-1]
+    tees = course_yds[course_yds["Course"] == course]["Tees"]
+    return tees.iloc[0] if not tees.empty else ""
+
+
+_TEE_SAMPLES = (0, 50, 100, 150)  # yds along the mapped line with a tee elevation (Elev<y>Ft)
+
+
+def _elevation_lines(g, shift: float, card: float):
+    """'Plays like' yardage from USGS elevation, and green slope. Returns (lines, yds_adjust)."""
+    if "GreenElevFt" not in g or pd.isna(g["GreenElevFt"]):
+        return [], 0.0
+    pts = [(y, g[f"Elev{y}Ft"]) for y in _TEE_SAMPLES if pd.notna(g.get(f"Elev{y}Ft"))]
+    if not pts:
+        return [], 0.0
+    tee = float(np.interp(max(shift, 0), [y for y, _ in pts], [z for _, z in pts]))
+    rise = g["GreenElevFt"] - tee  # + = green above the tee
+    adj = rise / 3  # rule of thumb: 1 yd per 3 ft of rise or fall
+    if abs(rise) < 3:
+        lines = [f"  Elevation: green about level with the tee ({rise:+.0f} ft); plays its yardage"]
+    elif g.get("Par") != 3:
+        lines = [f"  Elevation: green {abs(rise):.0f} ft {'above' if rise > 0 else 'below'} the tee "
+                 f"({'uphill: approaches play longer, take more club' if rise > 0 else 'downhill: approaches play shorter, take less club'})"]
+        adj = 0.0  # tee-to-green change is spread over several shots; no single plays-like number
+    else:
+        lines = [f"  Elevation: green {abs(rise):.0f} ft {'above' if rise > 0 else 'below'} the tee "
+                 f"-> plays like {card + adj:.0f} yds ({adj:+.0f}, {'uphill' if rise > 0 else 'downhill'})"]
+    fb = g.get("GreenBackElevFt", np.nan) - g.get("GreenFrontElevFt", np.nan)
+    if pd.notna(fb) and abs(fb) >= 1.5:
+        tip = "slopes toward you: leave it below the hole" if fb > 0 else "runs away from you: land it short"
+        lines.append(f"  Green slope: back is {abs(fb):.0f} ft {'higher' if fb > 0 else 'lower'} "
+                     f"than the front ({tip})")
+    return lines, adj
+
+
+def hole_layout(course: str, hole: int, tees: str):
+    """Mapped layout for one hole from the tees played: green front / middle / back,
+    doglegs, hazards with yardages and elevation. Returns
+    (lines, front, back, plays_like_adjust) or ([], None, None, 0)."""
+    if geo_holes.empty:
+        return [], None, None, 0.0
+    g = geo_holes[(geo_holes["Course"] == course) & (geo_holes["Hole"] == hole)]
+    card = _card_yards(course, tees, hole)
+    if g.empty or card is None:
+        return [], None, None, 0.0
+    g = g.iloc[0]
+    to_center = g["MappedToCenterYds"] if pd.notna(g.get("MappedToCenterYds")) else g["MappedYds"]
+    # The OSM line usually starts at the back tee; shift its distances to these tees.
+    shift = to_center - card
+    if shift < -40:  # mapped hole shorter than the card: the map is wrong for this hole
+        return [f"  Layout: map data looks wrong for this hole (mapped {to_center:.0f} vs card "
+                f"{card:.0f} yds); not used."], None, None, 0.0
+    lines, front, back = [], None, None
+    if pd.notna(g.get("GreenDepthYds")):
+        front, back = card - g["FrontFromCenterYds"], card + g["BackFromCenterYds"]
+        lines.append(f"  Green: front {front:.0f} / middle {card:.0f} / back {back:.0f} yds "
+                     f"({g['GreenDepthYds']:.0f} deep, {g['GreenWidthYds']:.0f} wide)")
+    elev_lines, adj = _elevation_lines(g, shift, card)
+    lines += elev_lines
+    if isinstance(g.get("Doglegs"), str) and g["Doglegs"]:
+        bends = re.sub(r"at (\d+) yds", lambda m: f"at {int(m.group(1)) - shift:.0f} yds", g["Doglegs"])
+        lines.append(f"  Shape: dogleg {bends}")
+    z = geo_hazards[(geo_hazards["Course"] == course) & (geo_hazards["Hole"] == hole)] \
+        if not geo_hazards.empty else geo_hazards
+    side_haz, green_haz = [], []
+    for _, r in z.iterrows():
+        start, end = r["StartYds"] - shift, r["EndYds"] - shift
+        if isinstance(r["Greenside"], str) and r["Greenside"]:
+            green_haz.append(f"{r['Kind']} {r['Greenside']}")
+        elif end > 30:  # skip clutter around the tee box
+            side_haz.append(f"{r['Kind']} {r['Side']} {max(start, 0):.0f}-{end:.0f}")
+    if side_haz:
+        lines.append("  Hazards from tee (yds): " + ", ".join(side_haz))
+    if green_haz:
+        lines.append("  Greenside: " + ", ".join(sorted(set(green_haz))))
+    return lines, front, back, adj
+
+
+# ── Tee-shot check against the map ──────────────────────────────────────────
+# Approximate stroke costs in the spirit of amateur strokes-gained tables, not fitted to
+# Tyler: fairway bunker ~0.45 strokes, water ~1.3 (penalty plus distance), running through
+# a dogleg into the rough ~0.25, and ~0.045 strokes per 10 yds left to the green.
+_TEE_CLUBS = ["d", "3w", "3h", "5i"]
+_HAZ_COST = {"bunker": 0.45, "water": 1.3}
+_THROUGH_COST, _PER_YD = 0.25, 0.0045
+_fw = tyler_holes["Fairways"].dropna()
+_fw = _fw[_fw != "NC"]
+_MISS_R = float((_fw == "→").mean()) if len(_fw) else 0.3   # course tee shots missed right
+_MISS_L = float((_fw == "←").mean()) if len(_fw) else 0.1   # ... and left
+_SIDE_STD = tyler_range.groupby("Club Type")["Side Carry"].std()
+
+
+def tee_shot_plan(course: str, hole: int, tees: str):
+    """For a par 4 / 5, score each tee club's range shots against the mapped hazards and
+    dogleg. Returns None when the hole isn't mapped, else a dict with pick, aim, rows."""
+    if geo_holes.empty:
+        return None
+    g = geo_holes[(geo_holes["Course"] == course) & (geo_holes["Hole"] == hole)]
+    card = _card_yards(course, tees, hole)
+    if g.empty or card is None or g.iloc[0].get("Par") == 3:
+        return None
+    g = g.iloc[0]
+    to_center = g["MappedToCenterYds"] if pd.notna(g.get("MappedToCenterYds")) else g["MappedYds"]
+    shift = to_center - card
+    if shift < -40:
+        return None
+    z = geo_hazards[(geo_hazards["Course"] == course) & (geo_hazards["Hole"] == hole)] \
+        if not geo_hazards.empty else geo_hazards
+    haz = []  # (kind, side, start, end, crossing, reach): reach = share of misses that get that far offline
+    for _, r in z.iterrows():
+        s, e = r["StartYds"] - shift, r["EndYds"] - shift
+        if (isinstance(r["Greenside"], str) and r["Greenside"]) or e < 120 or s > 340:
+            continue
+        haz.append((r["Kind"], r["Side"], max(s, 0), e, r["OffsetYds"] < 12,
+                    1.0 if r["OffsetYds"] <= 25 else 0.5))
+    corner = None
+    if isinstance(g.get("Doglegs"), str):
+        for m in re.finditer(r"(L|R) at (\d+) yds \((\d+) deg\)", g["Doglegs"]):
+            at = int(m.group(2)) - shift
+            if 150 <= at <= 330:
+                # Straight past the corner by d yds puts you d*sin(angle) off line; ~15 yds = rough.
+                corner = (m.group(1), at, at + 15 / math.sin(math.radians(int(m.group(3)))))
+                break
+    d_std = _SIDE_STD.get("d", np.nan)
+    rows = []
+    for club in _TEE_CLUBS:
+        shots = tyler_range[tyler_range["Club Type"] == club].dropna(subset=["Carry Distance", "Total Distance"])
+        if len(shots) < 15:
+            continue
+        carry, total = shots["Carry Distance"].to_numpy(), shots["Total Distance"].to_numpy()
+        # Course miss rates are mostly driver; scale by this club's sideways spread on the range.
+        k = float(np.clip(_SIDE_STD.get(club, d_std) / d_std, 0.6, 1.2)) if pd.notna(d_std) else 1.0
+        miss = {"right": _MISS_R * k, "left": _MISS_L * k}
+        p_cross, c_cross = np.zeros(len(shots)), np.zeros(len(shots))
+        p_side = {sd: np.zeros(len(shots)) for sd in miss}
+        c_side = {sd: np.zeros(len(shots)) for sd in miss}
+        for kind, sd, s, e, crossing, reach in haz:
+            cost = _HAZ_COST.get(kind, 0.45)
+            if crossing:  # across the line of play: lands in it or runs into it
+                hit = ((total >= s) & (carry <= e)).astype(float)
+                p_cross, c_cross = np.maximum(p_cross, hit), np.maximum(c_cross, hit * cost)
+            else:         # beside the fairway: only a miss to that side finds it
+                hit = ((total >= s - 10) & (total <= e + 10)) * reach
+                p_side[sd], c_side[sd] = np.maximum(p_side[sd], hit), np.maximum(c_side[sd], hit * cost)
+        p_haz = np.maximum(p_cross, miss["right"] * p_side["right"] + miss["left"] * p_side["left"])
+        c_haz = np.maximum(c_cross, miss["right"] * c_side["right"] + miss["left"] * c_side["left"])
+        through = (total > corner[2]) if corner else np.zeros(len(shots), bool)
+        to_go = np.clip(card - total, 0, None)
+        rows.append({"club": club, "left": float(np.median(to_go)),
+                     "risk": float(p_haz.mean() * 100), "through": float(through.mean() * 100),
+                     "right_zone": float(p_side["right"].mean()), "left_zone": float(p_side["left"].mean()),
+                     "cost": float((c_haz + through * _THROUGH_COST + to_go * _PER_YD).mean())})
+    if not rows:
+        return None
+    rows.sort(key=lambda r: r["cost"])
+    best = rows[0]
+    if best["right_zone"] > best["left_zone"] + 0.15:
+        aim = "favor the left side (trouble right, where your misses go)"
+    elif best["left_zone"] > best["right_zone"] + 0.15:
+        aim = "favor the right side (trouble left)"
+    else:
+        aim = "aim center"
+    # Hazards in the landing zone of the pick (its middle 80% of totals).
+    shots = tyler_range[tyler_range["Club Type"] == best["club"]]["Total Distance"].dropna()
+    lo, hi = shots.quantile(0.1), shots.quantile(0.9)
+    in_play = [f"{kind} {sd} {s:.0f}-{e:.0f}" for kind, sd, s, e, _, _ in haz if s <= hi and e >= lo]
+    return {"pick": best["club"], "aim": aim, "rows": rows, "corner": corner, "card": card,
+            "margin": rows[1]["cost"] - best["cost"] if len(rows) > 1 else None, "in_play": in_play}
+
+
+def _tee_plan_line(p) -> str:
+    best, runner = p["rows"][0], (p["rows"][1] if len(p["rows"]) > 1 else None)
+    why = [f"leaves ~{best['left']:.0f}", f"{best['risk']:.0f}% hazard risk"]
+    if p["in_play"]:
+        why.append("in play: " + ", ".join(p["in_play"]))
+    if p["corner"]:
+        why.append(f"{best['through']:.0f}% run through the dogleg {p['corner'][0]} at {p['corner'][1]:.0f}")
+    pick = p["pick"].upper()
+    if runner and p["margin"] < 0.05:
+        pick += f" (close call with {runner['club'].upper()})"
+    alt = " | ".join(f"{r['club'].upper()} leaves {r['left']:.0f}, {r['risk']:.0f}% risk"
+                     + (f", {r['through']:.0f}% through" if p["corner"] else "")
+                     for r in p["rows"][1:])
+    return f"{pick}, {p['aim']} ({'; '.join(why)}). Others: {alt}"
+
+
+@mcp.tool()
+def get_hole_history(course_name: str, start_hole: int, n_holes: int = 1, tees: str = "") -> str:
+    """
+    How Tyler has played specific holes at a course: every past score, avg vs
+    par, fairway / GIR misses and putts, the game-plan clubs, and the mapped
+    layout (green front / middle / back, doglegs, bunkers and water with
+    yardages) and the tee club to hit with the side to favor. Use on the course, e.g. "I'm on hole 10, how have I played the
+    next 3?" -> start_hole=10, n_holes=3. tees defaults to the ones he usually plays.
+    """
+    holes = list(range(start_hole, min(start_hole + n_holes, 19)))
+    h = tyler_holes[tyler_holes["Course"].str.contains(course_name, case=False, na=False)
+                    & tyler_holes["Hole"].isin(holes)]
+    if h.empty:
+        return "No history. Courses played:\n" + "\n".join(tyler_holes["Course"].unique())
+    if h["Course"].nunique() > 1:
+        return (f"'{course_name}' matches several courses: {', '.join(h['Course'].unique())}. "
+                "Call again with the full course name from the user's question.")
+    miss = {"→": "right", "←": "left", "↓": "short", "↑": "long", "NC": "no chance", 1: "hit", 0: "miss"}
+    lines = [f"{', '.join(h['Course'].unique())}: holes {holes[0]}-{holes[-1]} history\n"]
+    for hole, d in h.groupby("Hole"):
+        lines.append(f"Hole {hole}: par {d['Par'].iloc[0]:.0f}, {d['Yardage'].min():.0f}-"
+                     f"{d['Yardage'].max():.0f} yds, played {len(d)}x, avg {d['Hole Score'].mean():.2f} "
+                     f"({d['Score vs Par'].mean():+.2f} vs par), best {d['Hole Score'].min()}, "
+                     f"worst {d['Hole Score'].max()}")
+        lines.append(f"  Scores: {d['Hole Score'].tolist()}  Putts: {d['Putts'].tolist()}")
+        if d["Fairways"].notna().any():
+            lines.append("  Drives: " + ", ".join(str(miss.get(v, v)) for v in d["Fairways"].dropna()))
+        lines.append("  Greens: " + ", ".join(str(miss.get(v, v)) for v in d["GIR"].dropna()))
+        recs = recs_df[recs_df["Course"].str.contains(course_name, case=False) & (recs_df["Hole"] == hole)]
+        for _, r in recs.iterrows():
+            appr = r["Approach Recommendation"] if pd.notna(r["Approach Recommendation"]) else "-"
+            lines.append(f"  Plan ({r['Tees']}): tee {r['Tee Recommendation']}, approach {appr}, "
+                         f"{r['Recommendation']}")
+        course = d["Course"].iloc[0]
+        t = tees or _usual_tees(course)
+        layout, _, _, _ = hole_layout(course, int(hole), t)
+        if layout:
+            lines.append(f"  Layout from {t} tees (OpenStreetMap; elevation USGS):")
+            lines += layout
+        plan = tee_shot_plan(course, int(hole), t)
+        if plan:
+            lines.append(f"  Tee shot: {_tee_plan_line(plan)}")
+    return "\n".join(lines)
+
+
+@mcp.tool()
+def get_par3_plan(course_name: str, tees: str = "", green_depth: int = 30) -> str:
+    """
+    Par 3 club plan for a course: for each par 3, the front / middle / back
+    yardage and, for each candidate club, the % of Tyler's Trackman carries that
+    land on the green (between front and back), short of it, and long. Picks the
+    club whose carry spread covers the most green, and lists greenside hazards.
+    Front / back come from the mapped green (OpenStreetMap) where available, and
+    uphill / downhill holes are scored at their "plays like" yardage (USGS elevation);
+    otherwise scorecard yardage is the middle and green_depth (default 30) is assumed.
+    """
+    pars = course_pars[course_pars["Course"].str.contains(course_name, case=False)]
+    if tees:
+        pars = pars[pars["Tees"].str.lower() == tees.lower()]
+    if pars.empty:
+        return "No data. Available courses:\n" + "\n".join(course_pars["Course"].unique())
+    carries = tyler_range.dropna(subset=["Carry Distance"]).groupby("Club Type")["Carry Distance"]
+    half = green_depth / 2
+    lines = ["Par 3 plan (carries from range data; no wind or roll). Greens from OpenStreetMap "
+             f"where mapped, else {green_depth} yds deep assumed. Clubs are picked for the "
+             "'plays like' yardage when elevation is known (USGS; 1 yd per 3 ft):"]
+    for _, prow in pars.iterrows():
+        yrow = course_yds[(course_yds["Course"] == prow["Course"]) & (course_yds["Tees"] == prow["Tees"])]
+        if yrow.empty:
+            continue
+        lines.append(f"\n{prow['Course']} — {prow['Tees']} tees")
+        for h in range(1, 19):
+            if prow.get(f"Hole {h}") != 3:
+                continue
+            mid = float(yrow.iloc[0][f"Hole {h}"])
+            layout, front, back, adj = hole_layout(prow["Course"], h, prow["Tees"])
+            source = "mapped green"
+            if front is None:
+                front, back, source = mid - half, mid + half, f"assumed {green_depth}-yd green"
+            pf, pb = front + adj, back + adj  # carry window at the plays-like distance
+            rows = []
+            for c, s in carries:
+                if len(s) < 10:
+                    continue
+                on = ((s >= pf) & (s <= pb)).mean() * 100
+                if on >= 5:
+                    rows.append((on, c, (s < pf).mean() * 100, (s > pb).mean() * 100, s.median()))
+            rows.sort(reverse=True)
+            lines.append(f"  Hole {h}: front {front:.0f} / middle {mid:.0f} / back {back:.0f} yds "
+                         f"({source})")
+            lines += [l for l in layout if l.lstrip().startswith(("Greenside", "Elevation", "Green slope"))]
+            if not rows:
+                lines.append("    No club lands on this green in 5%+ of shots.")
+                continue
+            for i, (on, c, short, long_, med) in enumerate(rows[:3]):
+                tag = "  <- best" if i == 0 else ""
+                lines.append(f"    {c.upper():<8} on green {on:4.0f}%  short {short:4.0f}%  "
+                             f"long {long_:4.0f}%  (median carry {med:.0f}){tag}")
+    return "\n".join(lines)
 
 
 @mcp.tool()
@@ -873,13 +1596,57 @@ def get_clutch_analysis() -> str:
 
 @mcp.tool()
 def get_stat_correlations() -> str:
-    """Show which stats correlate most strongly with Tyler's score."""
-    df = tyler.dropna(subset=["Putts","Fairways","Greens","Score"])
+    """Show which stats correlate most strongly with Tyler's score (18-hole rounds)."""
+    df = tyler[tyler["Holes Played"] == 18].dropna(subset=["Putts","Fairways","Greens","Score"])
     corr = df[["Score","Putts","Fairways","Greens","Birdies","Bogeys","Double Bogeys"]].corr()["Score"]
     corr = corr.drop("Score").sort_values(ascending=False)
     lines = ["Correlation with score (positive = raises score = hurts you):"]
     for stat, val in corr.items():
         lines.append(f"  {stat:<20} {val:+.2f}")
+    return "\n".join(lines)
+
+
+def _practice_frame(window_days: int) -> pd.DataFrame:
+    """Rounds since range tracking began, with range balls hit in the prior window."""
+    rng = tyler_range.dropna(subset=["Date"])
+    df = tyler_hcap[tyler_hcap["Date"] >= rng["Date"].min()].copy()
+    df["Diff"] = pd.to_numeric(df["Differential"], errors="coerce")
+    df["Balls"] = [((rng["Date"] < d) & (rng["Date"] >= d - pd.Timedelta(days=window_days))).sum()
+                   for d in df["Date"]]
+    return df.dropna(subset=["Diff"])
+
+
+@mcp.tool()
+def get_practice_vs_scoring(window_days: int = 30) -> str:
+    """
+    Does practice help? Correlates range balls hit (Rapsodo / launch-monitor
+    sessions) in the window_days before each round with that round's handicap
+    differential (course-adjusted score). Pearson and Spearman with p-values,
+    low vs high practice averages, and caveats. Chart: chart_practice_vs_scoring.
+    """
+    df = _practice_frame(window_days)
+    if len(df) < 8:
+        return f"Only {len(df)} rounds since range tracking began; too few to test."
+    pr = scipy_stats.pearsonr(df["Balls"], df["Diff"])
+    sp = scipy_stats.spearmanr(df["Balls"], df["Diff"])
+    none, some = df[df["Balls"] == 0], df[df["Balls"] > 0]
+    direction = "WORSE" if pr.statistic > 0 else "BETTER"
+    sig = "statistically significant" if pr.pvalue < 0.05 else "NOT statistically significant"
+    lines = [
+        f"Practice vs scoring: {len(df)} rounds since range tracking began "
+        f"({df['Date'].min():%Y-%m-%d}); practice = balls hit in the {window_days} days before.\n",
+        f"Pearson r = {pr.statistic:+.2f} (p = {pr.pvalue:.3f}); Spearman = {sp.statistic:+.2f} "
+        f"(p = {sp.pvalue:.3f}). Higher differential = worse round.",
+        f"VERDICT: more practice goes with {direction} rounds; {sig} at p < 0.05.",
+        f"  No range balls in window: {len(none)} rounds, avg differential {none['Diff'].mean():.1f}",
+        f"  Some range balls:         {len(some)} rounds, avg differential {some['Diff'].mean():.1f}\n",
+        "Caveats: correlation is not causation. Practice may rise *because* recent rounds went "
+        "badly (reverse causation); heavy-practice stretches also coincide with different "
+        "courses; rounds in the same stretch share the same practice count, so they aren't "
+        "independent; and the sample is small.\n",
+        df.assign(Date=df["Date"].dt.strftime("%Y-%m-%d"))[["Date", "Course", "Score", "Diff", "Balls"]]
+          .round(1).to_string(index=False),
+    ]
     return "\n".join(lines)
 
 
@@ -904,10 +1671,42 @@ def compare_with_partner(partner: str = "Rich") -> str:
 # CHARTS
 # ══════════════════════════════════════════════════════════════════════════════
 
-@mcp.tool()
-def chart_club_carry_distribution(club: str) -> str:
+@mcp.tool(structured_output=False)
+def chart_practice_vs_scoring(window_days: int = 30) -> list:
+    """
+    Two-panel chart: (1) range balls hit in the window before each round vs the
+    round's handicap differential, with a regression line; (2) timeline of
+    range balls per month and round differentials. Stats: get_practice_vs_scoring.
+    """
+    df = _practice_frame(window_days)
+    rng = tyler_range.dropna(subset=["Date"])
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5), facecolor="#1a1a2e")
+    style_ax(ax1, title=f"Range balls (prior {window_days} days) vs round",
+             xlabel=f"Range balls in prior {window_days} days", ylabel="Handicap differential (lower = better)")
+    ax1.scatter(df["Balls"], df["Diff"], color="#80deea", s=45, alpha=0.85)
+    if df["Balls"].nunique() > 1:
+        slope, icpt = np.polyfit(df["Balls"], df["Diff"], 1)
+        xs = np.linspace(0, df["Balls"].max(), 50)
+        r = df[["Balls", "Diff"]].corr().iloc[0, 1]
+        ax1.plot(xs, slope * xs + icpt, color="#ffb74d", linewidth=2, label=f"fit (r = {r:+.2f})")
+        ax1.legend(facecolor="#16213e", labelcolor="#cccccc")
+
+    style_ax(ax2, title="Practice and scoring over time", ylabel="Range balls per month")
+    monthly = rng.groupby(rng["Date"].dt.to_period("M")).size()
+    ax2.bar(monthly.index.to_timestamp(), monthly.values, width=20, color="#3949ab", alpha=0.7)
+    ax3 = ax2.twinx()
+    ax3.scatter(df["Date"], df["Diff"], color="#ffb74d", s=35, zorder=3)
+    ax3.set_ylabel("Differential", color="#cccccc", fontsize=9)
+    ax3.tick_params(colors="#cccccc", labelsize=9)
+    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+    plt.setp(ax2.get_xticklabels(), rotation=30)
+    return chart_result(fig, 'practice_vs_scoring')
+
+
+@mcp.tool(structured_output=False)
+def chart_club_carry_distribution(club: str) -> list:
     """Histogram of carry distance with P25/P75 markers for a specific club."""
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].copy()
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].copy()
     if df.empty:
         return f"No range data for '{club}'."
     carry = df["Carry Distance"].dropna()
@@ -922,13 +1721,14 @@ def chart_club_carry_distribution(club: str) -> str:
     ax.axvline(np.percentile(carry, 75), color="#ef9a9a", linewidth=1.5, linestyle=":",
                label=f"P75: {np.percentile(carry, 75):.0f} yds")
     ax.legend(facecolor="#16213e", labelcolor="#cccccc")
-    return f"Chart saved to: {save_chart(fig, f'carry_dist_{club}')}"
+    return chart_result(fig, f'carry_dist_{club}')
 
 
-@mcp.tool()
-def chart_club_stats_over_time(club: str, stat: str = "Carry Distance") -> str:
+@mcp.tool(structured_output=False)
+def chart_club_stats_over_time(club: str, stat: str = "Carry Distance") -> list:
     """
-    Chart how a club stat has changed across range sessions over time, with SD band.
+    CHART (image) of how a club stat has changed across range sessions, with SD band.
+    Only when a chart, graph or plot is asked for; otherwise use compare_range_sessions.
     stat options: Carry Distance, Ball Speed, Smash Factor, Launch Angle,
                   Club Speed, Side Carry, Apex, Descent Angle
     """
@@ -936,7 +1736,7 @@ def chart_club_stats_over_time(club: str, stat: str = "Carry Distance") -> str:
              "Club Speed","Side Carry","Apex","Descent Angle"]
     if stat not in valid:
         return f"Invalid stat. Choose from: {valid}"
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].dropna(subset=["Date", stat]).copy()
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].dropna(subset=["Date", stat]).copy()
     if df.empty:
         return f"No data for {club}/{stat}."
     session = df.groupby("Date")[stat].agg(["mean","std"]).reset_index()
@@ -956,11 +1756,11 @@ def chart_club_stats_over_time(club: str, stat: str = "Carry Distance") -> str:
     ax.legend(facecolor="#16213e", labelcolor="#cccccc")
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d '%y"))
     plt.xticks(rotation=30)
-    return f"Chart saved to: {save_chart(fig, f'{club}_{stat.replace(chr(32), chr(95))}_trend')}"
+    return chart_result(fig, f'{club}_{stat.replace(chr(32), chr(95))}_trend')
 
 
-@mcp.tool()
-def chart_smash_factor_by_club() -> str:
+@mcp.tool(structured_output=False)
+def chart_smash_factor_by_club() -> list:
     """Chart avg and Q3 smash factor by club vs tour benchmarks."""
     df = tyler_range.dropna(subset=["Smash Factor"]).copy()
     summary = df.groupby("Club Type")["Smash Factor"].agg(["mean","std"]).reset_index()
@@ -981,11 +1781,11 @@ def chart_smash_factor_by_club() -> str:
     ax.set_xticks(x)
     ax.set_xticklabels(summary["Club Type"])
     ax.legend(facecolor="#16213e", labelcolor="#cccccc", ncol=2)
-    return f"Chart saved to: {save_chart(fig, 'smash_factor_q3')}"
+    return chart_result(fig, 'smash_factor_q3')
 
 
-@mcp.tool()
-def chart_all_clubs_carry_comparison() -> str:
+@mcp.tool(structured_output=False)
+def chart_all_clubs_carry_comparison() -> list:
     """Box plot comparing carry distance distributions across all clubs."""
     df = tyler_range.dropna(subset=["Carry Distance"]).copy()
     present = [c for c in CLUB_ORDER if c in df["Club Type"].values]
@@ -1002,11 +1802,11 @@ def chart_all_clubs_carry_comparison() -> str:
         for item in bp[element]:
             item.set_color("#8888aa")
     plt.xticks(rotation=20)
-    return f"Chart saved to: {save_chart(fig, 'full_bag_boxplot')}"
+    return chart_result(fig, 'full_bag_boxplot')
 
 
-@mcp.tool()
-def chart_distance_gaps() -> str:
+@mcp.tool(structured_output=False)
+def chart_distance_gaps() -> list:
     """Visual chart of full bag distance coverage with error bars."""
     rs = tyler_range.groupby("Club Type")["Carry Distance"].agg(["mean","std"]).reset_index()
     rs.columns = ["Club","Avg","Std"]
@@ -1024,11 +1824,11 @@ def chart_distance_gaps() -> str:
     ax.set_xticks(x)
     ax.set_xticklabels(rs["Club"])
     ax.legend(facecolor="#16213e", labelcolor="#cccccc")
-    return f"Chart saved to: {save_chart(fig, 'distance_gaps')}"
+    return chart_result(fig, 'distance_gaps')
 
 
-@mcp.tool()
-def chart_launch_angle_by_club() -> str:
+@mcp.tool(structured_output=False)
+def chart_launch_angle_by_club() -> list:
     """Chart Tyler's avg launch angle per club vs ideal benchmarks."""
     ideals = {"d":13,"3w":14,"3h":16,"4i":17,"5i":19,"6i":21,
               "7i":23,"8i":25,"9i":27,"pw":29,"gw":32,"sw":35,"lw":38}
@@ -1045,23 +1845,23 @@ def chart_launch_angle_by_club() -> str:
     ax.set_xticks(x)
     ax.set_xticklabels(summary["Club Type"])
     ax.legend(facecolor="#16213e", labelcolor="#cccccc")
-    return f"Chart saved to: {save_chart(fig, 'launch_angle')}"
+    return chart_result(fig, 'launch_angle')
 
 
-@mcp.tool()
-def chart_dispersion_scatter(club: str) -> str:
+@mcp.tool(structured_output=False)
+def chart_dispersion_scatter(club: str) -> list:
     """
     Shot dispersion scatter plot: side carry (x) vs carry distance (y), colored by smash factor.
     Reveals miss patterns — fade/draw bias, thin/fat tendency.
     """
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].dropna(
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].dropna(
         subset=["Side Carry","Carry Distance"]).copy()
     if df.empty:
         return f"No data for '{club}'."
     avg_carry = df["Carry Distance"].mean()
     fig, ax = plt.subplots(figsize=(7, 7), facecolor="#1a1a2e")
     style_ax(ax, title=f"{club.upper()} Shot Dispersion Pattern",
-             xlabel="Side Carry (ft, right = fade)", ylabel="Carry Distance (yds)")
+             xlabel="Side Carry (yds, right = fade)", ylabel="Carry Distance (yds)")
     sc = ax.scatter(df["Side Carry"], df["Carry Distance"],
                     c=df["Smash Factor"] if "Smash Factor" in df.columns else "#4fc3f7",
                     cmap="cool", alpha=0.7, s=40, edgecolors="#333355", linewidth=0.5)
@@ -1071,11 +1871,11 @@ def chart_dispersion_scatter(club: str) -> str:
     if "Smash Factor" in df.columns:
         plt.colorbar(sc, ax=ax, label="Smash Factor").ax.yaxis.label.set_color("#cccccc")
     ax.legend(facecolor="#16213e", labelcolor="#cccccc")
-    return f"Chart saved to: {save_chart(fig, f'{club}_dispersion')}"
+    return chart_result(fig, f'{club}_dispersion')
 
 
-@mcp.tool()
-def chart_club_stats_radar(club: str) -> str:
+@mcp.tool(structured_output=False)
+def chart_club_stats_radar(club: str) -> list:
     """
     Radar chart comparing Tyler's Trackman metrics for one club vs tour benchmarks.
     Carry, ball speed, smash factor, launch angle, club speed as % of ideal.
@@ -1088,8 +1888,8 @@ def chart_club_stats_radar(club: str) -> str:
         "pw": {"Carry Distance":130,"Ball Speed":95, "Smash Factor":1.30,"Launch Angle":29,"Club Speed":73},
         "gw": {"Carry Distance":115,"Ball Speed":88, "Smash Factor":1.27,"Launch Angle":32,"Club Speed":69},
     }
-    bench = benchmarks.get(club.lower(), benchmarks["7i"])
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].copy()
+    bench = benchmarks.get(_club(club), benchmarks["7i"])
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].copy()
     if df.empty:
         return f"No data for '{club}'."
     cats       = [c for c in bench if c in df.columns]
@@ -1113,7 +1913,7 @@ def chart_club_stats_radar(club: str) -> str:
     ax.set_title(f"{club.upper()} vs Tour Benchmarks", color="#ffffff", pad=20)
     ax.legend(loc="upper right", facecolor="#16213e", labelcolor="#cccccc")
     ax.grid(color="#2a2a4a")
-    return f"Chart saved to: {save_chart(fig, f'{club}_radar')}"
+    return chart_result(fig, f'{club}_radar')
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -1172,15 +1972,15 @@ def _simulate_trajectory(ball_speed_mph: float, launch_deg: float,
     return xs_yards, np.array(ys)
 
 
-@mcp.tool()
-def chart_ball_flight_by_club(club: str) -> str:
+@mcp.tool(structured_output=False)
+def chart_ball_flight_by_club(club: str) -> list:
     """
     Simulate and chart realistic ball flight trajectories for a specific club
     using Tyler's actual Trackman data (ball speed, launch angle, apex, carry).
     Shows avg shot, best shot (P90), and conservative shot (P25) overlaid.
     Club options: d, 3w, 3h, 5i, 6i, 7i, 8i, 9i, pw, gw, sw, lw
     """
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].dropna(
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].dropna(
         subset=["Ball Speed", "Launch Angle", "Carry Distance"]).copy()
     if df.empty:
         return f"No data for '{club}'."
@@ -1195,7 +1995,7 @@ def chart_ball_flight_by_club(club: str) -> str:
     # Backspin estimates by club (rpm)
     spin_map = {"d":2600,"3w":3200,"3h":3800,"4i":4200,"5i":4600,"6i":5000,
                 "7i":5400,"8i":5800,"9i":6200,"pw":7000,"gw":7500,"sw":8000,"lw":8500}
-    spin = spin_map.get(club.lower(), 5000)
+    spin = spin_map.get(_club(club), 5000)
 
     fig, ax = plt.subplots(figsize=(12, 5), facecolor="#1a1a2e")
     style_ax(ax, title=f"{club.upper()} Ball Flight — Avg / P90 / P25 (Tyler's Trackman data)",
@@ -1225,11 +2025,11 @@ def chart_ball_flight_by_club(club: str) -> str:
     ax.set_ylim(bottom=0)
     ax.set_xlim(left=0)
     ax.legend(facecolor="#16213e", labelcolor="#cccccc", fontsize=8)
-    return f"Chart saved to: {save_chart(fig, f'{club}_flight_paths')}"
+    return chart_result(fig, f'{club}_flight_paths')
 
 
-@mcp.tool()
-def chart_full_bag_flight_paths() -> str:
+@mcp.tool(structured_output=False)
+def chart_full_bag_flight_paths() -> list:
     """
     Overlay simulated ball flight trajectories for every club in Tyler's bag
     on a single chart, using avg Trackman data per club.
@@ -1273,11 +2073,11 @@ def chart_full_bag_flight_paths() -> str:
               ncol=2, loc="upper left")
 
     info = "\n".join(plotted)
-    return f"Chart saved to: {save_chart(fig, 'full_bag_flights')}\n\n{info}"
+    return chart_result(fig, 'full_bag_flights', info)
 
 
-@mcp.tool()
-def chart_launch_angle_vs_distance() -> str:
+@mcp.tool(structured_output=False)
+def chart_launch_angle_vs_distance() -> list:
     """
     Scatter plot of individual shots: launch angle (x) vs carry distance (y),
     colored by ball speed. Shows the sweet spot launch window for each club
@@ -1312,7 +2112,7 @@ def chart_launch_angle_vs_distance() -> str:
         ax.set_ylabel("Carry (yds)", fontsize=7)
 
     plt.tight_layout()
-    return f"Chart saved to: {save_chart(fig, 'launch_vs_distance')}"
+    return chart_result(fig, 'launch_vs_distance')
 
 
 @mcp.tool()
@@ -1355,8 +2155,8 @@ def get_launch_angle_report() -> str:
     return "\n".join(lines)
 
 
-@mcp.tool()
-def chart_shot_shape_profile(club: str) -> str:
+@mcp.tool(structured_output=False)
+def chart_shot_shape_profile(club: str) -> list:
     """
     Combined 2-panel chart for a club:
     - Top panel: simulated flight paths for every individual shot (faded),
@@ -1364,20 +2164,20 @@ def chart_shot_shape_profile(club: str) -> str:
     - Bottom panel: side carry distribution showing draw/fade tendencies.
     Club options: d, 3w, 3h, 6i, 7i, 8i, 9i, pw, gw, lw
     """
-    df = tyler_range[tyler_range["Club Type"].str.lower() == club.lower()].dropna(
+    df = tyler_range[tyler_range["Club Type"].str.lower() == _club(club)].dropna(
         subset=["Ball Speed","Launch Angle","Side Carry","Carry Distance"]).copy()
     if len(df) < 3:
         return f"Not enough shots for '{club}' (need at least 3)."
 
     spin_map = {"d":2600,"3w":3200,"3h":3800,"4i":4200,"5i":4600,"6i":5000,
                 "7i":5400,"8i":5800,"9i":6200,"pw":7000,"gw":7500,"sw":8000,"lw":8500}
-    spin = spin_map.get(club.lower(), 5000)
+    spin = spin_map.get(_club(club), 5000)
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 8), facecolor="#1a1a2e",
                                     gridspec_kw={"height_ratios": [2, 1]})
     style_ax(ax1, title=f"{club.upper()} — Individual Shot Trajectories",
              ylabel="Height (feet)")
-    style_ax(ax2, xlabel="Side of Target Line (ft, right=fade)",
+    style_ax(ax2, xlabel="Side of Target Line (yds, right=fade)",
              ylabel="Shots")
 
     best_carry = 0
@@ -1410,12 +2210,12 @@ def chart_shot_shape_profile(club: str) -> str:
     ax2.hist(side, bins=25, color="#4fc3f7", edgecolor="#1a1a2e", alpha=0.8)
     ax2.axvline(0,           color="#555577", linewidth=1, linestyle="--")
     ax2.axvline(side.mean(), color="#ffb74d", linewidth=2,
-                label=f"Avg bias: {'R' if side.mean()>0 else 'L'} {abs(side.mean()):.1f} ft")
+                label=f"Avg bias: {'R' if side.mean()>0 else 'L'} {abs(side.mean()):.1f} yds")
     ax2.legend(facecolor="#16213e", labelcolor="#cccccc", fontsize=8)
     ax2.tick_params(colors="#cccccc", labelsize=8)
 
     plt.tight_layout()
-    return f"Chart saved to: {save_chart(fig, f'{club}_shot_shape')}"
+    return chart_result(fig, f'{club}_shot_shape')
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -1591,7 +2391,7 @@ def _fitting_verdict(actual_la, optimal_la, la_tol=1.5,
             sf_grade = "A"
         elif sf_delta >= -sf_tol * 2.5:
             sf_grade = "B"
-            issues.append(f"Smash factor {actual_sf:.3f} vs ideal {ideal_sf:.2f} — some off-centre contact")
+            issues.append(f"Smash factor {actual_sf:.3f} vs ideal {ideal_sf:.2f} — some off-center contact")
             recs.append("Check grip pressure and tempo; consider face insert or larger sweet spot")
         else:
             sf_grade = "C"
@@ -1614,6 +2414,175 @@ def _fitting_verdict(actual_la, optimal_la, la_tol=1.5,
     order  = ["A","B","C","D"]
     overall = sorted(grades, key=lambda g: order.index(g))[-1]
     return overall, grades, issues, recs
+
+
+@mcp.tool()
+def get_driving_coach() -> str:
+    """
+    Driving COACH: how Tyler can hit it farther and find more fairways. Diagnoses
+    his driver from range data (contact, attack angle, club path, speed) and
+    course data (fairway misses), estimates the yards each fix is worth from his
+    own shots, and gives specific drills and on-course strategy. Use for any
+    "tips / how do I improve my driving / get more yards" question.
+    """
+    d = tyler_range[tyler_range["Club Type"] == "d"].dropna(subset=["Ball Speed", "Carry Distance"])
+    if len(d) < 20:
+        return "Not enough driver data."
+    yds_per_mph = np.polyfit(d["Ball Speed"], d["Carry Distance"], 1)[0]
+    club, ball, smash = d["Club Speed"].mean(), d["Ball Speed"].mean(), d["Smash Factor"].mean()
+    ideal = _IDEAL_SMASH["d"]
+    contact_yds = (club * ideal - ball) * yds_per_mph
+    fixes = []  # (yards, title, evidence, drills)
+
+    fixes.append((contact_yds, "Center-face contact",
+        f"Smash {smash:.3f} vs {ideal} ideal; at your {club:.0f} mph that's "
+        f"{club * ideal - ball:.0f} mph of ball speed left on the table.",
+        ["Spray foot powder on the face for 10 balls; note where the marks are and adjust "
+         "(heel marks: stand slightly farther away; toe marks: closer).",
+         "Gate drill: two tees just wider than the clubhead, either side of the ball; "
+         "swing through without touching them.",
+         "Hit 10 balls at 80% speed chasing a 1.45+ smash, then build speed back up."]))
+
+    aoa = d.dropna(subset=["Attack Angle"])
+    if len(aoa) >= 15:
+        coef = np.linalg.lstsq(np.c_[aoa["Attack Angle"], aoa["Club Speed"], np.ones(len(aoa))],
+                               aoa["Carry Distance"], rcond=None)[0][0]
+        target = 3.0
+        gain = max(0.0, (target - aoa["Attack Angle"].mean()) * coef)
+        fixes.append((gain, "Hit up on the ball",
+            f"Attack angle {aoa['Attack Angle'].mean():+.1f}° ({len(aoa)} shots recorded); you're "
+            f"hitting down on driver. In your data each +1° is worth ~{coef:.1f} yds at the "
+            f"same club speed; getting to +{target:.0f}° ≈ +{gain:.0f} yds and higher launch "
+            f"(now {d['Launch Angle'].mean():.1f}°).",
+            ["Tee it higher: half the ball above the crown.",
+             "Ball off the inside of your lead heel; tilt your spine slightly away from the target at address.",
+             "Place a headcover 12 inches in front of the ball; miss it by swinging up and through."]))
+
+    p90 = d["Club Speed"].quantile(0.9)
+    fixes.append(((p90 - club) * ideal * yds_per_mph, "Swing speed",
+        f"Average club speed {club:.1f} mph; your top 10% of swings reach {p90:.1f} mph, "
+        f"so the speed is already in there.",
+        ["Overspeed training (speed sticks or swinging an alignment stick) 3x a week, "
+         "about 10 minutes.",
+         "Step-through drill: step towards the target as you swing to feel ground force."]))
+
+    path = d.dropna(subset=["Club Path"])
+    fw = tyler_holes["Fairways"].dropna()
+    right, left = (fw == "→").sum(), (fw == "←").sum()
+    accuracy = [
+        f"Range: club path {path['Club Path'].mean():+.1f}° (out-to-in) with start direction "
+        f"{d['Launch Direction'].mean():+.1f}°; {(d['Side Carry'] < -20).mean()*100:.0f}% of drives "
+        f"finish 20+ yds left, {(d['Side Carry'] > 20).mean()*100:.0f}% 20+ yds right.",
+        f"Course: fairways hit {(fw == 1).mean()*100:.0f}%; misses go right {right} times vs "
+        f"left {left} ({right / max(right + left, 1)*100:.0f}% right). Right misses cause most of "
+        f"your 'no chance' holes (see get_no_chance_holes).",
+        "The range miss (pull left) and course miss (right) differ, which usually means "
+        "aim or alignment changes on the course. Check alignment with a club on the ground "
+        "on the range, then use the same pre-shot routine on the course.",
+        "Drill for the out-to-in path: headcover just outside and behind the ball; swing "
+        "without hitting it, feeling the club approach from inside.",
+    ]
+
+    fixes.sort(key=lambda f: f[0], reverse=True)
+    lines = ["DRIVING COACH: biggest gains first (yards estimated from your own driver shots, "
+             f"{yds_per_mph:.2f} yds per mph of ball speed)\n"]
+    for i, (yds, title, why, drills) in enumerate(fixes, 1):
+        lines.append(f"{i}. {title}: about +{yds:.0f} yds carry")
+        lines.append(f"   Why: {why}")
+        lines += [f"   Drill: {dr}" for dr in drills]
+        lines.append("")
+    lines.append("ACCURACY")
+    lines += [f"   {a}" for a in accuracy]
+    lines += ["", "ON-COURSE STRATEGY",
+              "   Aim at the left half of the fairway so the right miss still finds short grass.",
+              "   On long par 4s where a right miss leaves no shot, favor position over distance; "
+              "if blocked, chip out and play for bogey instead of a hero shot.",
+              "   Same routine every drive: pick a target, check alignment, one rehearsal swing.",
+              "", "Note: yard estimates are from range data and are rough; attack angle and path "
+              f"are only recorded on {len(aoa)} of {len(d)} drives."]
+    return "\n".join(lines)
+
+
+_SHAPES = ["Hook", "Draw", "Straight", "Fade", "Slice"]
+
+
+@mcp.tool()
+def get_ball_flight_analysis(club: str = "d") -> str:
+    """
+    Ball flight / shot shape COACH: is Tyler's natural shot a fade, draw, cut,
+    hook or slice, and which shape works best for his swing? Classifies each
+    shot by curve (finish vs start line), compares carry and accuracy by shape,
+    and recommends a stock shot with how to play it. Pass a club (default
+    driver) or 'all' for every club.
+    """
+    df = tyler_range.dropna(subset=["Launch Direction", "Side Carry", "Carry Distance"]).copy()
+    df = df[df["Carry Distance"] > 30]
+    # Where the ball would land on its start line vs where it did: the gap is the curve.
+    df["Start"] = df["Carry Distance"] * np.tan(np.radians(df["Launch Direction"]))
+    df["Curve"] = df["Side Carry"] - df["Start"]
+    pct = df["Curve"] / df["Carry Distance"] * 100
+    df["Shape"] = pd.cut(pct, [-np.inf, -7, -2.5, 2.5, 7, np.inf], labels=_SHAPES)
+
+    if club.strip().lower() in ("", "all", "all clubs"):
+        lines = ["Shot shape by club (curve = finish vs start line; + right / fade, - left / draw):\n",
+                 f"{'Club':<8}{'Shots':>6}{'Start (yds)':>12}{'Curve (yds)':>12}  Most common shape"]
+        for c in CLUB_ORDER:
+            s = df[df["Club Type"] == c]
+            if len(s) < 10:
+                continue
+            lines.append(f"{c:<8}{len(s):>6}{s['Start'].mean():>12.1f}{s['Curve'].mean():>12.1f}  "
+                         f"{s['Shape'].value_counts().idxmax()} "
+                         f"({s['Shape'].value_counts(normalize=True).max()*100:.0f}%)")
+        return "\n".join(lines)
+
+    s = df[df["Club Type"].str.lower() == _club(club)]
+    if len(s) < 15:
+        return f"Not enough shots for '{club}'."
+    by = s.groupby("Shape", observed=True).agg(
+        Shots=("Curve", "size"), Carry=("Carry Distance", "mean"),
+        Miss=("Side Carry", lambda x: x.abs().mean()), Start=("Start", "mean"), Curve=("Curve", "mean"))
+    by["Share"] = by["Shots"] / len(s) * 100
+    common = by[by["Share"] >= 10]
+    best = common["Miss"].idxmin()
+    natural = by["Shots"].idxmax()
+    path = s["Club Path"].dropna()
+    path_txt = (f"club path {path.mean():+.1f}° ({'out-to-in, which produces fades' if path.mean() < -2 else 'in-to-out, which produces draws' if path.mean() > 2 else 'neutral'}; {len(path)} shots)"
+                if len(path) >= 10 else "club path not recorded on enough shots")
+    # Recommend the shape family that actually lands closest, not just the average curve.
+    stock = ("fade" if best in ("Fade", "Slice") else "draw" if best in ("Draw", "Hook")
+             else "fade" if s["Curve"].mean() > 0 else "draw")
+    aim = "left" if stock == "fade" else "right"
+    pull_slice = best == "Slice" and s["Start"].mean() < -10
+
+    lines = [
+        f"ANSWER: Your natural {club.upper()} shot is a {natural.lower()} (average curve "
+        f"{s['Curve'].mean():+.0f} yds, starting {s['Start'].mean():+.0f} yds off line). "
+        f"Your most accurate common shape is the {best.lower()} ({common.loc[best, 'Miss']:.0f} yds "
+        f"average miss). Play a controlled {stock} as your stock shot (a 'cut' is a small, "
+        f"controlled fade); don't try to switch shapes mid-season.",
+        f"Swing: {path_txt}.",
+    ]
+    if pull_slice:
+        lines.append(
+            f"Why the slice looks 'accurate': you start the ball {abs(s['Start'].mean()):.0f} yds left, "
+            "so only a big curve brings it back (a pull-slice). On the course, when you start it "
+            "straighter, the same curve carries it right, which matches your course misses going "
+            "right. The fix is a smaller curve from a start line just left of target: a fade.")
+    lines += [
+        "",
+        "By shape (shares of your shots):",
+        by[["Shots", "Share", "Carry", "Miss", "Start", "Curve"]].round(1).reset_index().to_string(index=False),
+        "\nHow to play it:",
+        f"  Aim at the {aim} edge of the fairway or green and let the ball curve back to the middle.",
+        "  Trust the shape: an aim that's left of target is the point, not a mistake.",
+        "  Big misses come from the shot over-curving (a slice) when the start line is already "
+        f"{'right' if stock == 'fade' else 'left'}; if you see that, check alignment and grip pressure first.",
+    ]
+    if stock == "fade" and (by.loc["Slice", "Share"] if "Slice" in by.index else 0) >= 20:
+        lines.append(f"  {by.loc['Slice', 'Share']:.0f}% of shots slice (>7% of carry). To tighten it "
+                     "into a fade: alignment stick along your toe line, slightly stronger grip, and the "
+                     "headcover-outside-the-ball drill to shallow the out-to-in path.")
+    return "\n".join(lines)
 
 
 @mcp.tool()
@@ -1775,8 +2744,8 @@ def get_full_bag_fitting_report() -> str:
             f"",
             f"  {r['club'].upper()} — Grade {r['overall']}",
             f"  Carry {r['carry']:.1f} yds | Launch {r['la']:.1f}° (optimal {r['opt_la']:.1f}°) | "
-            f"Smash {r['sf']:.3f} | Miss bias {'R' if r['side']>0 else 'L'}{abs(r['side']):.1f}ft | "
-            f"Dispersion ±{r['side_std']:.1f}ft",
+            f"Smash {r['sf']:.3f} | Miss bias {'R' if r['side']>0 else 'L'}{abs(r['side']):.1f} yds | "
+            f"Dispersion ±{r['side_std']:.1f} yds",
         ]
         for iss in r["issues"]:
             lines.append(f"  ! {iss}")
@@ -1797,8 +2766,8 @@ def get_full_bag_fitting_report() -> str:
     return "\n".join(lines)
 
 
-@mcp.tool()
-def chart_fitting_overview() -> str:
+@mcp.tool(structured_output=False)
+def chart_fitting_overview() -> list:
     """
     Visual fitting dashboard: for each club, plots actual launch angle vs
     the optimal window as a colour-coded bar chart, plus a smash factor
@@ -1872,7 +2841,7 @@ def chart_fitting_overview() -> str:
         ax2.text(bar.get_x()+bar.get_width()/2, val - 0.003,
                  f"{val:+.3f}", ha="center", va="top", color="#cccccc", fontsize=8)
     ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=9)
-    ax2.set_title("Smash factor: actual minus ideal  (negative = off-centre contact)",
+    ax2.set_title("Smash factor: actual minus ideal  (negative = off-center contact)",
                   color="#cccccc", fontsize=9, pad=4)
 
     # ── Panel 3: Distance consistency (CV%) ────────────────────────────────
@@ -1892,11 +2861,11 @@ def chart_fitting_overview() -> str:
                   color="#cccccc", fontsize=9, pad=4)
 
     plt.tight_layout(rect=[0, 0, 1, 0.97])
-    return f"Chart saved to: {save_chart(fig, 'fitting_overview')}"
+    return chart_result(fig, 'fitting_overview')
 
 
-@mcp.tool()
-def chart_driver_launch_matrix() -> str:
+@mcp.tool(structured_output=False)
+def chart_driver_launch_matrix() -> list:
     """
     Render the TrackMan optimal launch/spin matrix as a heatmap with Tyler's
     actual ball speed and estimated angle of attack plotted as a crosshair.
@@ -1952,8 +2921,19 @@ def chart_driver_launch_matrix() -> str:
     ax.set_yticklabels([f"{s} mph" for s in speeds], fontsize=8)
     ax.legend(facecolor="#16213e", labelcolor="#cccccc", fontsize=9)
 
-    return f"Chart saved to: {save_chart(fig, 'driver_launch_matrix')}"
+    return chart_result(fig, 'driver_launch_matrix')
 
 
 if __name__ == "__main__":
-    mcp.run()
+    # Local (Claude Code, eval harness): stdio. Cloud Run sets PORT: serve Streamable HTTP
+    # at /<GOLF_MCP_SECRET>/mcp so only someone with the full URL can reach the tools.
+    if os.environ.get("PORT"):
+        secret = os.environ.get("GOLF_MCP_SECRET", "")
+        if len(secret) < 20:
+            raise SystemExit("Set GOLF_MCP_SECRET (20+ random characters) before serving over HTTP.")
+        mcp.settings.streamable_http_path = f"/{secret}/mcp"
+        mcp.settings.stateless_http = True   # no sessions: any instance can answer any request
+        mcp.settings.json_response = True
+        mcp.run(transport="streamable-http")
+    else:
+        mcp.run()

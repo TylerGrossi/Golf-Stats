@@ -1,0 +1,341 @@
+{
+  "model": "qwen3:8b",
+  "think": false,
+  "ctx": 16384,
+  "questions": 16,
+  "tool_accuracy": 1.0,
+  "tool_and_args_accuracy": 1.0,
+  "prompt_tokens": 5745,
+  "results": [
+    {
+      "id": 101,
+      "question": "I am playing bethpage green tomorrow, what are your recommendations for me to use off of the tee?",
+      "expected": [
+        "get_hole_recommendations"
+      ],
+      "expected_args": {
+        "course_name": "~green"
+      },
+      "got": "get_hole_recommendations",
+      "got_args": {
+        "course_name": "bethpage green"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5703,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 102,
+      "question": "How has my putting trended in the last couple of months, specifically since july and tell me my 1 putt rate compared to previous rounds, and my average putts/round.",
+      "expected": [
+        "get_putting_trends",
+        "get_putting_analysis"
+      ],
+      "expected_args": {
+        "since": "~2026-07"
+      },
+      "got": "get_putting_trends",
+      "got_args": {
+        "since": "2026-07-01"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5719,
+      "seconds": 0.4,
+      "reply": null
+    },
+    {
+      "id": 103,
+      "question": "What is my optimal launch angle for my driver? and what stats back this up.",
+      "expected": [
+        "get_driver_fitting_report",
+        "get_launch_angle_report"
+      ],
+      "expected_args": {},
+      "got": "get_driver_fitting_report",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5698,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 104,
+      "question": "Tell me my smash factor for all my clubs and the ball and club speed. At what percentage of my full swing is my smash factor optimal. If I swing my hardest is my smash factor the highest or should I swing 75% and increase my smash factor. Compare distances on this too.",
+      "expected": [
+        "get_swing_speed_analysis"
+      ],
+      "expected_args": {},
+      "got": "get_swing_speed_analysis",
+      "got_args": {
+        "club": "all"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5741,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 105,
+      "question": "Look at the par 3s for bethpage blue and give me a club recommendation for each hole, I would like to know the front and back of the green and the middle of the green, and you should tell me which club based on how much it covers the green like a venn diagram on the green",
+      "expected": [
+        "get_par3_plan"
+      ],
+      "expected_args": {
+        "course_name": "~blue"
+      },
+      "got": "get_par3_plan",
+      "got_args": {
+        "course_name": "bethpage blue",
+        "green_depth": 30,
+        "tees": "Blue"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5745,
+      "seconds": 0.5,
+      "reply": null
+    },
+    {
+      "id": 106,
+      "question": "Can you give me some tips on how to improve my driving based on the range stats and fairways, how can I get more yards and tell me some strategies I should use for driving",
+      "expected": [
+        "get_driving_coach"
+      ],
+      "expected_args": {},
+      "got": "get_driving_coach",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5718,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 107,
+      "question": "can you give me stats to compare my scores at bethpage vs other courses, I want my handicap if I only played bethpage vs if I never played bethpage and avg score. fair, putts, gir all of those",
+      "expected": [
+        "compare_course_groups"
+      ],
+      "expected_args": {
+        "course_filter": "~bethpage"
+      },
+      "got": "compare_course_groups",
+      "got_args": {
+        "course_filter": "Bethpage"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5730,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 108,
+      "question": "can you tell me how consistent I am with all of my clubs based on the range data",
+      "expected": [
+        "get_club_consistency"
+      ],
+      "expected_args": {
+        "club": [
+          "",
+          "all",
+          "all clubs"
+        ]
+      },
+      "got": "get_club_consistency",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5699,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 109,
+      "question": "can you give me some visuals on how my golf game has been in the last couple of rounds and where ive been struggling and thriving",
+      "expected": [
+        "chart_strokes_gained_trend",
+        "chart_strokes_gained_radar",
+        "chart_scoring_trend",
+        "get_scoring_trends"
+      ],
+      "expected_args": {},
+      "got": "get_scoring_trends",
+      "got_args": {
+        "last_n_rounds": 10
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5707,
+      "seconds": 0.4,
+      "reply": null
+    },
+    {
+      "id": 110,
+      "question": "what is my best 9 consective hole score, not front or back 9, but any given 9 hole stretch, what is my best score compared to par",
+      "expected": [
+        "get_best_hole_stretch"
+      ],
+      "expected_args": {
+        "length": 9
+      },
+      "got": "get_best_hole_stretch",
+      "got_args": {
+        "length": 9,
+        "top_n": 1
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5715,
+      "seconds": 0.4,
+      "reply": null
+    },
+    {
+      "id": 111,
+      "question": "how many times have I not had a chance to reach the green and is there any similarity between those NC holes",
+      "expected": [
+        "get_no_chance_holes"
+      ],
+      "expected_args": {},
+      "got": "get_no_chance_holes",
+      "got_args": {},
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5703,
+      "seconds": 0.3,
+      "reply": null
+    },
+    {
+      "id": 112,
+      "question": "how many holes am I under par in all of my rounds",
+      "expected": [
+        "get_hole_totals_vs_par"
+      ],
+      "expected_args": {},
+      "got": "get_hole_totals_vs_par",
+      "got_args": {
+        "top_n": 10
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5693,
+      "seconds": 0.4,
+      "reply": null
+    },
+    {
+      "id": 113,
+      "question": "what are your top 3 suggestions for improving my golf game",
+      "expected": [
+        "get_strokes_gained_summary",
+        "get_stat_correlations",
+        "get_hole_recommendations",
+        "get_gir_and_fairway_analysis"
+      ],
+      "expected_args": {},
+      "got": "get_strokes_gained_summary",
+      "got_args": {
+        "last_n_rounds": 20
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5693,
+      "seconds": 0.4,
+      "reply": null
+    },
+    {
+      "id": 114,
+      "question": "is there any correlation between score and balls hit on the range, can you run a statistical analysis with charts on this. I want to know if practicing more on the rapsodo leads to me playing better",
+      "expected": [
+        "get_practice_vs_scoring",
+        "chart_practice_vs_scoring"
+      ],
+      "expected_args": {},
+      "got": "get_practice_vs_scoring",
+      "got_args": {
+        "window_days": 30
+      },
+      "n_calls": 2,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5722,
+      "seconds": 0.7,
+      "reply": null
+    },
+    {
+      "id": 115,
+      "question": "I am currently on the course and am playing bethpage red on hole 10, can you tell me how I have played the next 3 holes in the history and any suggestions you have for me",
+      "expected": [
+        "get_hole_history"
+      ],
+      "expected_args": {
+        "course_name": "~red",
+        "start_hole": 10,
+        "n_holes": 3
+      },
+      "got": "get_hole_history",
+      "got_args": {
+        "course_name": "bethpage red",
+        "start_hole": 10,
+        "n_holes": 3
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5723,
+      "seconds": 0.6,
+      "reply": null
+    },
+    {
+      "id": 116,
+      "question": "another question i have is what ball flight is optimal for my swing, is it a fade or draw or cut or hook",
+      "expected": [
+        "get_ball_flight_analysis"
+      ],
+      "expected_args": {},
+      "got": "get_ball_flight_analysis",
+      "got_args": {
+        "club": "driver"
+      },
+      "n_calls": 1,
+      "tool_ok": true,
+      "args_ok": true,
+      "bad_args": [],
+      "prompt_tokens": 5705,
+      "seconds": 0.3,
+      "reply": null
+    }
+  ]
+}
