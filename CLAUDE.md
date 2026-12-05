@@ -54,7 +54,7 @@ data/raw/Golf Stats.xlsx        ← hand-maintained source of truth
 `dashboards/Golf Dashboard 2.0.pbip` reads six of these files independently. Every query loads
 them as `File.Contents(GolfRoot & "data\raw\Golf Stats.xlsx")`, where `GolfRoot` is a Power
 Query text parameter (`SemanticModel/definition/expressions.tmdl`) set to the desktop's
-`C:\Users\Owner\Desktop\Tyler\OneDrive\Projects\Golf Stats\`. It replaced a function that tried
+`C:\Users\Owner\OneDrive\Projects\Golf Stats\`. It replaced a function that tried
 each machine's folder in turn: the Power BI service can't refresh a data source found that way,
 but it can refresh a parameter joined to a fixed path. Keep that shape (parameter & literal) in
 every partition. On the laptop, set `GolfRoot` via Transform data > Edit parameters and don't

@@ -3,7 +3,7 @@
 /// search over several folders) is what lets the published model refresh in the Power BI
 /// service. On the laptop, change it in Transform data > Edit parameters to
 /// C:\Users\jrtgr\OneDrive\Projects\Golf Stats\ (and don't publish from there).
-expression GolfRoot = "C:\Users\Owner\Desktop\Tyler\OneDrive\Projects\Golf Stats\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression GolfRoot = "C:\Users\Owner\OneDrive\Projects\Golf Stats\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 6f6ec136-df99-4f1e-bab4-151ff57c7acf
 
 	annotation PBI_ResultType = Text
